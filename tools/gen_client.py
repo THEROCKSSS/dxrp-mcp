@@ -108,6 +108,8 @@ def build(inv: dict) -> tuple[str, str, dict]:
                 args.append("body: dict[str, Any]")
             for p in query_params:
                 args.append(f"{snake(p['name'])}: Any = None")
+            args.append("confirm: bool = False")
+            args.append("dry_run: bool = False")
 
             path_expr = "f" + repr(op["path"]).replace("{", "{").replace("}", "}")
             # build an f-string: /v1/players/{id} -> f"/v1/players/{id}"
@@ -132,7 +134,10 @@ def build(inv: dict) -> tuple[str, str, dict]:
             lines.append(f'    """{op["verb"]} {op["path"]} — {doc}."""')
             if params_block:
                 lines.append(params_block.rstrip("\n"))
-            lines.append(f"    return client.request(\"{op['verb']}\", {', '.join(call_args)})")
+            lines.append(
+                f"    return client.request(\"{op['verb']}\", {', '.join(call_args)}, "
+                "confirm=confirm, dry_run=dry_run)"
+            )
             lines.append("")
         lines.append("")
 
