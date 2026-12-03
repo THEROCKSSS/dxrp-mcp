@@ -1,5 +1,9 @@
 # DXRP MCP server
 
+<p align="center">
+  <img src="./assets/banner.svg" alt="DXRP MCP — every API operation, one tool: 333 tools, 10 groups, 151 read, 182 write, 74 verified live." width="100%">
+</p>
+
 An MCP server that lets an AI agent drive the DXRP network API — read players,
 servers, ranks, factions, sanctions, items, maps and audit logs, and (with the
 right scopes) act on them.
@@ -76,6 +80,11 @@ Documentation layer: generated and live-verified. Tool catalog: 333 tools across
 and MCP layers: see [ROADMAP.md](ROADMAP.md).
 
 ## Tool catalog
+
+<p align="center">
+  <img src="./assets/tools.svg" alt="Tool distribution by group" width="100%">
+</p>
+
 
 Every API operation becomes exactly one MCP tool, named
 `dxrp_<domain>_<operation>`. The catalog is generated, so the counts on the page
