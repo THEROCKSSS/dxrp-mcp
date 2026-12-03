@@ -22,11 +22,6 @@ dxrp-mcp = "dxrp_mcp.__main__:main"
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6"]
 
-[project.urls]
-Homepage = "http://192.168.0.190:3000/agentsoul/dxrp-mcp"
-Repository = "http://192.168.0.190:3000/agentsoul/dxrp-mcp"
-Issues = "http://192.168.0.190:3000/agentsoul/dxrp-mcp/issues"
-
 [tool.hatch.version]
 path = "src/dxrp_mcp/_version.py"
 
