@@ -22,8 +22,8 @@ PROBES = json.loads((ROOT / "spec" / "probes.json").read_text(encoding="utf-8"))
 
 sys.path.insert(0, str(ROOT / "src"))
 
-from dxrp_client import Client, operations as ops  # noqa: E402
-
+from dxrp_client import Client
+from dxrp_client import operations as ops
 
 # ---------------------------------------------------------------- static
 
@@ -56,6 +56,7 @@ def test_generated_tree_is_current():
     out = subprocess.run(
         [sys.executable, "tools/gen_client.py", "--check"],
         cwd=ROOT,
+        check=False,
         capture_output=True,
         text=True,
     )
@@ -100,10 +101,25 @@ def test_dry_run_never_sends():
     assert c.sent == []
 
 
+def test_dry_run_previews_without_confirm():
+    c = _SpyClient()
+    out = c.request("POST", "/v1/sanctions/player/1", json={"type": 1}, dry_run=True)
+    assert out["dry_run"] is True
+    assert c.sent == []
+
+
+def test_path_values_are_encoded():
+    c = _SpyClient()
+    ops.players_get(c, "a/b#c")
+    assert c.sent and c.sent[0][1].endswith("/a%2Fb%23c")
+
+
 def test_non_v1_paths_are_refused():
     c = _SpyClient()
     with pytest.raises(ValueError):
         c.request("GET", "/api/v1/players")
+    with pytest.raises(ValueError):
+        c.request("GET", "/v1/../administration")
 
 
 # ---------------------------------------------------------------- live
@@ -136,6 +152,8 @@ def test_live_shape_matches_probe(probe):
     op = next(o for o in INV["operations"] if o["operation_id"] == probe["operation_id"])
     if any(p["in"] == "path" for p in op["parameters"]):
         pytest.skip("needs a live id")
+    if op["verb"] != "GET":
+        pytest.skip("never replay a non-GET probe")
     payload = fn(client)
 
     stype = probe["shape"].get("type")

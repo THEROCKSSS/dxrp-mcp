@@ -39,6 +39,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from urllib.parse import quote
+
 from ._http import Client
 
 '''
@@ -100,6 +102,7 @@ def build(inv: dict) -> tuple[str, str, dict]:
             path_params = [p for p in op["parameters"] if p["in"] == "path"]
             query_params = [p for p in op["parameters"] if p["in"] == "query"]
             has_body = op.get("has_body", False)
+            is_read = op["verb"] in ("GET", "HEAD", "OPTIONS")
 
             args = ["client: Client"]
             for p in path_params:
@@ -108,14 +111,17 @@ def build(inv: dict) -> tuple[str, str, dict]:
                 args.append("body: dict[str, Any]")
             for p in query_params:
                 args.append(f"{snake(p['name'])}: Any = None")
-            args.append("confirm: bool = False")
-            args.append("dry_run: bool = False")
+            if not is_read:
+                args.append("confirm: bool = False")
+                args.append("dry_run: bool = False")
 
-            path_expr = "f" + repr(op["path"]).replace("{", "{").replace("}", "}")
-            # build an f-string: /v1/players/{id} -> f"/v1/players/{id}"
+            # build an f-string: /v1/players/{id} -> f"/v1/players/{quote(str(id), safe='')}"
             rendered = op["path"]
             for p in path_params:
-                rendered = rendered.replace("{" + p["name"] + "}", "{" + snake(p["name"]) + "}")
+                rendered = rendered.replace(
+                    "{" + p["name"] + "}",
+                    "{quote(str(" + snake(p["name"]) + "), safe='')}",
+                )
             path_literal = 'f"' + rendered.replace('"', '\\"') + '"'
 
             params_block = ""
@@ -134,9 +140,9 @@ def build(inv: dict) -> tuple[str, str, dict]:
             lines.append(f'    """{op["verb"]} {op["path"]} — {doc}."""')
             if params_block:
                 lines.append(params_block.rstrip("\n"))
+            tail = "" if is_read else ", confirm=confirm, dry_run=dry_run"
             lines.append(
-                f"    return client.request(\"{op['verb']}\", {', '.join(call_args)}, "
-                "confirm=confirm, dry_run=dry_run)"
+                f"    return client.request(\"{op['verb']}\", {', '.join(call_args)}{tail})"
             )
             lines.append("")
         lines.append("")
@@ -153,7 +159,7 @@ def build(inv: dict) -> tuple[str, str, dict]:
         "",
         "from __future__ import annotations",
         "",
-        "from dataclasses import dataclass, field",
+        "from dataclasses import dataclass",
         "from typing import Any",
         "",
         "",
@@ -199,6 +205,9 @@ def main() -> int:
             stale.append(str(OPS.relative_to(ROOT)))
         if not MODELS.exists() or MODELS.read_text(encoding="utf-8") != models_src:
             stale.append(str(MODELS.relative_to(ROOT)))
+        map_src = json.dumps(mapping, indent=2) + "\n"
+        if not MAP.exists() or MAP.read_text(encoding="utf-8") != map_src:
+            stale.append(str(MAP.relative_to(ROOT)))
         if stale:
             print("stale generated client: " + ", ".join(stale))
             return 1
