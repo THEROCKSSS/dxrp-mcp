@@ -50,9 +50,17 @@ Portable packages install disabled and the MCP child gets a filtered
 environment, so `DXRP_API_KEY` and `DXRP_TENANT` must be set in the profile or
 shell for the `${...}` forwarding to work.
 
-The package launches `uvx --from dxrp-mcp==0.2.0 dxrp-mcp`, which needs the PyPI
-release. Until it is published, validate the package locally and override the
-server entry in `config.yaml` with the wheel command:
+The package launches the installed `dxrp-mcp` console script. It never downloads or
+executes a package at launch, so the PyPI name cannot be squatted between install
+and use. Install the CLI first:
+
+```bash
+uv tool install dist/dxrp_mcp-0.2.0-py3-none-any.whl
+# after the PyPI release: uv tool install dxrp-mcp==0.2.0
+```
+
+If `uv tool`'s bin directory is not on the Hermes PATH, override the server entry
+in `config.yaml` with the wheel command:
 
 ```yaml
 mcp_servers:

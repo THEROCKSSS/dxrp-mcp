@@ -26,7 +26,8 @@ def test_mcp_manifest_schema_and_server_match():
     )
     server = MCP["mcpServers"]["dxrp"]
     assert server["type"] == "stdio"
-    assert server["command"] == "uvx"
+    assert server["command"] == "dxrp-mcp"
+    assert server["args"] == []
     assert server["env"] == {
         "DXRP_API_KEY": "${DXRP_API_KEY}",
         "DXRP_TENANT": "${DXRP_TENANT}",

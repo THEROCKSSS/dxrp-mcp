@@ -3,12 +3,8 @@
   "mcpServers": {
     "dxrp": {
       "type": "stdio",
-      "command": "uvx",
-      "args": [
-        "--from",
-        "dxrp-mcp==0.2.0",
-        "dxrp-mcp"
-      ],
+      "command": "dxrp-mcp",
+      "args": [],
       "env": {
         "DXRP_API_KEY": "${DXRP_API_KEY}",
         "DXRP_TENANT": "${DXRP_TENANT}"
