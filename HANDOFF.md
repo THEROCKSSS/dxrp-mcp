@@ -11,7 +11,7 @@ Phase 0 (API reference) is complete and live-verified.
 - `spec/inventory.json` — 333 operations, 263 paths, 321 DTOs, extracted from
   the live portal bundle `main-52U42TYN.js`.
 - `spec/probes.json` — 147 GET operations probed against the live API,
-  62 answered `200`, shapes recorded (no values).
+  74 answered `200`, shapes recorded (no values).
 - `spec/openapi.yaml` — OpenAPI 3.1, regenerated from the two above.
 - `docs/api/` — overview, auth, scopes, errors, provenance, 59 per-tag
   endpoint pages.
