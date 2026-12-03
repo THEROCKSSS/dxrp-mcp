@@ -23,6 +23,18 @@ generated contract.
 The MCP server is the primary product. The Discord bot is an optional side
 project that reuses the same client — you do not need it to use the MCP tools.
 
+## Install
+
+```bash
+uv build
+uvx --from dist/dxrp_mcp-0.2.0-py3-none-any.whl dxrp-mcp --list-tools
+```
+
+`--list-tools` needs no credentials and prints the read-only catalog (115 tools).
+Set `DXRP_API_KEY` and `DXRP_TENANT` to call the API. The PyPI name `dxrp-mcp` is
+reserved for the release; until it is published, use the wheel path above.
+Client-specific instructions: [`docs/install/`](docs/install/README.md).
+
 ## Why the docs exist at all
 
 The public docs at <https://dxrp.net/docs/api/api-documentation> cover
@@ -103,8 +115,11 @@ the repo, a commit, or an issue.
 Documentation layer: generated and live-verified. Tool catalog: 333 tools across
 10 groups, published as [`docs/tools/index.html`](docs/tools/index.html). Typed
 client and MCP server: implemented in `src/`, exercised by `tests/`. Packaging,
-protocol currency and the public release are the current phase — see
-[ROADMAP.md](ROADMAP.md).
+protocol 2026-07-28, stdio + Streamable HTTP and the wheel are implemented and
+verified. CI is committed but its runner is offline. Remaining: public release
+(PyPI / MCP Registry, Owen's gate), `AGENTS.md` / `CLAUDE.md`, and the `v1.0.0`
+tag. See [`ROADMAP.md`](ROADMAP.md), [`ARCHITECTURE.md`](ARCHITECTURE.md),
+[`SECURITY.md`](SECURITY.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Tool catalog
 
