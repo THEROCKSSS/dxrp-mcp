@@ -94,9 +94,18 @@ def sample_tools(group: dict, limit: int) -> list[dict]:
     """Pick short names, but always show at least one read and one write."""
     ranked = sorted(group["tools"], key=lambda t: (len(t["name"]), t["name"]))
     picks: list[dict] = []
-    for access in ("read", "write"):
+    for t in ranked:
+        if t["access"] == "read":
+            picks.append(t)
+            break
+    # Prefer a create/update over a DELETE for the sample write.
+    for t in ranked:
+        if t["access"] == "write" and t["verb"] != "DELETE":
+            picks.append(t)
+            break
+    if len(picks) < 2:
         for t in ranked:
-            if t["access"] == access and t not in picks:
+            if t["access"] == "write" and t not in picks:
                 picks.append(t)
                 break
     for t in ranked:

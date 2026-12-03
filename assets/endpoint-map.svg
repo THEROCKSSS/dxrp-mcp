@@ -27,8 +27,8 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <text x="634" y="158" text-anchor="end" font-size="10" class="mono muted">platform</text>
 <text x="46" y="220" font-size="10.5" class="muted">39 read · 44 write</text>
 <text x="46" y="256" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_settings_get</text>
-<text x="46" y="270" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_cache_clear</text>
-<text x="46" y="284" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_apikeys_create</text>
+<text x="46" y="270" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_apikeys_create</text>
+<text x="46" y="284" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_cache_clear</text>
 <rect x="46" y="294" width="588" height="4" rx="2" fill="#4a5568"/>
 <rect x="46" y="294" width="276.3" height="4" rx="2" fill="#3ddc84"/>
 </g>
@@ -75,8 +75,8 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <text x="1142" y="360" text-anchor="end" font-size="10" class="mono muted">servers</text>
 <text x="928" y="382" font-size="10.5" class="muted">9 read · 13 write</text>
 <text x="928" y="418" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_servers_get</text>
-<text x="928" y="432" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_backups_delete</text>
-<text x="928" y="446" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_backups_update</text>
+<text x="928" y="432" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_backups_update</text>
+<text x="928" y="446" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_backups_delete</text>
 <rect x="928" y="456" width="214" height="4" rx="2" fill="#4a5568"/>
 <rect x="928" y="456" width="87.5" height="4" rx="2" fill="#3ddc84"/>
 </g>
