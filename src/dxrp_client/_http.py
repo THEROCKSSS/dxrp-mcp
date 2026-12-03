@@ -20,6 +20,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from typing import Any
 
 BASE_URL = os.environ.get("DXRP_API_BASE", "https://api.dxrp.net").rstrip("/")
@@ -44,7 +45,6 @@ class DxrpError(Exception):
 
 class RateLimiter:
     """A token bucket shared by every call in the process (10 per 10 s by default)."""
-
     def __init__(self, rate: int = 10, per_seconds: float = 10.0):
         self.capacity = rate
         self.per_seconds = per_seconds
@@ -67,6 +67,23 @@ class RateLimiter:
                 self._tokens -= 1.0
 
 
+def _retry_after_seconds(value: Any, default: float = 5.0) -> float:
+    """Retry-After may be a number of seconds or an HTTP-date. Cap the wait."""
+    if value is None:
+        return default
+    try:
+        seconds = float(value)
+    except (TypeError, ValueError):
+        try:
+            from email.utils import parsedate_to_datetime
+
+            when = parsedate_to_datetime(str(value))
+            seconds = (when - datetime.now(timezone.utc)).total_seconds()
+        except (TypeError, ValueError, OverflowError):
+            seconds = default
+    return max(0.0, min(seconds, 60.0))
+
+
 class Client:
     """One DXRP API client. Safe to share across threads."""
 
@@ -86,7 +103,7 @@ class Client:
         self.limiter = limiter or RateLimiter()
         self.max_retries = max_retries
         if not self.api_key or not self.tenant:
-            raise SystemExit(
+            raise RuntimeError(
                 "DXRP_API_KEY and DXRP_TENANT must be set (profile .env), "
                 "or pass them to Client(api_key=..., tenant=...)"
             )
@@ -110,12 +127,8 @@ class Client:
         This is the enforcement point the MCP layer relies on — a write tool
         that forgets to pass confirm fails closed here.
         """
-        if not path.startswith("/v1/"):
+        if ".." in path.split("/") or not path.startswith("/v1/"):
             raise ValueError(f"refusing a non-/v1 path: {path!r}")
-        if method.upper() != "GET" and not confirm:
-            raise PermissionError(
-                f"{method.upper()} {path} is a write; pass confirm=True to execute it"
-            )
 
         url = self.base_url + path
         if params:
@@ -125,6 +138,11 @@ class Client:
 
         if dry_run:
             return {"dry_run": True, "method": method.upper(), "url": url, "body": json}
+
+        if method.upper() != "GET" and not confirm:
+            raise PermissionError(
+                f"{method.upper()} {path} is a write; pass confirm=True to execute it"
+            )
 
         return self._send(method.upper(), url, json)
 
@@ -163,15 +181,17 @@ class Client:
                     payload = {"detail": raw[:400].decode("utf-8", "replace")}
 
                 if e.code == 429 and attempt <= self.max_retries:
-                    retry = e.headers.get("Retry-After") or payload.get("retry_after") or 5
-                    time.sleep(float(retry) + random.uniform(0, 0.5))
+                    retry = _retry_after_seconds(
+                        e.headers.get("Retry-After") or payload.get("retry_after")
+                    )
+                    time.sleep(retry + random.uniform(0, 0.5))
                     continue
-                if e.code >= 500 and attempt <= self.max_retries:
+                if e.code >= 500 and method == "GET" and attempt <= self.max_retries:
                     time.sleep((2 ** attempt) + random.uniform(0, 0.5))
                     continue
                 raise DxrpError(e.code, payload, method, url) from None
             except urllib.error.URLError as e:
-                if attempt <= self.max_retries:
+                if method == "GET" and attempt <= self.max_retries:
                     time.sleep((2 ** attempt) + random.uniform(0, 0.5))
                     continue
                 raise DxrpError(0, {"detail": str(e.reason)}, method, url) from None

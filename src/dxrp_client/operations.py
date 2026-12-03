@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from urllib.parse import quote
+
 from ._http import Client
 
 # ---- accountsAdministration --------------------------------------
@@ -16,34 +18,34 @@ def accounts_administration_list_tenants(client: Client, search: Any = None, pag
     params = {k: v for k, v in {"search": search, "page": page, "pageSize": page_size}.items() if v is not None}
     return client.request("GET", f"/v1/administration/core/tenants", params=params, json=None)
 
-def accounts_administration_create_tenant(client: Client, body: dict[str, Any]) -> Any:
+def accounts_administration_create_tenant(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/core/tenants — accountsAdministrationV1_CreateTenant."""
-    return client.request("POST", f"/v1/administration/core/tenants", params=None, json=body)
+    return client.request("POST", f"/v1/administration/core/tenants", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def accounts_administration_delete_tenant(client: Client, id: str) -> Any:
+def accounts_administration_delete_tenant(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/administration/core/tenants/{id} — accountsAdministrationV1_DeleteTenant."""
-    return client.request("DELETE", f"/v1/administration/core/tenants/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/administration/core/tenants/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def accounts_administration_get_tenant(client: Client, id: str) -> Any:
     """GET /v1/administration/core/tenants/{id} — accountsAdministrationV1_GetTenant."""
-    return client.request("GET", f"/v1/administration/core/tenants/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/administration/core/tenants/{quote(str(id), safe='')}", params=None, json=None)
 
-def accounts_administration_rename_tenant(client: Client, id: str, body: dict[str, Any]) -> Any:
+def accounts_administration_rename_tenant(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/administration/core/tenants/{id} — accountsAdministrationV1_RenameTenant."""
-    return client.request("PUT", f"/v1/administration/core/tenants/{id}", params=None, json=body)
+    return client.request("PUT", f"/v1/administration/core/tenants/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def accounts_administration_list_available_users(client: Client, id: str, search: Any = None, page: Any = None, page_size: Any = None) -> Any:
     """GET /v1/administration/core/tenants/{id}/available-users — accountsAdministrationV1_ListAvailableUsers."""
     params = {k: v for k, v in {"search": search, "page": page, "pageSize": page_size}.items() if v is not None}
-    return client.request("GET", f"/v1/administration/core/tenants/{id}/available-users", params=params, json=None)
+    return client.request("GET", f"/v1/administration/core/tenants/{quote(str(id), safe='')}/available-users", params=params, json=None)
 
-def accounts_administration_add_membership(client: Client, id: str, user_id: str) -> Any:
+def accounts_administration_add_membership(client: Client, id: str, user_id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/core/tenants/{id}/members/{userId} — accountsAdministrationV1_AddMembership."""
-    return client.request("POST", f"/v1/administration/core/tenants/{id}/members/{user_id}", params=None, json=None)
+    return client.request("POST", f"/v1/administration/core/tenants/{quote(str(id), safe='')}/members/{quote(str(user_id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def accounts_administration_set_membership(client: Client, id: str, user_id: str, body: dict[str, Any]) -> Any:
+def accounts_administration_set_membership(client: Client, id: str, user_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/administration/core/tenants/{id}/members/{userId} — accountsAdministrationV1_SetMembership."""
-    return client.request("PUT", f"/v1/administration/core/tenants/{id}/members/{user_id}", params=None, json=body)
+    return client.request("PUT", f"/v1/administration/core/tenants/{quote(str(id), safe='')}/members/{quote(str(user_id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def accounts_administration_list_users(client: Client, search: Any = None, page: Any = None, page_size: Any = None, sort: Any = None, descending: Any = None) -> Any:
     """GET /v1/administration/core/users — accountsAdministrationV1_ListUsers."""
@@ -52,24 +54,24 @@ def accounts_administration_list_users(client: Client, search: Any = None, page:
 
 def accounts_administration_get_user(client: Client, id: str) -> Any:
     """GET /v1/administration/core/users/{id} — accountsAdministrationV1_GetUser."""
-    return client.request("GET", f"/v1/administration/core/users/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/administration/core/users/{quote(str(id), safe='')}", params=None, json=None)
 
-def accounts_administration_set_administrator(client: Client, id: str, body: dict[str, Any]) -> Any:
+def accounts_administration_set_administrator(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/administration/core/users/{id}/administrator — accountsAdministrationV1_SetAdministrator."""
-    return client.request("PUT", f"/v1/administration/core/users/{id}/administrator", params=None, json=body)
+    return client.request("PUT", f"/v1/administration/core/users/{quote(str(id), safe='')}/administrator", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def accounts_administration_list_available_tenants(client: Client, id: str, search: Any = None, page: Any = None, page_size: Any = None) -> Any:
     """GET /v1/administration/core/users/{id}/available-tenants — accountsAdministrationV1_ListAvailableTenants."""
     params = {k: v for k, v in {"search": search, "page": page, "pageSize": page_size}.items() if v is not None}
-    return client.request("GET", f"/v1/administration/core/users/{id}/available-tenants", params=params, json=None)
+    return client.request("GET", f"/v1/administration/core/users/{quote(str(id), safe='')}/available-tenants", params=params, json=None)
 
-def accounts_administration_impersonate(client: Client, id: str) -> Any:
+def accounts_administration_impersonate(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/core/users/{id}/impersonate — accountsAdministrationV1_Impersonate."""
-    return client.request("POST", f"/v1/administration/core/users/{id}/impersonate", params=None, json=None)
+    return client.request("POST", f"/v1/administration/core/users/{quote(str(id), safe='')}/impersonate", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def accounts_administration_set_module_role(client: Client, id: str, module: str, role: str, body: dict[str, Any]) -> Any:
+def accounts_administration_set_module_role(client: Client, id: str, module: str, role: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/administration/core/users/{id}/module-roles/{module}/{role} — accountsAdministrationV1_SetModuleRole."""
-    return client.request("PUT", f"/v1/administration/core/users/{id}/module-roles/{module}/{role}", params=None, json=body)
+    return client.request("PUT", f"/v1/administration/core/users/{quote(str(id), safe='')}/module-roles/{quote(str(module), safe='')}/{quote(str(role), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- addonReviewsPlatform ----------------------------------------
@@ -79,9 +81,9 @@ def addon_reviews_platform_get_all(client: Client, page_index: Any = None, page_
     params = {k: v for k, v in {"pageIndex": page_index, "pageSize": page_size}.items() if v is not None}
     return client.request("GET", f"/v1/platform/addon-reviews", params=params, json=None)
 
-def addon_reviews_platform_remove(client: Client, id: str) -> Any:
+def addon_reviews_platform_remove(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/platform/addon-reviews/{id} — addonReviewsPlatformV1_Remove."""
-    return client.request("DELETE", f"/v1/platform/addon-reviews/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/platform/addon-reviews/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- addons ------------------------------------------------------
@@ -91,96 +93,96 @@ def addons_get_all(client: Client, page_index: Any = None, page_size: Any = None
     params = {k: v for k, v in {"pageIndex": page_index, "pageSize": page_size, "search": search, "sort": sort, "includeLicensed": include_licensed}.items() if v is not None}
     return client.request("GET", f"/v1/addons", params=params, json=None)
 
-def addons_create(client: Client, body: dict[str, Any]) -> Any:
+def addons_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/addons — addonsV1_Create."""
-    return client.request("POST", f"/v1/addons", params=None, json=body)
+    return client.request("POST", f"/v1/addons", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def addons_parse_definition(client: Client, body: dict[str, Any]) -> Any:
+def addons_parse_definition(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/addons/definition/parse — addonsV1_ParseDefinition."""
-    return client.request("POST", f"/v1/addons/definition/parse", params=None, json=body)
+    return client.request("POST", f"/v1/addons/definition/parse", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def addons_get_licensed(client: Client) -> Any:
     """GET /v1/addons/licensed — addonsV1_GetLicensed."""
     return client.request("GET", f"/v1/addons/licensed", params=None, json=None)
 
-def addons_claim_free_addon(client: Client, addon_id: str) -> Any:
+def addons_claim_free_addon(client: Client, addon_id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/addons/{addonId}/claim — addonsV1_ClaimFreeAddon."""
-    return client.request("POST", f"/v1/addons/{addon_id}/claim", params=None, json=None)
+    return client.request("POST", f"/v1/addons/{quote(str(addon_id), safe='')}/claim", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def addons_get_entitlements(client: Client, addon_id: str, page_index: Any = None, page_size: Any = None) -> Any:
     """GET /v1/addons/{addonId}/entitlements — addonsV1_GetEntitlements."""
     params = {k: v for k, v in {"pageIndex": page_index, "pageSize": page_size}.items() if v is not None}
-    return client.request("GET", f"/v1/addons/{addon_id}/entitlements", params=params, json=None)
+    return client.request("GET", f"/v1/addons/{quote(str(addon_id), safe='')}/entitlements", params=params, json=None)
 
-def addons_grant_entitlement(client: Client, addon_id: str, body: dict[str, Any]) -> Any:
+def addons_grant_entitlement(client: Client, addon_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/addons/{addonId}/entitlements — addonsV1_GrantEntitlement."""
-    return client.request("POST", f"/v1/addons/{addon_id}/entitlements", params=None, json=body)
+    return client.request("POST", f"/v1/addons/{quote(str(addon_id), safe='')}/entitlements", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def addons_get_reviews(client: Client, addon_id: str, page_index: Any = None, page_size: Any = None) -> Any:
     """GET /v1/addons/{addonId}/reviews — addonsV1_GetReviews."""
     params = {k: v for k, v in {"pageIndex": page_index, "pageSize": page_size}.items() if v is not None}
-    return client.request("GET", f"/v1/addons/{addon_id}/reviews", params=params, json=None)
+    return client.request("GET", f"/v1/addons/{quote(str(addon_id), safe='')}/reviews", params=params, json=None)
 
-def addons_delete_own_review(client: Client, addon_id: str) -> Any:
+def addons_delete_own_review(client: Client, addon_id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/addons/{addonId}/reviews/mine — addonsV1_DeleteOwnReview."""
-    return client.request("DELETE", f"/v1/addons/{addon_id}/reviews/mine", params=None, json=None)
+    return client.request("DELETE", f"/v1/addons/{quote(str(addon_id), safe='')}/reviews/mine", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def addons_get_own_review(client: Client, addon_id: str) -> Any:
     """GET /v1/addons/{addonId}/reviews/mine — addonsV1_GetOwnReview."""
-    return client.request("GET", f"/v1/addons/{addon_id}/reviews/mine", params=None, json=None)
+    return client.request("GET", f"/v1/addons/{quote(str(addon_id), safe='')}/reviews/mine", params=None, json=None)
 
-def addons_upsert_own_review(client: Client, addon_id: str, body: dict[str, Any]) -> Any:
+def addons_upsert_own_review(client: Client, addon_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/addons/{addonId}/reviews/mine — addonsV1_UpsertOwnReview."""
-    return client.request("PUT", f"/v1/addons/{addon_id}/reviews/mine", params=None, json=body)
+    return client.request("PUT", f"/v1/addons/{quote(str(addon_id), safe='')}/reviews/mine", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def addons_get_revisions(client: Client, addon_id: str, page_index: Any = None, page_size: Any = None) -> Any:
     """GET /v1/addons/{addonId}/revisions — addonsV1_GetRevisions."""
     params = {k: v for k, v in {"pageIndex": page_index, "pageSize": page_size}.items() if v is not None}
-    return client.request("GET", f"/v1/addons/{addon_id}/revisions", params=params, json=None)
+    return client.request("GET", f"/v1/addons/{quote(str(addon_id), safe='')}/revisions", params=params, json=None)
 
-def addons_create_revision(client: Client, addon_id: str, body: dict[str, Any]) -> Any:
+def addons_create_revision(client: Client, addon_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/addons/{addonId}/revisions — addonsV1_CreateRevision."""
-    return client.request("POST", f"/v1/addons/{addon_id}/revisions", params=None, json=body)
+    return client.request("POST", f"/v1/addons/{quote(str(addon_id), safe='')}/revisions", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def addons_discard_draft(client: Client, addon_id: str, revision_id: str) -> Any:
+def addons_discard_draft(client: Client, addon_id: str, revision_id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/addons/{addonId}/revisions/{revisionId} — addonsV1_DiscardDraft."""
-    return client.request("DELETE", f"/v1/addons/{addon_id}/revisions/{revision_id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/addons/{quote(str(addon_id), safe='')}/revisions/{quote(str(revision_id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def addons_update_revision_draft(client: Client, addon_id: str, revision_id: str, body: dict[str, Any]) -> Any:
+def addons_update_revision_draft(client: Client, addon_id: str, revision_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/addons/{addonId}/revisions/{revisionId} — addonsV1_UpdateRevisionDraft."""
-    return client.request("PUT", f"/v1/addons/{addon_id}/revisions/{revision_id}", params=None, json=body)
+    return client.request("PUT", f"/v1/addons/{quote(str(addon_id), safe='')}/revisions/{quote(str(revision_id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def addons_publish_revision(client: Client, addon_id: str, revision_id: str) -> Any:
+def addons_publish_revision(client: Client, addon_id: str, revision_id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/addons/{addonId}/revisions/{revisionId}/publish — addonsV1_PublishRevision."""
-    return client.request("POST", f"/v1/addons/{addon_id}/revisions/{revision_id}/publish", params=None, json=None)
+    return client.request("POST", f"/v1/addons/{quote(str(addon_id), safe='')}/revisions/{quote(str(revision_id), safe='')}/publish", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def addons_delete(client: Client, id: str) -> Any:
+def addons_delete(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/addons/{id} — addonsV1_Delete."""
-    return client.request("DELETE", f"/v1/addons/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/addons/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def addons_get(client: Client, id: str) -> Any:
     """GET /v1/addons/{id} — addonsV1_Get."""
-    return client.request("GET", f"/v1/addons/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/addons/{quote(str(id), safe='')}", params=None, json=None)
 
-def addons_update(client: Client, id: str, body: dict[str, Any]) -> Any:
+def addons_update(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/addons/{id} — addonsV1_Update."""
-    return client.request("PUT", f"/v1/addons/{id}", params=None, json=body)
+    return client.request("PUT", f"/v1/addons/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def addons_upload_screenshots(client: Client, id: str) -> Any:
+def addons_upload_screenshots(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/addons/{id}/screenshots — addonsV1_UploadScreenshots."""
-    return client.request("POST", f"/v1/addons/{id}/screenshots", params=None, json=None)
+    return client.request("POST", f"/v1/addons/{quote(str(id), safe='')}/screenshots", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def addons_reorder_screenshots(client: Client, id: str, body: dict[str, Any]) -> Any:
+def addons_reorder_screenshots(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/addons/{id}/screenshots/order — addonsV1_ReorderScreenshots."""
-    return client.request("PUT", f"/v1/addons/{id}/screenshots/order", params=None, json=body)
+    return client.request("PUT", f"/v1/addons/{quote(str(id), safe='')}/screenshots/order", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def addons_delete_screenshot(client: Client, id: str, index: str) -> Any:
+def addons_delete_screenshot(client: Client, id: str, index: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/addons/{id}/screenshots/{index} — addonsV1_DeleteScreenshot."""
-    return client.request("DELETE", f"/v1/addons/{id}/screenshots/{index}", params=None, json=None)
+    return client.request("DELETE", f"/v1/addons/{quote(str(id), safe='')}/screenshots/{quote(str(index), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def addons_upload_thumbnail(client: Client, id: str) -> Any:
+def addons_upload_thumbnail(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/addons/{id}/thumbnail — addonsV1_UploadThumbnail."""
-    return client.request("POST", f"/v1/addons/{id}/thumbnail", params=None, json=None)
+    return client.request("POST", f"/v1/addons/{quote(str(id), safe='')}/thumbnail", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- administration ----------------------------------------------
@@ -201,17 +203,17 @@ def administration_get_periodic_work(client: Client) -> Any:
     """GET /v1/administration/periodic — administrationV1_GetPeriodicWork."""
     return client.request("GET", f"/v1/administration/periodic", params=None, json=None)
 
-def administration_run_periodic_work(client: Client, name: str) -> Any:
+def administration_run_periodic_work(client: Client, name: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/periodic/{name}/run — administrationV1_RunPeriodicWork."""
-    return client.request("POST", f"/v1/administration/periodic/{name}/run", params=None, json=None)
+    return client.request("POST", f"/v1/administration/periodic/{quote(str(name), safe='')}/run", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def administration_get_runtime(client: Client) -> Any:
     """GET /v1/administration/runtime — administrationV1_GetRuntime."""
     return client.request("GET", f"/v1/administration/runtime", params=None, json=None)
 
-def administration_clear_traffic(client: Client) -> Any:
+def administration_clear_traffic(client: Client, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/administration/traffic — administrationV1_ClearTraffic."""
-    return client.request("DELETE", f"/v1/administration/traffic", params=None, json=None)
+    return client.request("DELETE", f"/v1/administration/traffic", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def administration_get_traffic(client: Client) -> Any:
     """GET /v1/administration/traffic — administrationV1_GetTraffic."""
@@ -224,32 +226,32 @@ def api_bans_administration_get_all(client: Client) -> Any:
     """GET /v1/administration/traffic/bans — apiBansAdministrationV1_GetAll."""
     return client.request("GET", f"/v1/administration/traffic/bans", params=None, json=None)
 
-def api_bans_administration_create(client: Client, body: dict[str, Any]) -> Any:
+def api_bans_administration_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/traffic/bans — apiBansAdministrationV1_Create."""
-    return client.request("POST", f"/v1/administration/traffic/bans", params=None, json=body)
+    return client.request("POST", f"/v1/administration/traffic/bans", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def api_bans_administration_remove(client: Client, id: str) -> Any:
+def api_bans_administration_remove(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/administration/traffic/bans/{id} — apiBansAdministrationV1_Remove."""
-    return client.request("DELETE", f"/v1/administration/traffic/bans/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/administration/traffic/bans/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- apiKeys -----------------------------------------------------
 
-def api_keys_revoke_all(client: Client) -> Any:
+def api_keys_revoke_all(client: Client, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/apikeys — apiKeysV1_RevokeAll."""
-    return client.request("DELETE", f"/v1/apikeys", params=None, json=None)
+    return client.request("DELETE", f"/v1/apikeys", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def api_keys_get_all(client: Client) -> Any:
     """GET /v1/apikeys — apiKeysV1_GetAll."""
     return client.request("GET", f"/v1/apikeys", params=None, json=None)
 
-def api_keys_create(client: Client, body: dict[str, Any]) -> Any:
+def api_keys_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/apikeys — apiKeysV1_Create."""
-    return client.request("POST", f"/v1/apikeys", params=None, json=body)
+    return client.request("POST", f"/v1/apikeys", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def api_keys_revoke(client: Client, id: str) -> Any:
+def api_keys_revoke(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/apikeys/{id} — apiKeysV1_Revoke."""
-    return client.request("DELETE", f"/v1/apikeys/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/apikeys/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- apiKeysPlatform ---------------------------------------------
@@ -259,44 +261,44 @@ def api_keys_platform_get_all(client: Client, page_index: Any = None, page_size:
     params = {k: v for k, v in {"pageIndex": page_index, "pageSize": page_size}.items() if v is not None}
     return client.request("GET", f"/v1/platform/apikeys", params=params, json=None)
 
-def api_keys_platform_revoke(client: Client, id: str) -> Any:
+def api_keys_platform_revoke(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/platform/apikeys/{id} — apiKeysPlatformV1_Revoke."""
-    return client.request("DELETE", f"/v1/platform/apikeys/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/platform/apikeys/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def api_keys_platform_reset_usage(client: Client, id: str) -> Any:
+def api_keys_platform_reset_usage(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/platform/apikeys/{id}/reset-usage — apiKeysPlatformV1_ResetUsage."""
-    return client.request("POST", f"/v1/platform/apikeys/{id}/reset-usage", params=None, json=None)
+    return client.request("POST", f"/v1/platform/apikeys/{quote(str(id), safe='')}/reset-usage", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def api_keys_platform_get_usage(client: Client, id: str) -> Any:
     """GET /v1/platform/apikeys/{id}/usage — apiKeysPlatformV1_GetUsage."""
-    return client.request("GET", f"/v1/platform/apikeys/{id}/usage", params=None, json=None)
+    return client.request("GET", f"/v1/platform/apikeys/{quote(str(id), safe='')}/usage", params=None, json=None)
 
 
 # ---- assetRevisions ----------------------------------------------
 
 def asset_revisions_list(client: Client, id: str) -> Any:
     """GET /v1/polysta/assets/{id}/revisions — assetRevisionsV1_List."""
-    return client.request("GET", f"/v1/polysta/assets/{id}/revisions", params=None, json=None)
+    return client.request("GET", f"/v1/polysta/assets/{quote(str(id), safe='')}/revisions", params=None, json=None)
 
-def asset_revisions_add(client: Client, id: str, body: dict[str, Any]) -> Any:
+def asset_revisions_add(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/polysta/assets/{id}/revisions — assetRevisionsV1_Add."""
-    return client.request("POST", f"/v1/polysta/assets/{id}/revisions", params=None, json=body)
+    return client.request("POST", f"/v1/polysta/assets/{quote(str(id), safe='')}/revisions", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def asset_revisions_get(client: Client, id: str, number: str) -> Any:
     """GET /v1/polysta/assets/{id}/revisions/{number} — assetRevisionsV1_Get."""
-    return client.request("GET", f"/v1/polysta/assets/{id}/revisions/{number}", params=None, json=None)
+    return client.request("GET", f"/v1/polysta/assets/{quote(str(id), safe='')}/revisions/{quote(str(number), safe='')}", params=None, json=None)
 
-def asset_revisions_set_bounds(client: Client, id: str, number: str, body: dict[str, Any]) -> Any:
+def asset_revisions_set_bounds(client: Client, id: str, number: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/polysta/assets/{id}/revisions/{number}/bounds — assetRevisionsV1_SetBounds."""
-    return client.request("PUT", f"/v1/polysta/assets/{id}/revisions/{number}/bounds", params=None, json=body)
+    return client.request("PUT", f"/v1/polysta/assets/{quote(str(id), safe='')}/revisions/{quote(str(number), safe='')}/bounds", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def asset_revisions_set_preview(client: Client, id: str, number: str) -> Any:
+def asset_revisions_set_preview(client: Client, id: str, number: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/polysta/assets/{id}/revisions/{number}/preview — assetRevisionsV1_SetPreview."""
-    return client.request("PUT", f"/v1/polysta/assets/{id}/revisions/{number}/preview", params=None, json=None)
+    return client.request("PUT", f"/v1/polysta/assets/{quote(str(id), safe='')}/revisions/{quote(str(number), safe='')}/preview", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def asset_revisions_restore(client: Client, id: str, number: str) -> Any:
+def asset_revisions_restore(client: Client, id: str, number: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/polysta/assets/{id}/revisions/{number}/restore — assetRevisionsV1_Restore."""
-    return client.request("POST", f"/v1/polysta/assets/{id}/revisions/{number}/restore", params=None, json=None)
+    return client.request("POST", f"/v1/polysta/assets/{quote(str(id), safe='')}/revisions/{quote(str(number), safe='')}/restore", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- assets ------------------------------------------------------
@@ -306,33 +308,33 @@ def assets_list(client: Client, search: Any = None, kind: Any = None, tag: Any =
     params = {k: v for k, v in {"search": search, "kind": kind, "tag": tag, "page": page, "pageSize": page_size}.items() if v is not None}
     return client.request("GET", f"/v1/polysta/assets", params=params, json=None)
 
-def assets_create(client: Client, body: dict[str, Any]) -> Any:
+def assets_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/polysta/assets — assetsV1_Create."""
-    return client.request("POST", f"/v1/polysta/assets", params=None, json=body)
+    return client.request("POST", f"/v1/polysta/assets", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def assets_without_preview(client: Client, body: dict[str, Any]) -> Any:
+def assets_without_preview(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/polysta/assets/without-preview — assetsV1_WithoutPreview."""
-    return client.request("POST", f"/v1/polysta/assets/without-preview", params=None, json=body)
+    return client.request("POST", f"/v1/polysta/assets/without-preview", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def assets_delete(client: Client, id: str) -> Any:
+def assets_delete(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/polysta/assets/{id} — assetsV1_Delete."""
-    return client.request("DELETE", f"/v1/polysta/assets/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/polysta/assets/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def assets_get(client: Client, id: str) -> Any:
     """GET /v1/polysta/assets/{id} — assetsV1_Get."""
-    return client.request("GET", f"/v1/polysta/assets/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/polysta/assets/{quote(str(id), safe='')}", params=None, json=None)
 
-def assets_update(client: Client, id: str, body: dict[str, Any]) -> Any:
+def assets_update(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/polysta/assets/{id} — assetsV1_Update."""
-    return client.request("PUT", f"/v1/polysta/assets/{id}", params=None, json=body)
+    return client.request("PUT", f"/v1/polysta/assets/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def assets_copy(client: Client, id: str, body: dict[str, Any]) -> Any:
+def assets_copy(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/polysta/assets/{id}/copy — assetsV1_Copy."""
-    return client.request("POST", f"/v1/polysta/assets/{id}/copy", params=None, json=body)
+    return client.request("POST", f"/v1/polysta/assets/{quote(str(id), safe='')}/copy", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def assets_usage(client: Client, id: str) -> Any:
     """GET /v1/polysta/assets/{id}/usage — assetsV1_Usage."""
-    return client.request("GET", f"/v1/polysta/assets/{id}/usage", params=None, json=None)
+    return client.request("GET", f"/v1/polysta/assets/{quote(str(id), safe='')}/usage", params=None, json=None)
 
 
 # ---- backups -----------------------------------------------------
@@ -341,36 +343,36 @@ def backups_get_backups(client: Client) -> Any:
     """GET /v1/backups — backupsV1_GetBackups."""
     return client.request("GET", f"/v1/backups", params=None, json=None)
 
-def backups_perform_backup(client: Client) -> Any:
+def backups_perform_backup(client: Client, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/backups — backupsV1_PerformBackup."""
-    return client.request("POST", f"/v1/backups", params=None, json=None)
+    return client.request("POST", f"/v1/backups", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def backups_delete(client: Client, id: str) -> Any:
+def backups_delete(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/backups/{id} — backupsV1_Delete."""
-    return client.request("DELETE", f"/v1/backups/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/backups/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def backups_update(client: Client, id: str, body: dict[str, Any]) -> Any:
+def backups_update(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PATCH /v1/backups/{id} — backupsV1_Update."""
-    return client.request("PATCH", f"/v1/backups/{id}", params=None, json=body)
+    return client.request("PATCH", f"/v1/backups/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def backups_get_download_url(client: Client, id: str) -> Any:
     """GET /v1/backups/{id}/download — backupsV1_GetDownloadUrl."""
-    return client.request("GET", f"/v1/backups/{id}/download", params=None, json=None)
+    return client.request("GET", f"/v1/backups/{quote(str(id), safe='')}/download", params=None, json=None)
 
-def backups_restore(client: Client, id: str) -> Any:
+def backups_restore(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/backups/{id}/restore — backupsV1_Restore."""
-    return client.request("POST", f"/v1/backups/{id}/restore", params=None, json=None)
+    return client.request("POST", f"/v1/backups/{quote(str(id), safe='')}/restore", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- billing -----------------------------------------------------
 
-def billing_purchase_addon(client: Client, addon_id: str, body: dict[str, Any]) -> Any:
+def billing_purchase_addon(client: Client, addon_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/billing/addons/{addonId}/purchase — billingV1_PurchaseAddon."""
-    return client.request("POST", f"/v1/billing/addons/{addon_id}/purchase", params=None, json=body)
+    return client.request("POST", f"/v1/billing/addons/{quote(str(addon_id), safe='')}/purchase", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def billing_create_checkout(client: Client, body: dict[str, Any]) -> Any:
+def billing_create_checkout(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/billing/checkout — billingV1_CreateCheckout."""
-    return client.request("POST", f"/v1/billing/checkout", params=None, json=body)
+    return client.request("POST", f"/v1/billing/checkout", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def billing_preview_coupon(client: Client, target_type: Any = None, target_id: Any = None, coupon_code: Any = None) -> Any:
     """GET /v1/billing/checkout/preview — billingV1_PreviewCoupon."""
@@ -381,9 +383,9 @@ def billing_get_payment_user(client: Client) -> Any:
     """GET /v1/billing/payment-user — billingV1_GetPaymentUser."""
     return client.request("GET", f"/v1/billing/payment-user", params=None, json=None)
 
-def billing_set_payment_user(client: Client, body: dict[str, Any]) -> Any:
+def billing_set_payment_user(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/billing/payment-user — billingV1_SetPaymentUser."""
-    return client.request("PUT", f"/v1/billing/payment-user", params=None, json=body)
+    return client.request("PUT", f"/v1/billing/payment-user", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- billingAdministration ---------------------------------------
@@ -393,96 +395,96 @@ def billing_administration_get_ledger(client: Client, player_id: Any = None, ent
     params = {k: v for k, v in {"playerId": player_id, "entitlementId": entitlement_id, "type": type, "pageIndex": page_index, "pageSize": page_size, "module": module}.items() if v is not None}
     return client.request("GET", f"/v1/administration/billing/ledger", params=params, json=None)
 
-def billing_administration_add_manual_adjustment(client: Client, body: dict[str, Any], module: Any = None) -> Any:
+def billing_administration_add_manual_adjustment(client: Client, body: dict[str, Any], module: Any = None, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/billing/ledger/adjustments — billingAdministrationV1_AddManualAdjustment."""
     params = {k: v for k, v in {"module": module}.items() if v is not None}
-    return client.request("POST", f"/v1/administration/billing/ledger/adjustments", params=params, json=body)
+    return client.request("POST", f"/v1/administration/billing/ledger/adjustments", params=params, json=body, confirm=confirm, dry_run=dry_run)
 
-def billing_administration_set_ledger_entry_available(client: Client, id: str) -> Any:
+def billing_administration_set_ledger_entry_available(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/billing/ledger/{id}/set-available — billingAdministrationV1_SetLedgerEntryAvailable."""
-    return client.request("POST", f"/v1/administration/billing/ledger/{id}/set-available", params=None, json=None)
+    return client.request("POST", f"/v1/administration/billing/ledger/{quote(str(id), safe='')}/set-available", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def billing_administration_get_all_payouts(client: Client, status: Any = None, page_index: Any = None, page_size: Any = None, module: Any = None) -> Any:
     """GET /v1/administration/billing/payouts — billingAdministrationV1_GetAllPayouts."""
     params = {k: v for k, v in {"status": status, "pageIndex": page_index, "pageSize": page_size, "module": module}.items() if v is not None}
     return client.request("GET", f"/v1/administration/billing/payouts", params=params, json=None)
 
-def billing_administration_approve_payout(client: Client, payout_request_id: str, body: dict[str, Any]) -> Any:
+def billing_administration_approve_payout(client: Client, payout_request_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/billing/payouts/{payoutRequestId}/approve — billingAdministrationV1_ApprovePayout."""
-    return client.request("POST", f"/v1/administration/billing/payouts/{payout_request_id}/approve", params=None, json=body)
+    return client.request("POST", f"/v1/administration/billing/payouts/{quote(str(payout_request_id), safe='')}/approve", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def billing_administration_mark_payout_paid(client: Client, payout_request_id: str, body: dict[str, Any]) -> Any:
+def billing_administration_mark_payout_paid(client: Client, payout_request_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/billing/payouts/{payoutRequestId}/mark-paid — billingAdministrationV1_MarkPayoutPaid."""
-    return client.request("POST", f"/v1/administration/billing/payouts/{payout_request_id}/mark-paid", params=None, json=body)
+    return client.request("POST", f"/v1/administration/billing/payouts/{quote(str(payout_request_id), safe='')}/mark-paid", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def billing_administration_reject_payout(client: Client, payout_request_id: str, body: dict[str, Any]) -> Any:
+def billing_administration_reject_payout(client: Client, payout_request_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/billing/payouts/{payoutRequestId}/reject — billingAdministrationV1_RejectPayout."""
-    return client.request("POST", f"/v1/administration/billing/payouts/{payout_request_id}/reject", params=None, json=body)
+    return client.request("POST", f"/v1/administration/billing/payouts/{quote(str(payout_request_id), safe='')}/reject", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- billingPlatform ---------------------------------------------
 
-def billing_platform_refund_addon_purchase(client: Client, entitlement_id: str) -> Any:
+def billing_platform_refund_addon_purchase(client: Client, entitlement_id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/platform/billing/entitlements/{entitlementId}/refund — billingPlatformV1_RefundAddonPurchase."""
-    return client.request("POST", f"/v1/platform/billing/entitlements/{entitlement_id}/refund", params=None, json=None)
+    return client.request("POST", f"/v1/platform/billing/entitlements/{quote(str(entitlement_id), safe='')}/refund", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def billing_platform_get_ledger(client: Client, player_id: Any = None, entitlement_id: Any = None, type: Any = None, page_index: Any = None, page_size: Any = None) -> Any:
     """GET /v1/platform/billing/ledger — billingPlatformV1_GetLedger."""
     params = {k: v for k, v in {"playerId": player_id, "entitlementId": entitlement_id, "type": type, "pageIndex": page_index, "pageSize": page_size}.items() if v is not None}
     return client.request("GET", f"/v1/platform/billing/ledger", params=params, json=None)
 
-def billing_platform_add_manual_adjustment(client: Client, body: dict[str, Any]) -> Any:
+def billing_platform_add_manual_adjustment(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/platform/billing/ledger/adjustments — billingPlatformV1_AddManualAdjustment."""
-    return client.request("POST", f"/v1/platform/billing/ledger/adjustments", params=None, json=body)
+    return client.request("POST", f"/v1/platform/billing/ledger/adjustments", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def billing_platform_set_ledger_entry_available(client: Client, id: str) -> Any:
+def billing_platform_set_ledger_entry_available(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/platform/billing/ledger/{id}/set-available — billingPlatformV1_SetLedgerEntryAvailable."""
-    return client.request("POST", f"/v1/platform/billing/ledger/{id}/set-available", params=None, json=None)
+    return client.request("POST", f"/v1/platform/billing/ledger/{quote(str(id), safe='')}/set-available", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def billing_platform_get_all_payouts(client: Client, status: Any = None, page_index: Any = None, page_size: Any = None) -> Any:
     """GET /v1/platform/billing/payouts — billingPlatformV1_GetAllPayouts."""
     params = {k: v for k, v in {"status": status, "pageIndex": page_index, "pageSize": page_size}.items() if v is not None}
     return client.request("GET", f"/v1/platform/billing/payouts", params=params, json=None)
 
-def billing_platform_approve_payout(client: Client, payout_request_id: str, body: dict[str, Any]) -> Any:
+def billing_platform_approve_payout(client: Client, payout_request_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/platform/billing/payouts/{payoutRequestId}/approve — billingPlatformV1_ApprovePayout."""
-    return client.request("POST", f"/v1/platform/billing/payouts/{payout_request_id}/approve", params=None, json=body)
+    return client.request("POST", f"/v1/platform/billing/payouts/{quote(str(payout_request_id), safe='')}/approve", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def billing_platform_mark_payout_paid(client: Client, payout_request_id: str, body: dict[str, Any]) -> Any:
+def billing_platform_mark_payout_paid(client: Client, payout_request_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/platform/billing/payouts/{payoutRequestId}/mark-paid — billingPlatformV1_MarkPayoutPaid."""
-    return client.request("POST", f"/v1/platform/billing/payouts/{payout_request_id}/mark-paid", params=None, json=body)
+    return client.request("POST", f"/v1/platform/billing/payouts/{quote(str(payout_request_id), safe='')}/mark-paid", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def billing_platform_reject_payout(client: Client, payout_request_id: str, body: dict[str, Any]) -> Any:
+def billing_platform_reject_payout(client: Client, payout_request_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/platform/billing/payouts/{payoutRequestId}/reject — billingPlatformV1_RejectPayout."""
-    return client.request("POST", f"/v1/platform/billing/payouts/{payout_request_id}/reject", params=None, json=body)
+    return client.request("POST", f"/v1/platform/billing/payouts/{quote(str(payout_request_id), safe='')}/reject", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- blobs -------------------------------------------------------
 
-def blobs_confirm_uploads(client: Client, body: dict[str, Any]) -> Any:
+def blobs_confirm_uploads(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/polysta/blobs/confirm — blobsV1_ConfirmUploads."""
-    return client.request("POST", f"/v1/polysta/blobs/confirm", params=None, json=body)
+    return client.request("POST", f"/v1/polysta/blobs/confirm", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def blobs_request_uploads(client: Client, body: dict[str, Any]) -> Any:
+def blobs_request_uploads(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/polysta/blobs/uploads — blobsV1_RequestUploads."""
-    return client.request("POST", f"/v1/polysta/blobs/uploads", params=None, json=body)
+    return client.request("POST", f"/v1/polysta/blobs/uploads", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- cache -------------------------------------------------------
 
-def cache_clear(client: Client) -> Any:
+def cache_clear(client: Client, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/administration/cache — cacheV1_Clear."""
-    return client.request("DELETE", f"/v1/administration/cache", params=None, json=None)
+    return client.request("DELETE", f"/v1/administration/cache", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def cache_get_entries(client: Client, search: Any = None, prefix: Any = None, sort: Any = None, descending: Any = None, skip: Any = None, take: Any = None) -> Any:
     """GET /v1/administration/cache/entries — cacheV1_GetEntries."""
     params = {k: v for k, v in {"search": search, "prefix": prefix, "sort": sort, "descending": descending, "skip": skip, "take": take}.items() if v is not None}
     return client.request("GET", f"/v1/administration/cache/entries", params=params, json=None)
 
-def cache_remove_entry(client: Client, key: Any = None) -> Any:
+def cache_remove_entry(client: Client, key: Any = None, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/administration/cache/entry — cacheV1_RemoveEntry."""
     params = {k: v for k, v in {"key": key}.items() if v is not None}
-    return client.request("DELETE", f"/v1/administration/cache/entry", params=params, json=None)
+    return client.request("DELETE", f"/v1/administration/cache/entry", params=params, json=None, confirm=confirm, dry_run=dry_run)
 
 def cache_get_entry(client: Client, key: Any = None) -> Any:
     """GET /v1/administration/cache/entry — cacheV1_GetEntry."""
@@ -505,10 +507,10 @@ def changelog_administration_get_all(client: Client, project: Any = None) -> Any
     params = {k: v for k, v in {"project": project}.items() if v is not None}
     return client.request("GET", f"/v1/administration/changelog", params=params, json=None)
 
-def changelog_administration_create(client: Client, body: dict[str, Any], project: Any = None) -> Any:
+def changelog_administration_create(client: Client, body: dict[str, Any], project: Any = None, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/changelog — changelogAdministrationV1_Create."""
     params = {k: v for k, v in {"project": project}.items() if v is not None}
-    return client.request("POST", f"/v1/administration/changelog", params=params, json=body)
+    return client.request("POST", f"/v1/administration/changelog", params=params, json=body, confirm=confirm, dry_run=dry_run)
 
 def changelog_administration_get_projects(client: Client) -> Any:
     """GET /v1/administration/changelog/projects — changelogAdministrationV1_GetProjects."""
@@ -517,22 +519,22 @@ def changelog_administration_get_projects(client: Client) -> Any:
 def changelog_administration_get(client: Client, id: str, project: Any = None) -> Any:
     """GET /v1/administration/changelog/{id} — changelogAdministrationV1_Get."""
     params = {k: v for k, v in {"project": project}.items() if v is not None}
-    return client.request("GET", f"/v1/administration/changelog/{id}", params=params, json=None)
+    return client.request("GET", f"/v1/administration/changelog/{quote(str(id), safe='')}", params=params, json=None)
 
-def changelog_administration_update(client: Client, id: str, body: dict[str, Any], project: Any = None) -> Any:
+def changelog_administration_update(client: Client, id: str, body: dict[str, Any], project: Any = None, confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/administration/changelog/{id} — changelogAdministrationV1_Update."""
     params = {k: v for k, v in {"project": project}.items() if v is not None}
-    return client.request("PUT", f"/v1/administration/changelog/{id}", params=params, json=body)
+    return client.request("PUT", f"/v1/administration/changelog/{quote(str(id), safe='')}", params=params, json=body, confirm=confirm, dry_run=dry_run)
 
-def changelog_administration_archive(client: Client, id: str, project: Any = None) -> Any:
+def changelog_administration_archive(client: Client, id: str, project: Any = None, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/changelog/{id}/archive — changelogAdministrationV1_Archive."""
     params = {k: v for k, v in {"project": project}.items() if v is not None}
-    return client.request("POST", f"/v1/administration/changelog/{id}/archive", params=params, json=None)
+    return client.request("POST", f"/v1/administration/changelog/{quote(str(id), safe='')}/archive", params=params, json=None, confirm=confirm, dry_run=dry_run)
 
-def changelog_administration_publish(client: Client, id: str, project: Any = None) -> Any:
+def changelog_administration_publish(client: Client, id: str, project: Any = None, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/changelog/{id}/publish — changelogAdministrationV1_Publish."""
     params = {k: v for k, v in {"project": project}.items() if v is not None}
-    return client.request("POST", f"/v1/administration/changelog/{id}/publish", params=params, json=None)
+    return client.request("POST", f"/v1/administration/changelog/{quote(str(id), safe='')}/publish", params=params, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- config ------------------------------------------------------
@@ -553,26 +555,26 @@ def core_tenants_list_memberships(client: Client) -> Any:
     """GET /v1/identity/core-tenants — coreTenantsV1_ListMemberships."""
     return client.request("GET", f"/v1/identity/core-tenants", params=None, json=None)
 
-def core_tenants_create(client: Client, body: dict[str, Any]) -> Any:
+def core_tenants_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/identity/core-tenants — coreTenantsV1_Create."""
-    return client.request("POST", f"/v1/identity/core-tenants", params=None, json=body)
+    return client.request("POST", f"/v1/identity/core-tenants", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def core_tenants_list_invites(client: Client, tenant_id: str, page: Any = None) -> Any:
     """GET /v1/identity/core-tenants/{tenantId}/invites — coreTenantsV1_ListInvites."""
     params = {k: v for k, v in {"page": page}.items() if v is not None}
-    return client.request("GET", f"/v1/identity/core-tenants/{tenant_id}/invites", params=params, json=None)
+    return client.request("GET", f"/v1/identity/core-tenants/{quote(str(tenant_id), safe='')}/invites", params=params, json=None)
 
-def core_tenants_create_invite(client: Client, tenant_id: str, body: dict[str, Any]) -> Any:
+def core_tenants_create_invite(client: Client, tenant_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/identity/core-tenants/{tenantId}/invites — coreTenantsV1_CreateInvite."""
-    return client.request("POST", f"/v1/identity/core-tenants/{tenant_id}/invites", params=None, json=body)
+    return client.request("POST", f"/v1/identity/core-tenants/{quote(str(tenant_id), safe='')}/invites", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def core_tenants_redeem_invite(client: Client, tenant_id: str, body: dict[str, Any]) -> Any:
+def core_tenants_redeem_invite(client: Client, tenant_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/identity/core-tenants/{tenantId}/invites/accept — coreTenantsV1_RedeemInvite."""
-    return client.request("POST", f"/v1/identity/core-tenants/{tenant_id}/invites/accept", params=None, json=body)
+    return client.request("POST", f"/v1/identity/core-tenants/{quote(str(tenant_id), safe='')}/invites/accept", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def core_tenants_revoke_invite(client: Client, tenant_id: str, invite_id: str) -> Any:
+def core_tenants_revoke_invite(client: Client, tenant_id: str, invite_id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/identity/core-tenants/{tenantId}/invites/{inviteId} — coreTenantsV1_RevokeInvite."""
-    return client.request("DELETE", f"/v1/identity/core-tenants/{tenant_id}/invites/{invite_id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/identity/core-tenants/{quote(str(tenant_id), safe='')}/invites/{quote(str(invite_id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- coupons -----------------------------------------------------
@@ -581,24 +583,24 @@ def coupons_get_all(client: Client) -> Any:
     """GET /v1/coupons — couponsV1_GetAll."""
     return client.request("GET", f"/v1/coupons", params=None, json=None)
 
-def coupons_create(client: Client, body: dict[str, Any]) -> Any:
+def coupons_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/coupons — couponsV1_Create."""
-    return client.request("POST", f"/v1/coupons", params=None, json=body)
+    return client.request("POST", f"/v1/coupons", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def coupons_delete(client: Client, id: str) -> Any:
+def coupons_delete(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/coupons/{id} — couponsV1_Delete."""
-    return client.request("DELETE", f"/v1/coupons/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/coupons/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def coupons_update(client: Client, id: str, body: dict[str, Any]) -> Any:
+def coupons_update(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/coupons/{id} — couponsV1_Update."""
-    return client.request("PUT", f"/v1/coupons/{id}", params=None, json=body)
+    return client.request("PUT", f"/v1/coupons/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- dashboard ---------------------------------------------------
 
-def dashboard_update_announcements(client: Client, body: dict[str, Any]) -> Any:
+def dashboard_update_announcements(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/dashboard/announcements — dashboardV1_UpdateAnnouncements."""
-    return client.request("PUT", f"/v1/dashboard/announcements", params=None, json=body)
+    return client.request("PUT", f"/v1/dashboard/announcements", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def dashboard_get_player_dashboard(client: Client) -> Any:
     """GET /v1/dashboard/player — dashboardV1_GetPlayerDashboard."""
@@ -623,13 +625,13 @@ def entitlements_administration_get_all(client: Client, page_index: Any = None, 
     params = {k: v for k, v in {"pageIndex": page_index, "pageSize": page_size, "module": module}.items() if v is not None}
     return client.request("GET", f"/v1/administration/entitlements", params=params, json=None)
 
-def entitlements_administration_grant_capability(client: Client, body: dict[str, Any]) -> Any:
+def entitlements_administration_grant_capability(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/administration/entitlements/capabilities — entitlementsAdministrationV1_GrantCapability."""
-    return client.request("POST", f"/v1/administration/entitlements/capabilities", params=None, json=body)
+    return client.request("POST", f"/v1/administration/entitlements/capabilities", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def entitlements_administration_revoke(client: Client, id: str) -> Any:
+def entitlements_administration_revoke(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/administration/entitlements/{id} — entitlementsAdministrationV1_Revoke."""
-    return client.request("DELETE", f"/v1/administration/entitlements/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/administration/entitlements/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- entitlementsPlatform ----------------------------------------
@@ -639,13 +641,13 @@ def entitlements_platform_get_all(client: Client, page_index: Any = None, page_s
     params = {k: v for k, v in {"pageIndex": page_index, "pageSize": page_size}.items() if v is not None}
     return client.request("GET", f"/v1/platform/entitlements", params=params, json=None)
 
-def entitlements_platform_grant(client: Client, body: dict[str, Any]) -> Any:
+def entitlements_platform_grant(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/platform/entitlements — entitlementsPlatformV1_Grant."""
-    return client.request("POST", f"/v1/platform/entitlements", params=None, json=body)
+    return client.request("POST", f"/v1/platform/entitlements", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def entitlements_platform_revoke(client: Client, id: str) -> Any:
+def entitlements_platform_revoke(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/platform/entitlements/{id} — entitlementsPlatformV1_Revoke."""
-    return client.request("DELETE", f"/v1/platform/entitlements/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/platform/entitlements/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- factions ----------------------------------------------------
@@ -654,9 +656,9 @@ def factions_get_all(client: Client) -> Any:
     """GET /v1/factions — factionsV1_GetAll."""
     return client.request("GET", f"/v1/factions", params=None, json=None)
 
-def factions_cleanup(client: Client, body: dict[str, Any]) -> Any:
+def factions_cleanup(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/factions/cleanup — factionsV1_Cleanup."""
-    return client.request("POST", f"/v1/factions/cleanup", params=None, json=body)
+    return client.request("POST", f"/v1/factions/cleanup", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def factions_get_stale(client: Client, inactive_days: Any = None) -> Any:
     """GET /v1/factions/stale — factionsV1_GetStale."""
@@ -675,43 +677,43 @@ def factions_get_transactions(client: Client, faction_id: Any = None, type: Any 
 
 def factions_get(client: Client, id: str) -> Any:
     """GET /v1/factions/{id} — factionsV1_Get."""
-    return client.request("GET", f"/v1/factions/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/factions/{quote(str(id), safe='')}", params=None, json=None)
 
-def factions_update(client: Client, id: str, body: dict[str, Any]) -> Any:
+def factions_update(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/factions/{id} — factionsV1_Update."""
-    return client.request("PUT", f"/v1/factions/{id}", params=None, json=body)
+    return client.request("PUT", f"/v1/factions/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def factions_remove_banner(client: Client, id: str, body: dict[str, Any]) -> Any:
+def factions_remove_banner(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/factions/{id}/banner/remove — factionsV1_RemoveBanner."""
-    return client.request("POST", f"/v1/factions/{id}/banner/remove", params=None, json=body)
+    return client.request("POST", f"/v1/factions/{quote(str(id), safe='')}/banner/remove", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def factions_disband(client: Client, id: str, body: dict[str, Any]) -> Any:
+def factions_disband(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/factions/{id}/disband — factionsV1_Disband."""
-    return client.request("POST", f"/v1/factions/{id}/disband", params=None, json=body)
+    return client.request("POST", f"/v1/factions/{quote(str(id), safe='')}/disband", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def factions_grant_experience(client: Client, id: str, body: dict[str, Any]) -> Any:
+def factions_grant_experience(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/factions/{id}/experience — factionsV1_GrantExperience."""
-    return client.request("POST", f"/v1/factions/{id}/experience", params=None, json=body)
+    return client.request("POST", f"/v1/factions/{quote(str(id), safe='')}/experience", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def factions_transfer_leadership(client: Client, id: str, body: dict[str, Any]) -> Any:
+def factions_transfer_leadership(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/factions/{id}/leader — factionsV1_TransferLeadership."""
-    return client.request("POST", f"/v1/factions/{id}/leader", params=None, json=body)
+    return client.request("POST", f"/v1/factions/{quote(str(id), safe='')}/leader", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def factions_kick_member(client: Client, id: str, player_id: str, body: dict[str, Any]) -> Any:
+def factions_kick_member(client: Client, id: str, player_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/factions/{id}/members/{playerId}/kick — factionsV1_KickMember."""
-    return client.request("POST", f"/v1/factions/{id}/members/{player_id}/kick", params=None, json=body)
+    return client.request("POST", f"/v1/factions/{quote(str(id), safe='')}/members/{quote(str(player_id), safe='')}/kick", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def factions_set_member_role(client: Client, id: str, player_id: str, body: dict[str, Any]) -> Any:
+def factions_set_member_role(client: Client, id: str, player_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/factions/{id}/members/{playerId}/role — factionsV1_SetMemberRole."""
-    return client.request("PUT", f"/v1/factions/{id}/members/{player_id}/role", params=None, json=body)
+    return client.request("PUT", f"/v1/factions/{quote(str(id), safe='')}/members/{quote(str(player_id), safe='')}/role", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def factions_adjust_balance(client: Client, id: str, body: dict[str, Any]) -> Any:
+def factions_adjust_balance(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/factions/{id}/treasury — factionsV1_AdjustBalance."""
-    return client.request("POST", f"/v1/factions/{id}/treasury", params=None, json=body)
+    return client.request("POST", f"/v1/factions/{quote(str(id), safe='')}/treasury", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def factions_set_upgrade_level(client: Client, id: str, body: dict[str, Any]) -> Any:
+def factions_set_upgrade_level(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/factions/{id}/upgrades — factionsV1_SetUpgradeLevel."""
-    return client.request("PUT", f"/v1/factions/{id}/upgrades", params=None, json=body)
+    return client.request("PUT", f"/v1/factions/{quote(str(id), safe='')}/upgrades", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- featureFlagsAdministration ----------------------------------
@@ -720,39 +722,39 @@ def feature_flags_administration_get_all(client: Client) -> Any:
     """GET /v1/administration/feature-flags — featureFlagsAdministrationV1_GetAll."""
     return client.request("GET", f"/v1/administration/feature-flags", params=None, json=None)
 
-def feature_flags_administration_update(client: Client, flag: str, body: dict[str, Any]) -> Any:
+def feature_flags_administration_update(client: Client, flag: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/administration/feature-flags/{flag} — featureFlagsAdministrationV1_Update."""
-    return client.request("PUT", f"/v1/administration/feature-flags/{flag}", params=None, json=body)
+    return client.request("PUT", f"/v1/administration/feature-flags/{quote(str(flag), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- feedback ----------------------------------------------------
 
-def feedback_submit(client: Client, body: dict[str, Any]) -> Any:
+def feedback_submit(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/feedback — feedbackV1_Submit."""
-    return client.request("POST", f"/v1/feedback", params=None, json=body)
+    return client.request("POST", f"/v1/feedback", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- gameDependencies --------------------------------------------
 
 def game_dependencies_list(client: Client, id: str) -> Any:
     """GET /v1/polysta/games/{id}/dependencies — gameDependenciesV1_List."""
-    return client.request("GET", f"/v1/polysta/games/{id}/dependencies", params=None, json=None)
+    return client.request("GET", f"/v1/polysta/games/{quote(str(id), safe='')}/dependencies", params=None, json=None)
 
-def game_dependencies_bind(client: Client, id: str, body: dict[str, Any]) -> Any:
+def game_dependencies_bind(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/polysta/games/{id}/dependencies — gameDependenciesV1_Bind."""
-    return client.request("POST", f"/v1/polysta/games/{id}/dependencies", params=None, json=body)
+    return client.request("POST", f"/v1/polysta/games/{quote(str(id), safe='')}/dependencies", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def game_dependencies_set(client: Client, id: str, body: dict[str, Any]) -> Any:
+def game_dependencies_set(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/polysta/games/{id}/dependencies — gameDependenciesV1_Set."""
-    return client.request("PUT", f"/v1/polysta/games/{id}/dependencies", params=None, json=body)
+    return client.request("PUT", f"/v1/polysta/games/{quote(str(id), safe='')}/dependencies", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def game_dependencies_resolve(client: Client, id: str, body: dict[str, Any]) -> Any:
+def game_dependencies_resolve(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/polysta/games/{id}/dependencies/resolve — gameDependenciesV1_Resolve."""
-    return client.request("POST", f"/v1/polysta/games/{id}/dependencies/resolve", params=None, json=body)
+    return client.request("POST", f"/v1/polysta/games/{quote(str(id), safe='')}/dependencies/resolve", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def game_dependencies_unbind(client: Client, id: str, asset_id: str) -> Any:
+def game_dependencies_unbind(client: Client, id: str, asset_id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/polysta/games/{id}/dependencies/{assetId} — gameDependenciesV1_Unbind."""
-    return client.request("DELETE", f"/v1/polysta/games/{id}/dependencies/{asset_id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/polysta/games/{quote(str(id), safe='')}/dependencies/{quote(str(asset_id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- gameModes ---------------------------------------------------
@@ -762,29 +764,29 @@ def game_modes_get_all(client: Client, include_public: Any = None) -> Any:
     params = {k: v for k, v in {"includePublic": include_public}.items() if v is not None}
     return client.request("GET", f"/v1/gamemodes", params=params, json=None)
 
-def game_modes_create(client: Client, body: dict[str, Any]) -> Any:
+def game_modes_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/gamemodes — gameModesV1_Create."""
-    return client.request("POST", f"/v1/gamemodes", params=None, json=body)
+    return client.request("POST", f"/v1/gamemodes", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def game_modes_preview_addon_upgrade(client: Client, body: dict[str, Any]) -> Any:
+def game_modes_preview_addon_upgrade(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/gamemodes/addon-upgrade-preview — gameModesV1_PreviewAddonUpgrade."""
-    return client.request("POST", f"/v1/gamemodes/addon-upgrade-preview", params=None, json=body)
+    return client.request("POST", f"/v1/gamemodes/addon-upgrade-preview", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def game_modes_delete(client: Client, id: str) -> Any:
+def game_modes_delete(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/gamemodes/{id} — gameModesV1_Delete."""
-    return client.request("DELETE", f"/v1/gamemodes/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/gamemodes/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def game_modes_get(client: Client, id: str) -> Any:
     """GET /v1/gamemodes/{id} — gameModesV1_Get."""
-    return client.request("GET", f"/v1/gamemodes/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/gamemodes/{quote(str(id), safe='')}", params=None, json=None)
 
-def game_modes_update(client: Client, id: str, body: dict[str, Any]) -> Any:
+def game_modes_update(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/gamemodes/{id} — gameModesV1_Update."""
-    return client.request("PUT", f"/v1/gamemodes/{id}", params=None, json=body)
+    return client.request("PUT", f"/v1/gamemodes/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def game_modes_apply(client: Client, id: str) -> Any:
+def game_modes_apply(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/gamemodes/{id}/apply — gameModesV1_Apply."""
-    return client.request("POST", f"/v1/gamemodes/{id}/apply", params=None, json=None)
+    return client.request("POST", f"/v1/gamemodes/{quote(str(id), safe='')}/apply", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- games -------------------------------------------------------
@@ -794,37 +796,37 @@ def games_list(client: Client, page: Any = None, page_size: Any = None) -> Any:
     params = {k: v for k, v in {"page": page, "pageSize": page_size}.items() if v is not None}
     return client.request("GET", f"/v1/polysta/games", params=params, json=None)
 
-def games_create(client: Client, body: dict[str, Any]) -> Any:
+def games_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/polysta/games — gamesV1_Create."""
-    return client.request("POST", f"/v1/polysta/games", params=None, json=body)
+    return client.request("POST", f"/v1/polysta/games", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def games_delete(client: Client, id: str) -> Any:
+def games_delete(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/polysta/games/{id} — gamesV1_Delete."""
-    return client.request("DELETE", f"/v1/polysta/games/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/polysta/games/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def games_get(client: Client, id: str) -> Any:
     """GET /v1/polysta/games/{id} — gamesV1_Get."""
-    return client.request("GET", f"/v1/polysta/games/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/polysta/games/{quote(str(id), safe='')}", params=None, json=None)
 
-def games_update(client: Client, id: str, body: dict[str, Any]) -> Any:
+def games_update(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/polysta/games/{id} — gamesV1_Update."""
-    return client.request("PUT", f"/v1/polysta/games/{id}", params=None, json=body)
+    return client.request("PUT", f"/v1/polysta/games/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def games_set_thumbnail(client: Client, id: str) -> Any:
+def games_set_thumbnail(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/polysta/games/{id}/thumbnail — gamesV1_SetThumbnail."""
-    return client.request("PUT", f"/v1/polysta/games/{id}/thumbnail", params=None, json=None)
+    return client.request("PUT", f"/v1/polysta/games/{quote(str(id), safe='')}/thumbnail", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def games_publish(client: Client, id: str, body: dict[str, Any]) -> Any:
+def games_publish(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/polysta/games/{id}/versions — gamesV1_Publish."""
-    return client.request("POST", f"/v1/polysta/games/{id}/versions", params=None, json=body)
+    return client.request("POST", f"/v1/polysta/games/{quote(str(id), safe='')}/versions", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def games_set_published(client: Client, id: str, number: str) -> Any:
+def games_set_published(client: Client, id: str, number: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/polysta/games/{id}/versions/{number}/publish — gamesV1_SetPublished."""
-    return client.request("POST", f"/v1/polysta/games/{id}/versions/{number}/publish", params=None, json=None)
+    return client.request("POST", f"/v1/polysta/games/{quote(str(id), safe='')}/versions/{quote(str(number), safe='')}/publish", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def games_get_source(client: Client, id: str, number: str) -> Any:
     """GET /v1/polysta/games/{id}/versions/{number}/source — gamesV1_GetSource."""
-    return client.request("GET", f"/v1/polysta/games/{id}/versions/{number}/source", params=None, json=None)
+    return client.request("GET", f"/v1/polysta/games/{quote(str(id), safe='')}/versions/{quote(str(number), safe='')}/source", params=None, json=None)
 
 
 # ---- identity ----------------------------------------------------
@@ -833,17 +835,17 @@ def identity_get_me(client: Client) -> Any:
     """GET /v1/identity/me — identityV1_GetMe."""
     return client.request("GET", f"/v1/identity/me", params=None, json=None)
 
-def identity_refresh(client: Client) -> Any:
+def identity_refresh(client: Client, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/identity/refresh — identityV1_Refresh."""
-    return client.request("POST", f"/v1/identity/refresh", params=None, json=None)
+    return client.request("POST", f"/v1/identity/refresh", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def identity_sign_out_session(client: Client) -> Any:
+def identity_sign_out_session(client: Client, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/identity/sign-out — identityV1_SignOutSession."""
-    return client.request("POST", f"/v1/identity/sign-out", params=None, json=None)
+    return client.request("POST", f"/v1/identity/sign-out", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def identity_verify_steam_auth(client: Client, body: dict[str, Any]) -> Any:
+def identity_verify_steam_auth(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/identity/steam/verify — identityV1_VerifySteamAuth."""
-    return client.request("POST", f"/v1/identity/steam/verify", params=None, json=body)
+    return client.request("POST", f"/v1/identity/steam/verify", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def identity_get_available_tenants(client: Client) -> Any:
     """GET /v1/identity/tenants — identityV1_GetAvailableTenants."""
@@ -852,25 +854,25 @@ def identity_get_available_tenants(client: Client) -> Any:
 
 # ---- inventories -------------------------------------------------
 
-def inventories_bulk(client: Client, body: dict[str, Any]) -> Any:
+def inventories_bulk(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/inventories/bulk — inventoriesV1_Bulk."""
-    return client.request("POST", f"/v1/inventories/bulk", params=None, json=body)
+    return client.request("POST", f"/v1/inventories/bulk", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def inventories_bulk_preview(client: Client, body: dict[str, Any]) -> Any:
+def inventories_bulk_preview(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/inventories/bulk/preview — inventoriesV1_BulkPreview."""
-    return client.request("POST", f"/v1/inventories/bulk/preview", params=None, json=body)
+    return client.request("POST", f"/v1/inventories/bulk/preview", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def inventories_get_inventory(client: Client, player_id: str) -> Any:
     """GET /v1/inventories/{playerId} — inventoriesV1_GetInventory."""
-    return client.request("GET", f"/v1/inventories/{player_id}", params=None, json=None)
+    return client.request("GET", f"/v1/inventories/{quote(str(player_id), safe='')}", params=None, json=None)
 
-def inventories_give_item(client: Client, player_id: str, body: dict[str, Any]) -> Any:
+def inventories_give_item(client: Client, player_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/inventories/{playerId}/give — inventoriesV1_GiveItem."""
-    return client.request("POST", f"/v1/inventories/{player_id}/give", params=None, json=body)
+    return client.request("POST", f"/v1/inventories/{quote(str(player_id), safe='')}/give", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def inventories_take_item(client: Client, player_id: str, body: dict[str, Any]) -> Any:
+def inventories_take_item(client: Client, player_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/inventories/{playerId}/take — inventoriesV1_TakeItem."""
-    return client.request("POST", f"/v1/inventories/{player_id}/take", params=None, json=body)
+    return client.request("POST", f"/v1/inventories/{quote(str(player_id), safe='')}/take", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- items -------------------------------------------------------
@@ -879,9 +881,9 @@ def items_get_all(client: Client) -> Any:
     """GET /v1/items — itemsV1_GetAll."""
     return client.request("GET", f"/v1/items", params=None, json=None)
 
-def items_create(client: Client, body: dict[str, Any]) -> Any:
+def items_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/items — itemsV1_Create."""
-    return client.request("POST", f"/v1/items", params=None, json=body)
+    return client.request("POST", f"/v1/items", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def items_get_grant_content_types(client: Client) -> Any:
     """GET /v1/items/grant-content-types — itemsV1_GetGrantContentTypes."""
@@ -892,33 +894,33 @@ def items_get_grantable_content(client: Client, type: Any = None) -> Any:
     params = {k: v for k, v in {"type": type}.items() if v is not None}
     return client.request("GET", f"/v1/items/grantable-content", params=params, json=None)
 
-def items_delete(client: Client, id: str) -> Any:
+def items_delete(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/items/{id} — itemsV1_Delete."""
-    return client.request("DELETE", f"/v1/items/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/items/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def items_get(client: Client, id: str) -> Any:
     """GET /v1/items/{id} — itemsV1_Get."""
-    return client.request("GET", f"/v1/items/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/items/{quote(str(id), safe='')}", params=None, json=None)
 
-def items_update(client: Client, id: str, body: dict[str, Any]) -> Any:
+def items_update(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/items/{id} — itemsV1_Update."""
-    return client.request("PUT", f"/v1/items/{id}", params=None, json=body)
+    return client.request("PUT", f"/v1/items/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def items_delete_image(client: Client, id: str) -> Any:
+def items_delete_image(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/items/{id}/image — itemsV1_DeleteImage."""
-    return client.request("DELETE", f"/v1/items/{id}/image", params=None, json=None)
+    return client.request("DELETE", f"/v1/items/{quote(str(id), safe='')}/image", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def items_download_image(client: Client, id: str) -> Any:
     """GET /v1/items/{id}/image — itemsV1_DownloadImage."""
-    return client.request("GET", f"/v1/items/{id}/image", params=None, json=None)
+    return client.request("GET", f"/v1/items/{quote(str(id), safe='')}/image", params=None, json=None)
 
-def items_upload_image(client: Client, id: str) -> Any:
+def items_upload_image(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/items/{id}/image — itemsV1_UploadImage."""
-    return client.request("POST", f"/v1/items/{id}/image", params=None, json=None)
+    return client.request("POST", f"/v1/items/{quote(str(id), safe='')}/image", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def items_get_owners(client: Client, id: str) -> Any:
     """GET /v1/items/{id}/owners — itemsV1_GetOwners."""
-    return client.request("GET", f"/v1/items/{id}/owners", params=None, json=None)
+    return client.request("GET", f"/v1/items/{quote(str(id), safe='')}/owners", params=None, json=None)
 
 
 # ---- logs --------------------------------------------------------
@@ -961,33 +963,33 @@ def maps_get_all(client: Client, include_public: Any = None) -> Any:
     params = {k: v for k, v in {"includePublic": include_public}.items() if v is not None}
     return client.request("GET", f"/v1/maps", params=params, json=None)
 
-def maps_create(client: Client, body: dict[str, Any]) -> Any:
+def maps_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/maps — mapsV1_Create."""
-    return client.request("POST", f"/v1/maps", params=None, json=body)
+    return client.request("POST", f"/v1/maps", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def maps_delete(client: Client, id: str) -> Any:
+def maps_delete(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/maps/{id} — mapsV1_Delete."""
-    return client.request("DELETE", f"/v1/maps/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/maps/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def maps_get(client: Client, id: str) -> Any:
     """GET /v1/maps/{id} — mapsV1_Get."""
-    return client.request("GET", f"/v1/maps/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/maps/{quote(str(id), safe='')}", params=None, json=None)
 
-def maps_update(client: Client, id: str, body: dict[str, Any]) -> Any:
+def maps_update(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/maps/{id} — mapsV1_Update."""
-    return client.request("PUT", f"/v1/maps/{id}", params=None, json=body)
+    return client.request("PUT", f"/v1/maps/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def maps_get_mesh(client: Client, id: str) -> Any:
     """GET /v1/maps/{id}/mesh — mapsV1_GetMesh."""
-    return client.request("GET", f"/v1/maps/{id}/mesh", params=None, json=None)
+    return client.request("GET", f"/v1/maps/{quote(str(id), safe='')}/mesh", params=None, json=None)
 
-def maps_export_mesh(client: Client, id: str) -> Any:
+def maps_export_mesh(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/maps/{id}/mesh — mapsV1_ExportMesh."""
-    return client.request("POST", f"/v1/maps/{id}/mesh", params=None, json=None)
+    return client.request("POST", f"/v1/maps/{quote(str(id), safe='')}/mesh", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def maps_get_mesh_status(client: Client, id: str) -> Any:
     """GET /v1/maps/{id}/mesh/status — mapsV1_GetMeshStatus."""
-    return client.request("GET", f"/v1/maps/{id}/mesh/status", params=None, json=None)
+    return client.request("GET", f"/v1/maps/{quote(str(id), safe='')}/mesh/status", params=None, json=None)
 
 
 # ---- mediaPlatform -----------------------------------------------
@@ -997,22 +999,22 @@ def media_platform_get_all(client: Client, page_index: Any = None, page_size: An
     params = {k: v for k, v in {"pageIndex": page_index, "pageSize": page_size, "search": search, "status": status, "kind": kind}.items() if v is not None}
     return client.request("GET", f"/v1/platform/media", params=params, json=None)
 
-def media_platform_remove(client: Client, id: str) -> Any:
+def media_platform_remove(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/platform/media/{id} — mediaPlatformV1_Remove."""
-    return client.request("DELETE", f"/v1/platform/media/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/platform/media/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def media_platform_get_comments(client: Client, id: str, page_index: Any = None, page_size: Any = None) -> Any:
     """GET /v1/platform/media/{id}/comments — mediaPlatformV1_GetComments."""
     params = {k: v for k, v in {"pageIndex": page_index, "pageSize": page_size}.items() if v is not None}
-    return client.request("GET", f"/v1/platform/media/{id}/comments", params=params, json=None)
+    return client.request("GET", f"/v1/platform/media/{quote(str(id), safe='')}/comments", params=params, json=None)
 
-def media_platform_remove_comment(client: Client, id: str, comment_id: str) -> Any:
+def media_platform_remove_comment(client: Client, id: str, comment_id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/platform/media/{id}/comments/{commentId} — mediaPlatformV1_RemoveComment."""
-    return client.request("DELETE", f"/v1/platform/media/{id}/comments/{comment_id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/platform/media/{quote(str(id), safe='')}/comments/{quote(str(comment_id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def media_platform_dismiss_reports(client: Client, id: str) -> Any:
+def media_platform_dismiss_reports(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/platform/media/{id}/reports — mediaPlatformV1_DismissReports."""
-    return client.request("DELETE", f"/v1/platform/media/{id}/reports", params=None, json=None)
+    return client.request("DELETE", f"/v1/platform/media/{quote(str(id), safe='')}/reports", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- mediaWeb ----------------------------------------------------
@@ -1025,23 +1027,23 @@ def media_web_get_viewer_state(client: Client, ids: Any = None) -> Any:
 def media_web_get_comments(client: Client, id: str, before: Any = None) -> Any:
     """GET /v1/media/{id}/comments — mediaWebV1_GetComments."""
     params = {k: v for k, v in {"before": before}.items() if v is not None}
-    return client.request("GET", f"/v1/media/{id}/comments", params=params, json=None)
+    return client.request("GET", f"/v1/media/{quote(str(id), safe='')}/comments", params=params, json=None)
 
-def media_web_add_comment(client: Client, id: str, body: dict[str, Any]) -> Any:
+def media_web_add_comment(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/media/{id}/comments — mediaWebV1_AddComment."""
-    return client.request("POST", f"/v1/media/{id}/comments", params=None, json=body)
+    return client.request("POST", f"/v1/media/{quote(str(id), safe='')}/comments", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def media_web_delete_comment(client: Client, id: str, comment_id: str) -> Any:
+def media_web_delete_comment(client: Client, id: str, comment_id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/media/{id}/comments/{commentId} — mediaWebV1_DeleteComment."""
-    return client.request("DELETE", f"/v1/media/{id}/comments/{comment_id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/media/{quote(str(id), safe='')}/comments/{quote(str(comment_id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def media_web_report(client: Client, id: str) -> Any:
+def media_web_report(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/media/{id}/report — mediaWebV1_Report."""
-    return client.request("POST", f"/v1/media/{id}/report", params=None, json=None)
+    return client.request("POST", f"/v1/media/{quote(str(id), safe='')}/report", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def media_web_set_vote(client: Client, id: str, body: dict[str, Any]) -> Any:
+def media_web_set_vote(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/media/{id}/vote — mediaWebV1_SetVote."""
-    return client.request("PUT", f"/v1/media/{id}/vote", params=None, json=body)
+    return client.request("PUT", f"/v1/media/{quote(str(id), safe='')}/vote", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- monetization ------------------------------------------------
@@ -1058,9 +1060,9 @@ def monetization_get_sales(client: Client, page_index: Any = None, page_size: An
 
 # ---- notifications -----------------------------------------------
 
-def notifications_clear_all(client: Client) -> Any:
+def notifications_clear_all(client: Client, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/notifications — notificationsV1_ClearAll."""
-    return client.request("DELETE", f"/v1/notifications", params=None, json=None)
+    return client.request("DELETE", f"/v1/notifications", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def notifications_get(client: Client, page_index: Any = None, page_size: Any = None) -> Any:
     """GET /v1/notifications — notificationsV1_Get."""
@@ -1071,23 +1073,23 @@ def notifications_get_count(client: Client) -> Any:
     """GET /v1/notifications/count — notificationsV1_GetCount."""
     return client.request("GET", f"/v1/notifications/count", params=None, json=None)
 
-def notifications_dismiss(client: Client, id: str) -> Any:
+def notifications_dismiss(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/notifications/{id} — notificationsV1_Dismiss."""
-    return client.request("DELETE", f"/v1/notifications/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/notifications/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- notificationsPlatform ---------------------------------------
 
-def notifications_platform_send(client: Client, body: dict[str, Any]) -> Any:
+def notifications_platform_send(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/platform/notifications — notificationsPlatformV1_Send."""
-    return client.request("POST", f"/v1/platform/notifications", params=None, json=body)
+    return client.request("POST", f"/v1/platform/notifications", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- packages ----------------------------------------------------
 
-def packages_create(client: Client, body: dict[str, Any]) -> Any:
+def packages_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/polysta/packages — packagesV1_Create."""
-    return client.request("POST", f"/v1/polysta/packages", params=None, json=body)
+    return client.request("POST", f"/v1/polysta/packages", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- payout ------------------------------------------------------
@@ -1106,9 +1108,9 @@ def payout_get_ledger(client: Client, page_index: Any = None, page_size: Any = N
     params = {k: v for k, v in {"pageIndex": page_index, "pageSize": page_size}.items() if v is not None}
     return client.request("GET", f"/v1/payout/ledger", params=params, json=None)
 
-def payout_request_payout(client: Client, body: dict[str, Any]) -> Any:
+def payout_request_payout(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/payout/request — payoutV1_RequestPayout."""
-    return client.request("POST", f"/v1/payout/request", params=None, json=body)
+    return client.request("POST", f"/v1/payout/request", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- platformAudit -----------------------------------------------
@@ -1132,27 +1134,27 @@ def players_get_players_with_alts(client: Client) -> Any:
 
 def players_get(client: Client, id: str) -> Any:
     """GET /v1/players/{id} — playersV1_Get."""
-    return client.request("GET", f"/v1/players/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/players/{quote(str(id), safe='')}", params=None, json=None)
 
-def players_get_account_age(client: Client, id: str) -> Any:
+def players_get_account_age(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/players/{id}/age — playersV1_GetAccountAge."""
-    return client.request("POST", f"/v1/players/{id}/age", params=None, json=None)
+    return client.request("POST", f"/v1/players/{quote(str(id), safe='')}/age", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def players_set_balance(client: Client, id: str, body: dict[str, Any]) -> Any:
+def players_set_balance(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/players/{id}/balance — playersV1_SetBalance."""
-    return client.request("POST", f"/v1/players/{id}/balance", params=None, json=body)
+    return client.request("POST", f"/v1/players/{quote(str(id), safe='')}/balance", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def players_set_level(client: Client, id: str, body: dict[str, Any]) -> Any:
+def players_set_level(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/players/{id}/level — playersV1_SetLevel."""
-    return client.request("POST", f"/v1/players/{id}/level", params=None, json=body)
+    return client.request("POST", f"/v1/players/{quote(str(id), safe='')}/level", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def players_set_notes(client: Client, id: str, body: dict[str, Any]) -> Any:
+def players_set_notes(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/players/{id}/notes — playersV1_SetNotes."""
-    return client.request("POST", f"/v1/players/{id}/notes", params=None, json=body)
+    return client.request("POST", f"/v1/players/{quote(str(id), safe='')}/notes", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def players_set_rp_name(client: Client, id: str, body: dict[str, Any]) -> Any:
+def players_set_rp_name(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/players/{id}/rpname — playersV1_SetRpName."""
-    return client.request("POST", f"/v1/players/{id}/rpname", params=None, json=body)
+    return client.request("POST", f"/v1/players/{quote(str(id), safe='')}/rpname", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- playersPlatform ---------------------------------------------
@@ -1168,15 +1170,15 @@ def players_platform_get_stats(client: Client) -> Any:
 
 def players_platform_lookup(client: Client, steam_id: str) -> Any:
     """GET /v1/platform/players/{steamId} — playersPlatformV1_Lookup."""
-    return client.request("GET", f"/v1/platform/players/{steam_id}", params=None, json=None)
+    return client.request("GET", f"/v1/platform/players/{quote(str(steam_id), safe='')}", params=None, json=None)
 
-def players_platform_global_ban(client: Client, steam_id: str, body: dict[str, Any]) -> Any:
+def players_platform_global_ban(client: Client, steam_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/platform/players/{steamId}/global-ban — playersPlatformV1_GlobalBan."""
-    return client.request("POST", f"/v1/platform/players/{steam_id}/global-ban", params=None, json=body)
+    return client.request("POST", f"/v1/platform/players/{quote(str(steam_id), safe='')}/global-ban", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def players_platform_remove_global_ban(client: Client, steam_id: str, sanction_id: str) -> Any:
+def players_platform_remove_global_ban(client: Client, steam_id: str, sanction_id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/platform/players/{steamId}/global-ban/{sanctionId} — playersPlatformV1_RemoveGlobalBan."""
-    return client.request("DELETE", f"/v1/platform/players/{steam_id}/global-ban/{sanction_id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/platform/players/{quote(str(steam_id), safe='')}/global-ban/{quote(str(sanction_id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- products ----------------------------------------------------
@@ -1185,29 +1187,29 @@ def products_get_all(client: Client) -> Any:
     """GET /v1/products — productsV1_GetAll."""
     return client.request("GET", f"/v1/products", params=None, json=None)
 
-def products_create(client: Client, body: dict[str, Any]) -> Any:
+def products_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/products — productsV1_Create."""
-    return client.request("POST", f"/v1/products", params=None, json=body)
+    return client.request("POST", f"/v1/products", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def products_manual_grant(client: Client, body: dict[str, Any]) -> Any:
+def products_manual_grant(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/products/grant — productsV1_ManualGrant."""
-    return client.request("POST", f"/v1/products/grant", params=None, json=body)
+    return client.request("POST", f"/v1/products/grant", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def products_delete(client: Client, id: str) -> Any:
+def products_delete(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/products/{id} — productsV1_Delete."""
-    return client.request("DELETE", f"/v1/products/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/products/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def products_update(client: Client, id: str, body: dict[str, Any]) -> Any:
+def products_update(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/products/{id} — productsV1_Update."""
-    return client.request("PUT", f"/v1/products/{id}", params=None, json=body)
+    return client.request("PUT", f"/v1/products/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def products_delete_image(client: Client, id: str) -> Any:
+def products_delete_image(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/products/{id}/image — productsV1_DeleteImage."""
-    return client.request("DELETE", f"/v1/products/{id}/image", params=None, json=None)
+    return client.request("DELETE", f"/v1/products/{quote(str(id), safe='')}/image", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def products_upload_image(client: Client, id: str) -> Any:
+def products_upload_image(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/products/{id}/image — productsV1_UploadImage."""
-    return client.request("POST", f"/v1/products/{id}/image", params=None, json=None)
+    return client.request("POST", f"/v1/products/{quote(str(id), safe='')}/image", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- public ------------------------------------------------------
@@ -1247,20 +1249,20 @@ def public_get_public_addons(client: Client, page_index: Any = None, page_size: 
 
 def public_get_public_addon(client: Client, network_identifier: str, addon_identifier: str) -> Any:
     """GET /v1/public/market/addons/{networkIdentifier}/{addonIdentifier} — publicV1_GetPublicAddon."""
-    return client.request("GET", f"/v1/public/market/addons/{network_identifier}/{addon_identifier}", params=None, json=None)
+    return client.request("GET", f"/v1/public/market/addons/{quote(str(network_identifier), safe='')}/{quote(str(addon_identifier), safe='')}", params=None, json=None)
 
 def public_get_public_addon_reviews(client: Client, network_identifier: str, addon_identifier: str, page_index: Any = None, page_size: Any = None) -> Any:
     """GET /v1/public/market/addons/{networkIdentifier}/{addonIdentifier}/reviews — publicV1_GetPublicAddonReviews."""
     params = {k: v for k, v in {"pageIndex": page_index, "pageSize": page_size}.items() if v is not None}
-    return client.request("GET", f"/v1/public/market/addons/{network_identifier}/{addon_identifier}/reviews", params=params, json=None)
+    return client.request("GET", f"/v1/public/market/addons/{quote(str(network_identifier), safe='')}/{quote(str(addon_identifier), safe='')}/reviews", params=params, json=None)
 
 def public_get_public_network(client: Client, identifier: str) -> Any:
     """GET /v1/public/market/networks/{identifier} — publicV1_GetPublicNetwork."""
-    return client.request("GET", f"/v1/public/market/networks/{identifier}", params=None, json=None)
+    return client.request("GET", f"/v1/public/market/networks/{quote(str(identifier), safe='')}", params=None, json=None)
 
 def public_get_public_products(client: Client, network_identifier: str) -> Any:
     """GET /v1/public/market/networks/{networkIdentifier}/products — publicV1_GetPublicProducts."""
-    return client.request("GET", f"/v1/public/market/networks/{network_identifier}/products", params=None, json=None)
+    return client.request("GET", f"/v1/public/market/networks/{quote(str(network_identifier), safe='')}/products", params=None, json=None)
 
 def public_get_media_feed(client: Client, sort: Any = None) -> Any:
     """GET /v1/public/media — publicV1_GetMediaFeed."""
@@ -1269,7 +1271,7 @@ def public_get_media_feed(client: Client, sort: Any = None) -> Any:
 
 def public_get_motd_data(client: Client, server_id: str) -> Any:
     """GET /v1/public/motd/{serverId} — publicV1_GetMotdData."""
-    return client.request("GET", f"/v1/public/motd/{server_id}", params=None, json=None)
+    return client.request("GET", f"/v1/public/motd/{quote(str(server_id), safe='')}", params=None, json=None)
 
 def public_get_player_count(client: Client) -> Any:
     """GET /v1/public/players/count — publicV1_GetPlayerCount."""
@@ -1304,19 +1306,19 @@ def public_assets_list(client: Client, search: Any = None, kind: Any = None, tag
 
 def public_assets_get(client: Client, id: str) -> Any:
     """GET /v1/public/polysta/assets/{id} — publicAssetsV1_Get."""
-    return client.request("GET", f"/v1/public/polysta/assets/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/public/polysta/assets/{quote(str(id), safe='')}", params=None, json=None)
 
-def public_assets_download(client: Client, id: str) -> Any:
+def public_assets_download(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/public/polysta/assets/{id}/downloads — publicAssetsV1_Download."""
-    return client.request("POST", f"/v1/public/polysta/assets/{id}/downloads", params=None, json=None)
+    return client.request("POST", f"/v1/public/polysta/assets/{quote(str(id), safe='')}/downloads", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def public_assets_revisions(client: Client, id: str) -> Any:
     """GET /v1/public/polysta/assets/{id}/revisions — publicAssetsV1_Revisions."""
-    return client.request("GET", f"/v1/public/polysta/assets/{id}/revisions", params=None, json=None)
+    return client.request("GET", f"/v1/public/polysta/assets/{quote(str(id), safe='')}/revisions", params=None, json=None)
 
 def public_assets_revision(client: Client, id: str, number: str) -> Any:
     """GET /v1/public/polysta/assets/{id}/revisions/{number} — publicAssetsV1_Revision."""
-    return client.request("GET", f"/v1/public/polysta/assets/{id}/revisions/{number}", params=None, json=None)
+    return client.request("GET", f"/v1/public/polysta/assets/{quote(str(id), safe='')}/revisions/{quote(str(number), safe='')}", params=None, json=None)
 
 
 # ---- publicChangelog ---------------------------------------------
@@ -1345,11 +1347,11 @@ def public_games_tags(client: Client) -> Any:
 
 def public_games_get(client: Client, slug: str) -> Any:
     """GET /v1/public/polysta/games/{slug} — publicGamesV1_Get."""
-    return client.request("GET", f"/v1/public/polysta/games/{slug}", params=None, json=None)
+    return client.request("GET", f"/v1/public/polysta/games/{quote(str(slug), safe='')}", params=None, json=None)
 
-def public_games_play(client: Client, slug: str) -> Any:
+def public_games_play(client: Client, slug: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/public/polysta/games/{slug}/plays — publicGamesV1_Play."""
-    return client.request("POST", f"/v1/public/polysta/games/{slug}/plays", params=None, json=None)
+    return client.request("POST", f"/v1/public/polysta/games/{quote(str(slug), safe='')}/plays", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- ranks -------------------------------------------------------
@@ -1358,29 +1360,29 @@ def ranks_get_all(client: Client) -> Any:
     """GET /v1/ranks — ranksV1_GetAll."""
     return client.request("GET", f"/v1/ranks", params=None, json=None)
 
-def ranks_create(client: Client, body: dict[str, Any]) -> Any:
+def ranks_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/ranks — ranksV1_Create."""
-    return client.request("POST", f"/v1/ranks", params=None, json=body)
+    return client.request("POST", f"/v1/ranks", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def ranks_set_ranks(client: Client, player_id: str, body: dict[str, Any]) -> Any:
+def ranks_set_ranks(client: Client, player_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/ranks/assign/{playerId} — ranksV1_SetRanks."""
-    return client.request("POST", f"/v1/ranks/assign/{player_id}", params=None, json=body)
+    return client.request("POST", f"/v1/ranks/assign/{quote(str(player_id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def ranks_get_permissions(client: Client) -> Any:
     """GET /v1/ranks/permissions — ranksV1_GetPermissions."""
     return client.request("GET", f"/v1/ranks/permissions", params=None, json=None)
 
-def ranks_delete(client: Client, id: str) -> Any:
+def ranks_delete(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/ranks/{id} — ranksV1_Delete."""
-    return client.request("DELETE", f"/v1/ranks/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/ranks/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def ranks_get(client: Client, id: str) -> Any:
     """GET /v1/ranks/{id} — ranksV1_Get."""
-    return client.request("GET", f"/v1/ranks/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/ranks/{quote(str(id), safe='')}", params=None, json=None)
 
-def ranks_update(client: Client, id: str, body: dict[str, Any]) -> Any:
+def ranks_update(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/ranks/{id} — ranksV1_Update."""
-    return client.request("PUT", f"/v1/ranks/{id}", params=None, json=body)
+    return client.request("PUT", f"/v1/ranks/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- rulesets ----------------------------------------------------
@@ -1389,21 +1391,21 @@ def rulesets_get_all(client: Client) -> Any:
     """GET /v1/rulesets — rulesetsV1_GetAll."""
     return client.request("GET", f"/v1/rulesets", params=None, json=None)
 
-def rulesets_create(client: Client, body: dict[str, Any]) -> Any:
+def rulesets_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/rulesets — rulesetsV1_Create."""
-    return client.request("POST", f"/v1/rulesets", params=None, json=body)
+    return client.request("POST", f"/v1/rulesets", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def rulesets_delete(client: Client, id: str) -> Any:
+def rulesets_delete(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/rulesets/{id} — rulesetsV1_Delete."""
-    return client.request("DELETE", f"/v1/rulesets/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/rulesets/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def rulesets_get(client: Client, id: str) -> Any:
     """GET /v1/rulesets/{id} — rulesetsV1_Get."""
-    return client.request("GET", f"/v1/rulesets/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/rulesets/{quote(str(id), safe='')}", params=None, json=None)
 
-def rulesets_update(client: Client, id: str, body: dict[str, Any]) -> Any:
+def rulesets_update(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/rulesets/{id} — rulesetsV1_Update."""
-    return client.request("PUT", f"/v1/rulesets/{id}", params=None, json=body)
+    return client.request("PUT", f"/v1/rulesets/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- sanctions ---------------------------------------------------
@@ -1413,21 +1415,21 @@ def sanctions_get_all(client: Client, player_id_filter: Any = None, type_filter:
     params = {k: v for k, v in {"playerIdFilter": player_id_filter, "typeFilter": type_filter, "pageIndex": page_index, "pageSize": page_size}.items() if v is not None}
     return client.request("GET", f"/v1/sanctions", params=params, json=None)
 
-def sanctions_sanction_player(client: Client, player_id: str, body: dict[str, Any]) -> Any:
+def sanctions_sanction_player(client: Client, player_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/sanctions/player/{playerId} — sanctionsV1_SanctionPlayer."""
-    return client.request("POST", f"/v1/sanctions/player/{player_id}", params=None, json=body)
+    return client.request("POST", f"/v1/sanctions/player/{quote(str(player_id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def sanctions_pardon(client: Client, id: str) -> Any:
+def sanctions_pardon(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/sanctions/{id} — sanctionsV1_Pardon."""
-    return client.request("DELETE", f"/v1/sanctions/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/sanctions/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def sanctions_expire(client: Client, id: str) -> Any:
+def sanctions_expire(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/sanctions/{id}/expire — sanctionsV1_Expire."""
-    return client.request("POST", f"/v1/sanctions/{id}/expire", params=None, json=None)
+    return client.request("POST", f"/v1/sanctions/{quote(str(id), safe='')}/expire", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def sanctions_update_flags(client: Client, id: str, body: dict[str, Any]) -> Any:
+def sanctions_update_flags(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/sanctions/{id}/flags — sanctionsV1_UpdateFlags."""
-    return client.request("POST", f"/v1/sanctions/{id}/flags", params=None, json=body)
+    return client.request("POST", f"/v1/sanctions/{quote(str(id), safe='')}/flags", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- sanctionsPlatform -------------------------------------------
@@ -1444,55 +1446,55 @@ def servers_get_all(client: Client) -> Any:
     """GET /v1/servers — serversV1_GetAll."""
     return client.request("GET", f"/v1/servers", params=None, json=None)
 
-def servers_create(client: Client, body: dict[str, Any]) -> Any:
+def servers_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/servers — serversV1_Create."""
-    return client.request("POST", f"/v1/servers", params=None, json=body)
+    return client.request("POST", f"/v1/servers", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def servers_delete(client: Client, id: str) -> Any:
+def servers_delete(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/servers/{id} — serversV1_Delete."""
-    return client.request("DELETE", f"/v1/servers/{id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/servers/{quote(str(id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def servers_get(client: Client, id: str) -> Any:
     """GET /v1/servers/{id} — serversV1_Get."""
-    return client.request("GET", f"/v1/servers/{id}", params=None, json=None)
+    return client.request("GET", f"/v1/servers/{quote(str(id), safe='')}", params=None, json=None)
 
-def servers_update(client: Client, id: str, body: dict[str, Any]) -> Any:
+def servers_update(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/servers/{id} — serversV1_Update."""
-    return client.request("PUT", f"/v1/servers/{id}", params=None, json=body)
+    return client.request("PUT", f"/v1/servers/{quote(str(id), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def servers_set_auto_restart(client: Client, id: str, utc_minutes: Any = None) -> Any:
+def servers_set_auto_restart(client: Client, id: str, utc_minutes: Any = None, confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/servers/{id}/auto-restart — serversV1_SetAutoRestart."""
     params = {k: v for k, v in {"utcMinutes": utc_minutes}.items() if v is not None}
-    return client.request("PUT", f"/v1/servers/{id}/auto-restart", params=params, json=None)
+    return client.request("PUT", f"/v1/servers/{quote(str(id), safe='')}/auto-restart", params=params, json=None, confirm=confirm, dry_run=dry_run)
 
-def servers_broadcast(client: Client, id: str, body: dict[str, Any]) -> Any:
+def servers_broadcast(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/servers/{id}/broadcast — serversV1_Broadcast."""
-    return client.request("POST", f"/v1/servers/{id}/broadcast", params=None, json=body)
+    return client.request("POST", f"/v1/servers/{quote(str(id), safe='')}/broadcast", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def servers_restart(client: Client, id: str, delay_seconds: Any = None, reason: Any = None) -> Any:
+def servers_restart(client: Client, id: str, delay_seconds: Any = None, reason: Any = None, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/servers/{id}/restart — serversV1_Restart."""
     params = {k: v for k, v in {"delaySeconds": delay_seconds, "reason": reason}.items() if v is not None}
-    return client.request("POST", f"/v1/servers/{id}/restart", params=params, json=None)
+    return client.request("POST", f"/v1/servers/{quote(str(id), safe='')}/restart", params=params, json=None, confirm=confirm, dry_run=dry_run)
 
-def servers_clear_snapshot(client: Client, id: str) -> Any:
+def servers_clear_snapshot(client: Client, id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/servers/{id}/snapshot — serversV1_ClearSnapshot."""
-    return client.request("DELETE", f"/v1/servers/{id}/snapshot", params=None, json=None)
+    return client.request("DELETE", f"/v1/servers/{quote(str(id), safe='')}/snapshot", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def servers_get_snapshot(client: Client, id: str) -> Any:
     """GET /v1/servers/{id}/snapshot — serversV1_GetSnapshot."""
-    return client.request("GET", f"/v1/servers/{id}/snapshot", params=None, json=None)
+    return client.request("GET", f"/v1/servers/{quote(str(id), safe='')}/snapshot", params=None, json=None)
 
-def servers_upload_snapshot(client: Client, id: str, body: dict[str, Any]) -> Any:
+def servers_upload_snapshot(client: Client, id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/servers/{id}/snapshot — serversV1_UploadSnapshot."""
-    return client.request("PUT", f"/v1/servers/{id}/snapshot", params=None, json=body)
+    return client.request("PUT", f"/v1/servers/{quote(str(id), safe='')}/snapshot", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 def servers_generate_token(client: Client, id: str) -> Any:
     """GET /v1/servers/{id}/token — serversV1_GenerateToken."""
-    return client.request("GET", f"/v1/servers/{id}/token", params=None, json=None)
+    return client.request("GET", f"/v1/servers/{quote(str(id), safe='')}/token", params=None, json=None)
 
 def servers_get_world(client: Client, id: str) -> Any:
     """GET /v1/servers/{id}/world — serversV1_GetWorld."""
-    return client.request("GET", f"/v1/servers/{id}/world", params=None, json=None)
+    return client.request("GET", f"/v1/servers/{quote(str(id), safe='')}/world", params=None, json=None)
 
 
 # ---- settings ----------------------------------------------------
@@ -1501,17 +1503,17 @@ def settings_get(client: Client) -> Any:
     """GET /v1/settings/network — settingsV1_Get."""
     return client.request("GET", f"/v1/settings/network", params=None, json=None)
 
-def settings_update(client: Client, body: dict[str, Any]) -> Any:
+def settings_update(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/settings/network — settingsV1_Update."""
-    return client.request("PUT", f"/v1/settings/network", params=None, json=body)
+    return client.request("PUT", f"/v1/settings/network", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def settings_delete_thumbnail(client: Client) -> Any:
+def settings_delete_thumbnail(client: Client, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/settings/network/branding/thumbnail — settingsV1_DeleteThumbnail."""
-    return client.request("DELETE", f"/v1/settings/network/branding/thumbnail", params=None, json=None)
+    return client.request("DELETE", f"/v1/settings/network/branding/thumbnail", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def settings_upload_thumbnail(client: Client) -> Any:
+def settings_upload_thumbnail(client: Client, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/settings/network/branding/thumbnail — settingsV1_UploadThumbnail."""
-    return client.request("POST", f"/v1/settings/network/branding/thumbnail", params=None, json=None)
+    return client.request("POST", f"/v1/settings/network/branding/thumbnail", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 
 # ---- storageAdministration ---------------------------------------
@@ -1537,28 +1539,28 @@ def store_list(client: Client, prefix: Any = None) -> Any:
     params = {k: v for k, v in {"prefix": prefix}.items() if v is not None}
     return client.request("GET", f"/v1/store", params=params, json=None)
 
-def store_delete(client: Client, key: str) -> Any:
+def store_delete(client: Client, key: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/store/{key} — storeV1_Delete."""
-    return client.request("DELETE", f"/v1/store/{key}", params=None, json=None)
+    return client.request("DELETE", f"/v1/store/{quote(str(key), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
 def store_get(client: Client, key: str) -> Any:
     """GET /v1/store/{key} — storeV1_Get."""
-    return client.request("GET", f"/v1/store/{key}", params=None, json=None)
+    return client.request("GET", f"/v1/store/{quote(str(key), safe='')}", params=None, json=None)
 
-def store_set(client: Client, key: str, body: dict[str, Any]) -> Any:
+def store_set(client: Client, key: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/store/{key} — storeV1_Set."""
-    return client.request("PUT", f"/v1/store/{key}", params=None, json=body)
+    return client.request("PUT", f"/v1/store/{quote(str(key), safe='')}", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- tenants -----------------------------------------------------
 
-def tenants_create(client: Client, body: dict[str, Any]) -> Any:
+def tenants_create(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/tenants — tenantsV1_Create."""
-    return client.request("POST", f"/v1/tenants", params=None, json=body)
+    return client.request("POST", f"/v1/tenants", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def tenants_invite_member(client: Client, body: dict[str, Any]) -> Any:
+def tenants_invite_member(client: Client, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/tenants/members/invite — tenantsV1_InviteMember."""
-    return client.request("POST", f"/v1/tenants/members/invite", params=None, json=body)
+    return client.request("POST", f"/v1/tenants/members/invite", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
 
 # ---- tenantsPlatform ---------------------------------------------
@@ -1572,22 +1574,22 @@ def tenants_platform_get_stats(client: Client) -> Any:
     """GET /v1/platform/tenants/stats — tenantsPlatformV1_GetStats."""
     return client.request("GET", f"/v1/platform/tenants/stats", params=None, json=None)
 
-def tenants_platform_delete(client: Client, tenant_id: str) -> Any:
+def tenants_platform_delete(client: Client, tenant_id: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/platform/tenants/{tenantId} — tenantsPlatformV1_Delete."""
-    return client.request("DELETE", f"/v1/platform/tenants/{tenant_id}", params=None, json=None)
+    return client.request("DELETE", f"/v1/platform/tenants/{quote(str(tenant_id), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def tenants_platform_set_addon_platform_cut(client: Client, tenant_id: str, body: dict[str, Any]) -> Any:
+def tenants_platform_set_addon_platform_cut(client: Client, tenant_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/platform/tenants/{tenantId}/addon-platform-cut — tenantsPlatformV1_SetAddonPlatformCut."""
-    return client.request("PUT", f"/v1/platform/tenants/{tenant_id}/addon-platform-cut", params=None, json=body)
+    return client.request("PUT", f"/v1/platform/tenants/{quote(str(tenant_id), safe='')}/addon-platform-cut", params=None, json=body, confirm=confirm, dry_run=dry_run)
 
-def tenants_platform_revoke_feature(client: Client, tenant_id: str, feature: str) -> Any:
+def tenants_platform_revoke_feature(client: Client, tenant_id: str, feature: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """DELETE /v1/platform/tenants/{tenantId}/features/{feature} — tenantsPlatformV1_RevokeFeature."""
-    return client.request("DELETE", f"/v1/platform/tenants/{tenant_id}/features/{feature}", params=None, json=None)
+    return client.request("DELETE", f"/v1/platform/tenants/{quote(str(tenant_id), safe='')}/features/{quote(str(feature), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def tenants_platform_grant_feature(client: Client, tenant_id: str, feature: str) -> Any:
+def tenants_platform_grant_feature(client: Client, tenant_id: str, feature: str, confirm: bool = False, dry_run: bool = False) -> Any:
     """POST /v1/platform/tenants/{tenantId}/features/{feature} — tenantsPlatformV1_GrantFeature."""
-    return client.request("POST", f"/v1/platform/tenants/{tenant_id}/features/{feature}", params=None, json=None)
+    return client.request("POST", f"/v1/platform/tenants/{quote(str(tenant_id), safe='')}/features/{quote(str(feature), safe='')}", params=None, json=None, confirm=confirm, dry_run=dry_run)
 
-def tenants_platform_set_store_platform_cut(client: Client, tenant_id: str, body: dict[str, Any]) -> Any:
+def tenants_platform_set_store_platform_cut(client: Client, tenant_id: str, body: dict[str, Any], confirm: bool = False, dry_run: bool = False) -> Any:
     """PUT /v1/platform/tenants/{tenantId}/store-platform-cut — tenantsPlatformV1_SetStorePlatformCut."""
-    return client.request("PUT", f"/v1/platform/tenants/{tenant_id}/store-platform-cut", params=None, json=body)
+    return client.request("PUT", f"/v1/platform/tenants/{quote(str(tenant_id), safe='')}/store-platform-cut", params=None, json=body, confirm=confirm, dry_run=dry_run)
