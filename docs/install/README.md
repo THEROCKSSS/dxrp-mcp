@@ -11,17 +11,17 @@ Never put either value in a repository, screenshot or issue.
 
 ## Command
 
-After the PyPI release:
-
-```bash
-uvx --from dxrp-mcp==0.2.0 dxrp-mcp
-```
-
 Until the PyPI release exists, build the wheel and point `uvx` at it:
 
 ```bash
 uv build
 uvx --from dist/dxrp_mcp-0.2.0-py3-none-any.whl dxrp-mcp
+```
+
+After the PyPI release, install it explicitly:
+
+```bash
+uv tool install dxrp-mcp==0.2.0
 ```
 
 Read-only is the default. Add `--allow-writes` only when you intend to use write
