@@ -22,7 +22,7 @@ FILES = [
     *sorted((ROOT / "docs").rglob("*.md")),
     *sorted((ROOT / "docs").rglob("*.html")),
 ]
-MD_LINK = re.compile(r'(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
+MD_LINK = re.compile(r'!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
 HTML_LINK = re.compile(r'(?:href|src)="([^"]+)"')
 SKIP = ("http://", "https://", "mailto:", "tel:", "data:", "#", "javascript:")
 
@@ -55,11 +55,16 @@ def resolve(path: Path, target: str) -> Path | None:
 
 
 def main() -> int:
+    missing = [path.relative_to(ROOT) for path in FILES if not path.is_file()]
+    if missing:
+        for path in missing:
+            print(f"missing expected doc: {path}")
+        return 1
+
     checked = 0
     failures: list[tuple[Path, str]] = []
-    for path in FILES:
-        if not path.is_file():
-            continue
+    existing = [path for path in FILES if path.is_file()]
+    for path in existing:
         for target in links_in(path):
             resolved = resolve(path, target)
             if resolved is None:
@@ -69,7 +74,7 @@ def main() -> int:
                 failures.append((path, target))
     for path, target in failures:
         print(f"broken: {path.relative_to(ROOT)} -> {target}")
-    print(f"checked {checked} relative links across {len(FILES)} files")
+    print(f"checked {checked} relative links across {len(existing)} files")
     if failures:
         return 1
     print("all relative links resolve")
