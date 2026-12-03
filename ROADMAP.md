@@ -54,7 +54,11 @@ tool the key cannot use never appears in the tool list. Both hold with
 **Done when:** a moderation action can be performed by an agent and traced back
 to one API response.
 
-## Phase 3 — Discord bot (separate project)
+## Phase 3 — Discord bot (optional side project)
+
+**Optional.** The MCP server is the primary product. The bot is a convenience
+front-end for people who live in Discord; nothing here is required to use the
+MCP tools.
 
 - [ ] `/online`, `/server`, `/player`, `/leaderboard`
 - [ ] Operator panel: restart, broadcast
@@ -62,7 +66,7 @@ to one API response.
 - [ ] Balance/level/rank writes with the two-step confirmation
 
 Design: [docs/plan/discord-bot.md](docs/plan/discord-bot.md). Tracked separately
-from this repository's MCP release.
+and not part of the v1.0.0 MCP release.
 
 ## Phase 4 — operations surface (generic tools available)
 

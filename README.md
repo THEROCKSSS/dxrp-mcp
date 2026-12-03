@@ -17,8 +17,11 @@ This repository is built in three layers, in this order:
 | 3. MCP server | Tools, resources and prompts an agent can call | [`src/dxrp_mcp/`](src/dxrp_mcp/) |
 
 The API reference comes first because everything else consumes it: the MCP
-tools, the Discord bot, and any future admin tooling all read the same
+tools, the optional Discord bot, and any future admin tooling all read the same
 generated contract.
+
+The MCP server is the primary product. The Discord bot is an optional side
+project that reuses the same client — you do not need it to use the MCP tools.
 
 ## Why the docs exist at all
 
