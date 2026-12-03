@@ -76,15 +76,15 @@ and not part of the v1.0.0 MCP release.
 
 ## Phase 5 — release readiness (current)
 
-- [ ] Package the client and server (`pyproject.toml` build backend, entry point,
+- [x] Package the client and server (`pyproject.toml` build backend, entry point,
   package data) so `uvx` / `pipx` can run it without a checkout
-- [ ] Move the server onto the official MCP SDK and support the current protocol
+- [x] Move the server onto the official MCP SDK and support the current protocol
   revision alongside the older handshake clients
-- [ ] stdio plus Streamable HTTP transport
-- [ ] Read-only default; writes opt-in behind `--allow-writes` plus `confirm`
-- [ ] Toolset scoping and a measured listing budget (the full catalog is 301 KB)
-- [ ] Hide `session_only` operations from an API-key server
-- [ ] `dxrp-mcp doctor` for identity, tenant and scope diagnosis
+- [x] stdio plus Streamable HTTP transport
+- [x] Read-only default; writes opt-in behind `--allow-writes` plus `confirm`
+- [x] Toolset scoping and a measured listing budget (the full catalog is 301 KB)
+- [x] Hide `session_only` operations from an API-key server
+- [x] `dxrp-mcp doctor` for identity, tenant and scope diagnosis
 - [ ] CI: tests, generated-file checks, wheel build, install-and-smoke
 - [ ] `AGENTS.md` + generated `CLAUDE.md`, architecture and client install docs
 - [ ] Generated SVG diagrams, including a map of all 333 endpoints grouped by tool

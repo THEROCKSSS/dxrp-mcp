@@ -1,289 +1,39 @@
-"""A dependency-free MCP server for the DXRP API.
+"""The DXRP MCP server, built on the official MCP Python SDK.
 
-Speaks JSON-RPC 2.0 over stdio, newline-delimited (the MCP stdio transport),
-and exposes one tool per API operation plus a few resources and prompts.
+One tool per API operation, generated from `spec/tools.json`. The SDK owns the
+protocol (streamable HTTP and stdio, including revision negotiation); this module
+owns the catalog, the scope gate and the write guard.
 
-Why no SDK: the Hermes plugin runs this on a machine that may not have the
-`mcp` package, and the protocol surface used here is small. `tools/list`,
-`tools/call`, `resources/*`, `prompts/*` and `initialize` are implemented
-directly and exercised by `tests/test_mcp_server.py`.
+Read-only by default: write tools appear only when the caller passes
+`--allow-writes`, and every write still needs `confirm=true` (or `dry_run=true`
+to preview).
 """
 
 from __future__ import annotations
 
 import json
+import keyword
 import sys
-import traceback
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
+
+from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
+from pydantic import Field
 
 from dxrp_client import Client, DxrpError
 from dxrp_client import operations as ops
 
-from .catalog import Catalog
+from .catalog import Catalog, _snake
 
-VERSION = "0.1.0"
-PROTOCOL = "2024-11-05"
+VERSION = "0.2.0"
 ROOT = Path(__file__).resolve().parent.parent.parent
-
-
-class Server:
-    def __init__(
-        self,
-        client: Client | None = None,
-        read_only: bool = False,
-        include_session_only: bool = False,
-        allow_unverified_scopes: bool = False,
-        offline: bool = False,
-    ):
-        self.catalog = Catalog()
-        self.client = client
-        if self.client is None and not offline:
-            # A serving process must authenticate. Offline mode exists for
-            # --list-tools, which answers the catalog without any credentials.
-            self.client = Client()
-        self.read_only = read_only
-        self.granted = self._fetch_scopes() if self.client else None
-        self.visible = self.catalog.visible(
-            self.granted,
-            read_only=read_only,
-            include_session_only=include_session_only,
-            allow_unverified_scopes=allow_unverified_scopes,
-        )
-
-    # -- identity -------------------------------------------------------
-
-    def _fetch_scopes(self) -> set[str]:
-        """Scopes this key can use. A live server never falls back to no gating."""
-        me = ops.identity_get_me(self.client)  # type: ignore[arg-type]
-        perms = (me or {}).get("tenantPermissions") or {}
-        if not isinstance(perms, dict):
-            raise TypeError(
-                "GET /v1/identity/me did not report tenantPermissions; refusing to list "
-                "tools without a scope set"
-            )
-        return set(perms)
-
-    # -- jsonrpc --------------------------------------------------------
-
-    def handle(self, msg: dict) -> dict | None:
-        method = msg.get("method")
-        mid = msg.get("id")
-        params = msg.get("params") or {}
-
-        if method == "initialize":
-            return self._ok(
-                mid,
-                {
-                    "protocolVersion": PROTOCOL,
-                    "capabilities": {
-                        "tools": {"listChanged": False},
-                        "resources": {"listChanged": False},
-                        "prompts": {"listChanged": False},
-                    },
-                    "serverInfo": {"name": "dxrp-mcp", "version": VERSION},
-                    "instructions": (
-                        "Tools map one-to-one onto DXRP API operations. Reads are safe; "
-                        "every write needs confirm=true and accepts dry_run=true."
-                    ),
-                },
-            )
-        if method in ("notifications/initialized", "initialized"):
-            return None
-        if method == "ping":
-            return self._ok(mid, {})
-        if method == "tools/list":
-            return self._ok(mid, {"tools": [self.catalog.describe(t) for t in self.visible]})
-        if method == "tools/call":
-            return self._call_tool(mid, params)
-        if method == "resources/list":
-            return self._ok(mid, {"resources": self._resources()})
-        if method == "resources/read":
-            return self._read_resource(mid, params)
-        if method == "prompts/list":
-            return self._ok(mid, {"prompts": self._prompts()})
-        if method == "prompts/get":
-            return self._get_prompt(mid, params)
-
-        return self._err(mid, -32601, f"Method not found: {method}")
-
-    # -- tools ----------------------------------------------------------
-
-    def _call_tool(self, mid: Any, params: dict) -> dict:
-        name = params.get("name")
-        args = params.get("arguments") or {}
-        tool = self.catalog.get(name)
-        if not tool or tool not in self.visible:
-            return self._ok(mid, self._text(f"No such tool: {name}", error=True))
-
-        # The confirm gate is local and must answer before anything that can
-        # fail for an environmental reason (missing credentials, network). A
-        # write tool that refuses for the wrong reason teaches the caller the
-        # wrong fix.
-        is_write = tool["access"] != "read"
-        confirm = args.pop("confirm", False) is True
-        dry_run = args.pop("dry_run", False) is True
-        if is_write and not (confirm or dry_run):
-            return self._ok(
-                mid,
-                self._text(
-                    f"{name} is a write. Re-send with confirm=true "
-                    "(add dry_run=true to preview the request).",
-                    error=True,
-                ),
-            )
-
-        if self.client is None:
-            return self._ok(
-                mid,
-                self._text(
-                    "No credentials: set DXRP_API_KEY and DXRP_TENANT in the environment "
-                    "(or the Hermes profile .env) and restart the server.",
-                    error=True,
-                ),
-            )
-
-        fn_name = self.catalog.client_map.get(tool["operation_id"])
-
-        kwargs: dict[str, Any] = {}
-        for p in self.catalog.params.get(tool["operation_id"], []):
-            from .catalog import _snake
-
-            key = _snake(p["name"])
-            if key in args:
-                kwargs[key] = args[key]
-        try:
-            payload = getattr(ops, fn_name)(
-                self.client,
-                confirm=confirm,
-                dry_run=dry_run,
-                **({"body": kwargs.pop("body")} if "body" in kwargs else {}),
-                **kwargs,
-            )
-        except TypeError as e:
-            return self._ok(mid, self._text(f"bad arguments for {name}: {e}", error=True))
-        except DxrpError as e:
-            extra = f"\ntraceId {e.trace_id}" if e.trace_id else ""
-            return self._ok(mid, self._text(f"{e}{extra}", error=True))
-        except PermissionError as e:
-            return self._ok(mid, self._text(str(e), error=True))
-        except Exception as e:  # noqa: BLE001 - surfaced to the model, not swallowed
-            return self._ok(mid, self._text(f"{type(e).__name__}: {e}", error=True))
-
-        return self._ok(mid, self._text(_render(payload)))
-
-    # -- resources ------------------------------------------------------
-
-    def _resources(self) -> list[dict]:
-        return [
-            {
-                "uri": "dxrp://catalog",
-                "name": "Tool catalog",
-                "description": "Every DXRP tool, grouped, with scopes",
-                "mimeType": "application/json",
-            },
-            {
-                "uri": "dxrp://openapi",
-                "name": "OpenAPI document",
-                "description": "The full DXRP OpenAPI 3.1 contract (YAML)",
-                "mimeType": "application/yaml",
-            },
-            {
-                "uri": "dxrp://players/online",
-                "name": "Players online",
-                "description": "Live roster of online players",
-                "mimeType": "application/json",
-            },
-            {
-                "uri": "dxrp://servers",
-                "name": "Servers",
-                "description": "Live server list with player counts",
-                "mimeType": "application/json",
-            },
-        ]
-
-    def _read_resource(self, mid: Any, params: dict) -> dict:
-        uri = params.get("uri", "")
-        try:
-            if uri == "dxrp://catalog":
-                body = (ROOT / "spec" / "tools.json").read_text(encoding="utf-8")
-                mime = "application/json"
-            elif uri == "dxrp://openapi":
-                body = (ROOT / "spec" / "openapi.yaml").read_text(encoding="utf-8")
-                mime = "application/yaml"
-            elif uri == "dxrp://players/online":
-                body = json.dumps(
-                    ops.players_get_all(self.client, online_only=True, page_size=50), indent=2
-                )
-                mime = "application/json"
-            elif uri == "dxrp://servers":
-                body = json.dumps(ops.servers_get_all(self.client), indent=2)
-                mime = "application/json"
-            else:
-                return self._err(mid, -32602, f"Unknown resource: {uri}")
-        except Exception as e:  # noqa: BLE001
-            return self._err(mid, -32000, f"{type(e).__name__}: {e}")
-        return self._ok(mid, {"contents": [{"uri": uri, "mimeType": mime, "text": body}]})
-
-    # -- prompts --------------------------------------------------------
-
-    def _prompts(self) -> list[dict]:
-        return [
-            {
-                "name": "who_is_online",
-                "description": "Answer who is playing right now, with server context",
-                "arguments": [],
-            },
-            {
-                "name": "investigate_player",
-                "description": "Profile, sanctions, notes and alts for one player",
-                "arguments": [{"name": "player", "description": "Steam id or name", "required": True}],
-            },
-        ]
-
-    def _get_prompt(self, mid: Any, params: dict) -> dict:
-        name = params.get("name")
-        args = params.get("arguments") or {}
-        if name == "who_is_online":
-            text = (
-                "Use dxrp_players_online (fall back to dxrp_players_get_all with online_only=true) "
-                "and dxrp_servers_get_all. Report how many are online, per server, and name them."
-            )
-        elif name == "investigate_player":
-            who = args.get("player", "<player>")
-            text = (
-                f"Investigate {who}: dxrp_players_get_all with search, then dxrp_players_get, "
-                "dxrp_sanctions_get_all with player_id_filter, and dxrp_players_alt. "
-                "Summarise rank, playtime, sanctions and any alt accounts."
-            )
-        else:
-            return self._err(mid, -32602, f"Unknown prompt: {name}")
-        return self._ok(
-            mid,
-            {
-                "description": name,
-                "messages": [{"role": "user", "content": {"type": "text", "text": text}}],
-            },
-        )
-
-    # -- helpers --------------------------------------------------------
-
-    @staticmethod
-    def _text(text: str, error: bool = False) -> dict:
-        if len(text) > 60000:
-            text = text[:60000] + "\n… truncated"
-        out = {"content": [{"type": "text", "text": text}]}
-        if error:
-            out["isError"] = True
-        return out
-
-    @staticmethod
-    def _ok(mid: Any, result: dict) -> dict:
-        return {"jsonrpc": "2.0", "id": mid, "result": result}
-
-    @staticmethod
-    def _err(mid: Any, code: int, message: str) -> dict:
-        return {"jsonrpc": "2.0", "id": mid, "error": {"code": code, "message": message}}
+INSTRUCTIONS = (
+    "Tools map one-to-one onto DXRP API operations. Reads are safe. Writes are "
+    "hidden by default; when enabled they still need confirm=true, and "
+    "dry_run=true previews the request without sending it."
+)
 
 
 def _render(payload: Any) -> str:
@@ -292,58 +42,294 @@ def _render(payload: Any) -> str:
     return json.dumps(payload, indent=2, ensure_ascii=False)
 
 
-def serve(
-    read_only: bool = False,
-    include_session_only: bool = False,
-    allow_unverified_scopes: bool = False,
-) -> int:
-    """Read newline-delimited JSON-RPC from stdin, write responses to stdout."""
-    try:
-        server = Server(
+class Runtime:
+    """Catalog, credentials, scope gate and dispatch for one server process."""
+
+    def __init__(
+        self,
+        client: Client | None = None,
+        read_only: bool = True,
+        include_session_only: bool = False,
+        allow_unverified_scopes: bool = False,
+        toolsets: set[str] | None = None,
+        offline: bool = False,
+    ):
+        self.catalog = Catalog()
+        self.client = client
+        if self.client is None and not offline:
+            self.client = Client()
+        self.read_only = read_only
+        self.me = self._identity() if self.client else None
+        self.granted: set[str] | None = None
+        if self.me is not None:
+            perms = self.me.get("tenantPermissions") or {}
+            if not isinstance(perms, dict):
+                raise TypeError(
+                    "GET /v1/identity/me did not report tenantPermissions; refusing "
+                    "to list tools without a scope set"
+                )
+            self.granted = set(perms)
+        self.visible = self.catalog.visible(
+            self.granted,
             read_only=read_only,
             include_session_only=include_session_only,
             allow_unverified_scopes=allow_unverified_scopes,
         )
+        if toolsets:
+            self.visible = [t for t in self.visible if t["group_slug"] in toolsets]
+
+    def _identity(self) -> dict:
+        return ops.identity_get_me(self.client) or {}  # type: ignore[arg-type]
+
+    def invoke(self, name: str, args: dict[str, Any]) -> str:
+        tool = self.catalog.get(name)
+        if not tool or tool not in self.visible:
+            raise ToolError(f"No such tool: {name}")
+
+        confirm = args.pop("confirm", False) is True
+        dry_run = args.pop("dry_run", False) is True
+        is_write = tool["access"] != "read"
+        if is_write and not (confirm or dry_run):
+            raise ToolError(
+                f"{name} is a write. Re-send with confirm=true "
+                "(add dry_run=true to preview the request)."
+            )
+        if self.client is None:
+            raise ToolError(
+                "No credentials: set DXRP_API_KEY and DXRP_TENANT in the environment "
+                "(or the Hermes profile .env) and restart the server."
+            )
+
+        fn_name = self.catalog.client_map.get(tool["operation_id"])
+        if not fn_name or not hasattr(ops, fn_name):
+            raise ToolError(f"Tool {name} has no generated function")
+
+        kwargs: dict[str, Any] = {}
+        for p in self.catalog.params.get(tool["operation_id"], []):
+            key = _snake(p["name"])
+            if key in args and args[key] is not None:
+                kwargs[key] = args[key]
+        try:
+            fn = getattr(ops, fn_name)
+            if is_write:
+                payload = fn(self.client, confirm=confirm, dry_run=dry_run, **kwargs)
+            else:
+                payload = fn(self.client, **kwargs)
+        except TypeError as e:
+            raise ToolError(f"bad arguments for {name}: {e}") from e
+        except DxrpError as e:
+            extra = f"\ntraceId {e.trace_id}" if e.trace_id else ""
+            raise ToolError(f"{e}{extra}") from e
+        except PermissionError as e:
+            raise ToolError(str(e)) from e
+        except Exception as e:
+            raise ToolError(f"{type(e).__name__}: {e}") from e
+        return _render(payload)
+
+    # -- resources ------------------------------------------------------
+
+    def read_resource(self, uri: str) -> str:
+        if uri == "dxrp://catalog":
+            return (ROOT / "spec" / "tools.json").read_text(encoding="utf-8")
+        if uri == "dxrp://openapi":
+            return (ROOT / "spec" / "openapi.yaml").read_text(encoding="utf-8")
+        if uri == "dxrp://players/online":
+            return _render(ops.players_get_all(self.client, online_only=True, page_size=50))
+        if uri == "dxrp://servers":
+            return _render(ops.servers_get_all(self.client))
+        raise ToolError(f"Unknown resource: {uri}")
+
+    def prompt(self, name: str, args: dict[str, Any]) -> str:
+        if name == "who_is_online":
+            return (
+                "Use dxrp_players_get_all with online_only=true and dxrp_servers_get_all. "
+                "Report how many are online, per server, and name them."
+            )
+        if name == "investigate_player":
+            who = args.get("player", "<player>")
+            return (
+                f"Investigate {who}: dxrp_players_get_all with search, then "
+                "dxrp_players_get, dxrp_sanctions_get_all with player_id_filter, and "
+                "dxrp_players_get_players_with_alts. Summarise rank, playtime, "
+                "sanctions and any alt accounts."
+            )
+        raise ToolError(f"Unknown prompt: {name}")
+
+
+def _annotations(tool: dict) -> ToolAnnotations:
+    is_read = tool["access"] == "read"
+    return ToolAnnotations(
+        readOnlyHint=is_read,
+        destructiveHint=not is_read,
+        openWorldHint=True,
+    )
+
+
+def _tool_source(index: int, tool: dict, schema: dict) -> tuple[str, str, dict[str, Any]]:
+    """Build a function whose signature is the tool's input schema."""
+    props = schema.get("properties") or {}
+    required = set(schema.get("required") or [])
+    params: list[str] = []
+    optional: list[str] = []
+    passed: list[str] = []
+    for key, spec in props.items():
+        if key in ("confirm", "dry_run"):
+            continue
+        py = _snake(key)
+        if not py or py[0].isdigit():
+            py = "p_" + py
+        if keyword.iskeyword(py):
+            py += "_"
+        base = {
+            "string": "str",
+            "array": "list[Any]",
+            "object": "dict[str, Any]",
+            "boolean": "bool",
+            "integer": "int",
+            "number": "float",
+        }.get(spec.get("type"), "Any")
+        desc = spec.get("description") or key
+        ann = f"Annotated[{base}, Field(description={desc!r})]"
+        if key in required:
+            params.append(f"{py}: {ann}")
+        else:
+            optional.append(f"{py}: {ann} | None = None")
+        passed.append(f"{key!r}: {py}")
+    params.extend(optional)
+    if tool["access"] != "read":
+        params.append("confirm: bool = False")
+        params.append("dry_run: bool = False")
+        passed.append("'confirm': confirm")
+        passed.append("'dry_run': dry_run")
+    fn = f"_tool_{index}"
+    src = f"def {fn}({', '.join(params) or ''}) -> str:\n"
+    src += f"    return _invoke({tool['name']!r}, {{{', '.join(passed)}}})\n"
+    return fn, src, {
+        "_invoke": None,
+        "Annotated": Annotated,
+        "Field": Field,
+        "Any": Any,
+    }
+
+
+def build_server(runtime: Runtime) -> MCPServer:
+    mcp = MCPServer(
+        name="dxrp-mcp",
+        version=VERSION,
+        instructions=INSTRUCTIONS,
+    )
+    for index, tool in enumerate(runtime.visible):
+        schema = runtime.catalog.input_schema(tool)
+        fn_name, src, ns = _tool_source(index, tool, schema)
+        ns["_invoke"] = runtime.invoke
+        exec(src, ns)  # noqa: S102 - source is generated from the catalog, not input
+        description = runtime.catalog.describe(tool)["description"]
+        mcp.tool(
+            name=tool["name"],
+            description=description,
+            annotations=_annotations(tool),
+            structured_output=False,
+        )(ns[fn_name])
+
+    def make_reader(resource_uri: str):
+        def read() -> str:
+            return runtime.read_resource(resource_uri)
+
+        return read
+
+    for uri, name, mime in (
+        ("dxrp://catalog", "Tool catalog", "application/json"),
+        ("dxrp://openapi", "OpenAPI document", "application/yaml"),
+        ("dxrp://players/online", "Players online", "application/json"),
+        ("dxrp://servers", "Servers", "application/json"),
+    ):
+        mcp.resource(uri, name=name, mime_type=mime)(make_reader(uri))
+
+    @mcp.prompt(name="who_is_online", description="Answer who is playing right now, with server context")
+    def who_is_online() -> str:
+        return runtime.prompt("who_is_online", {})
+
+    @mcp.prompt(
+        name="investigate_player",
+        description="Profile, sanctions, notes and alts for one player",
+    )
+    def investigate_player(player: str) -> str:
+        return runtime.prompt("investigate_player", {"player": player})
+
+    return mcp
+
+
+def serve(
+    read_only: bool = True,
+    include_session_only: bool = False,
+    allow_unverified_scopes: bool = False,
+    toolsets: set[str] | None = None,
+    transport: str = "stdio",
+    host: str = "127.0.0.1",
+    port: int = 8765,
+    path: str = "/mcp",
+) -> int:
+    try:
+        runtime = Runtime(
+            read_only=read_only,
+            include_session_only=include_session_only,
+            allow_unverified_scopes=allow_unverified_scopes,
+            toolsets=toolsets,
+        )
     except (RuntimeError, TypeError) as e:
-        print(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32000, "message": str(e)}}))
-        print(str(e), file=sys.stderr)
+        print(f"dxrp-mcp: {e}", file=sys.stderr)
         return 2
 
     print(
-        f"dxrp-mcp {VERSION} ready: {len(server.visible)} tools"
+        f"dxrp-mcp {VERSION} ready: {len(runtime.visible)} tools"
         f"{' (read-only)' if read_only else ''}, scope gating "
-        f"{'on' if server.granted else 'off (API reports no permissions)'}",
+        f"{'on' if runtime.granted is not None else 'off'}, transport {transport}",
         file=sys.stderr,
         flush=True,
     )
 
-    for line in sys.stdin:
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            msg = json.loads(line)
-        except json.JSONDecodeError:
-            print(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "parse error"}}), flush=True)
-            continue
-        if not isinstance(msg, dict):
+    mcp = build_server(runtime)
+    if transport in ("http", "streamable-http"):
+        mcp.run(
+            transport="streamable-http",
+            host=host,
+            port=port,
+            streamable_http_path=path,
+        )
+    else:
+        mcp.run(transport="stdio")
+    return 0
+
+
+def doctor() -> int:
+    """Print the identity, tenant, scope and catalog state the server would use."""
+    try:
+        runtime = Runtime(read_only=True)
+    except (RuntimeError, TypeError) as e:
+        print(f"dxrp-mcp doctor: {e}", file=sys.stderr)
+        return 2
+    me = runtime.me or {}
+    roles = me.get("roles") or []
+    tenant = str(roles[0]).split(":")[0] if roles else "unknown"
+    masked = tenant[:8] + "…" if tenant and tenant != "unknown" else tenant
+    print("dxrp-mcp doctor")
+    print(f"  identity:      {'api key' if me.get('isApiKey') else 'session'}")
+    print(f"  tenant:        {masked}")
+    print(f"  scopes:        {len(runtime.granted or set())}")
+    print(f"  catalog:       {len(runtime.catalog.all())} tools")
+    print(f"  visible:       {len(runtime.visible)} (read-only)")
+    print("  protocol:      2026-07-28, 2025-11-25, 2025-06-18, 2024-11-05")
+    print("  transports:    stdio, streamable-http")
+    try:
+        ops.servers_get_all(runtime.client, page_size=1)
+    except DxrpError as e:
+        if e.status == 403:
             print(
-                json.dumps(
-                    {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "invalid request"}}
-                ),
-                flush=True,
+                "  tenant check:  WARNING — identity/me answered 200 but a tenant-scoped "
+                "read answered 403; x-tenant does not match the key"
             )
-            continue
-        is_notification = "id" not in msg
-        try:
-            response = server.handle(msg)
-        except Exception as e:  # noqa: BLE001
-            traceback.print_exc(file=sys.stderr)
-            response = None if is_notification else {
-                "jsonrpc": "2.0",
-                "id": msg.get("id"),
-                "error": {"code": -32603, "message": f"{type(e).__name__}: {e}"},
-            }
-        if response is not None and not is_notification:
-            print(json.dumps(response), flush=True)
+        else:
+            print(f"  tenant check:  read failed: {e.status}")
+    else:
+        print("  tenant check:  ok")
     return 0

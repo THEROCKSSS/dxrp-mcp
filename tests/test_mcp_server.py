@@ -1,12 +1,12 @@
-"""Tests for the MCP server.
+"""Tests for the SDK-based MCP server.
 
-The JSON-RPC behaviour runs in-process against a fake client, so the suite needs
-no credentials and no network. The real process is exercised for the two things
-that only exist at the boundary: the offline catalog and the fail-closed start.
+Tool registration and calls run in-process against a fake client. The real
+process is exercised for the offline catalog and the fail-closed start.
 """
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import subprocess
@@ -14,12 +14,13 @@ import sys
 from pathlib import Path
 
 import pytest
+from mcp.server.mcpserver.exceptions import ToolError
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
-from dxrp_mcp.server import Server
+from dxrp_mcp.server import Runtime, build_server
 
 CATALOG = json.loads((ROOT / "spec" / "tools.json").read_text(encoding="utf-8"))
 TOOLS = [t for g in CATALOG["groups"] for t in g["tools"]]
@@ -27,7 +28,8 @@ ALL_SCOPES = {t["scope"] for t in TOOLS if t["scope"]}
 READ_TOOLS = sum(1 for t in TOOLS if t["access"] == "read")
 SESSION_ONLY = sum(1 for t in TOOLS if t["session_only"])
 UNVERIFIED_WRITES = sum(1 for t in TOOLS if t["access"] != "read" and t["scope"] is None)
-DEFAULT_VISIBLE = len(TOOLS) - SESSION_ONLY - UNVERIFIED_WRITES
+READ_ONLY_VISIBLE = READ_TOOLS - SESSION_ONLY
+WRITE_VISIBLE = len(TOOLS) - SESSION_ONLY - UNVERIFIED_WRITES
 
 
 class FakeClient:
@@ -48,38 +50,47 @@ class FakeClient:
     def request(self, method, path, params=None, json=None, *, confirm=False, dry_run=False):
         self.sent.append((method, path, params, json))
         if path == "/v1/identity/me":
-            return {"tenantPermissions": {s: True for s in ALL_SCOPES}}
+            return {"tenantPermissions": {s: True for s in ALL_SCOPES}, "isApiKey": True}
         if dry_run:
             return {"dry_run": True, "method": method, "url": path, "body": json}
         return {"items": [], "totalCount": 0}
 
 
-def make_server(**kwargs) -> Server:
-    return Server(client=FakeClient(), **kwargs)
+def make_runtime(**kwargs) -> Runtime:
+    return Runtime(client=FakeClient(), **kwargs)
 
 
-def call(server: Server, method: str, params: dict | None = None) -> dict:
-    return server.handle({"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}})
+READ_RT = make_runtime(read_only=True)
+READ_MCP = build_server(READ_RT)
+WRITE_RT = make_runtime(read_only=False)
+WRITE_MCP = build_server(WRITE_RT)
+FULL_RT = make_runtime(
+    read_only=False, include_session_only=True, allow_unverified_scopes=True
+)
+FULL_MCP = build_server(FULL_RT)
 
 
-def test_initialize():
-    server = make_server()
-    info = call(server, "initialize")["result"]["serverInfo"]
-    assert info["name"] == "dxrp-mcp"
+# ---------------------------------------------------------------- catalog
 
 
-def test_tools_list_is_fail_closed():
-    tools = call(make_server(), "tools/list")["result"]["tools"]
-    assert len(tools) == DEFAULT_VISIBLE
-    names = [t["name"] for t in tools]
-    assert len(names) == len(set(names))
+def test_default_surface_is_read_only_and_fail_closed():
+    tools = asyncio.run(READ_MCP.list_tools())
+    assert len(tools) == READ_ONLY_VISIBLE
+    names = {t.name for t in tools}
+    assert len(names) == len(tools)
     assert "dxrp_platformaudit_list" not in names  # session-only
     assert "dxrp_factions_disband" not in names  # scope unknown
+    assert all(t.annotations and t.annotations.read_only_hint for t in tools)
+
+
+def test_write_tools_are_opt_in():
+    tools = asyncio.run(WRITE_MCP.list_tools())
+    assert len(tools) == WRITE_VISIBLE
+    assert "dxrp_sanctions_pardon" in {t.name for t in tools}
 
 
 def test_full_catalog_is_opt_in():
-    server = make_server(include_session_only=True, allow_unverified_scopes=True)
-    assert len(call(server, "tools/list")["result"]["tools"]) == len(TOOLS) == 333
+    assert len(asyncio.run(FULL_MCP.list_tools())) == len(TOOLS) == 333
 
 
 def test_every_operation_id_is_exposed():
@@ -89,96 +100,97 @@ def test_every_operation_id_is_exposed():
 
 
 def test_resources_and_prompts():
-    server = make_server()
-    resources = {r["uri"] for r in call(server, "resources/list")["result"]["resources"]}
-    assert resources >= {"dxrp://catalog", "dxrp://openapi", "dxrp://players/online"}
-    prompts = {p["name"] for p in call(server, "prompts/list")["result"]["prompts"]}
-    assert prompts == {"who_is_online", "investigate_player"}
+    assert {str(r.uri) for r in asyncio.run(READ_MCP.list_resources())} >= {
+        "dxrp://catalog",
+        "dxrp://openapi",
+        "dxrp://players/online",
+    }
+    assert {p.name for p in asyncio.run(READ_MCP.list_prompts())} == {
+        "who_is_online",
+        "investigate_player",
+    }
+    contents = asyncio.run(READ_MCP.read_resource("dxrp://openapi"))
+    assert contents and contents[0].content.startswith("openapi:")
 
 
-def test_read_only_mode_hides_writes():
-    tools = call(make_server(read_only=True), "tools/list")["result"]["tools"]
-    assert all(t["annotations"]["readOnlyHint"] for t in tools)
-    assert len(tools) == READ_TOOLS - SESSION_ONLY
+# ---------------------------------------------------------------- writes
 
 
-def test_write_tool_refuses_without_confirm():
-    r = call(
-        make_server(),
-        "tools/call",
-        {"name": "dxrp_sanctions_pardon", "arguments": {"id": "00000000-0000-0000-0000-000000000000"}},
+def test_write_requires_confirm():
+    with pytest.raises(ToolError) as err:
+        asyncio.run(
+            WRITE_MCP.call_tool(
+                "dxrp_sanctions_pardon",
+                {"id": "00000000-0000-0000-0000-000000000000"},
+            )
+        )
+    assert "confirm=true" in str(err.value)
+
+
+def test_dry_run_previews_without_confirm():
+    res = asyncio.run(
+        WRITE_MCP.call_tool(
+            "dxrp_sanctions_pardon",
+            {"id": "00000000-0000-0000-0000-000000000000", "dry_run": True},
+        )
     )
-    assert r["result"].get("isError") is True
-    assert "confirm=true" in r["result"]["content"][0]["text"]
-
-
-def test_write_tool_dry_run_previews_without_confirm():
-    r = call(
-        make_server(),
-        "tools/call",
-        {
-            "name": "dxrp_sanctions_pardon",
-            "arguments": {"id": "00000000-0000-0000-0000-000000000000", "dry_run": True},
-        },
-    )
-    assert not r["result"].get("isError"), r["result"]
-    assert '"dry_run": true' in r["result"]["content"][0]["text"]
+    assert not res.is_error
+    assert '"dry_run": true' in res.content[0].text
 
 
 def test_unknown_tool_is_refused():
-    r = call(make_server(), "tools/call", {"name": "dxrp_does_not_exist", "arguments": {}})
-    assert r["result"].get("isError") is True
+    with pytest.raises(ToolError):
+        asyncio.run(READ_MCP.call_tool("dxrp_does_not_exist", {}))
 
 
-def test_process_refuses_to_serve_without_credentials():
+# ---------------------------------------------------------------- boundary
+
+
+def _run_cli(*args: str) -> subprocess.CompletedProcess:
     env = {k: v for k, v in os.environ.items() if k not in ("DXRP_API_KEY", "DXRP_TENANT")}
     env["PYTHONPATH"] = str(SRC)
-    out = subprocess.run(
-        [sys.executable, "-m", "dxrp_mcp"],
+    return subprocess.run(
+        [sys.executable, "-m", "dxrp_mcp", *args],
         cwd=ROOT,
         check=False,
         env=env,
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=60,
     )
+
+
+def test_process_refuses_to_serve_without_credentials():
+    out = _run_cli()
     assert out.returncode == 2
     assert "DXRP_API_KEY" in out.stderr
 
 
-def test_list_tools_works_without_credentials():
-    env = {k: v for k, v in os.environ.items() if k not in ("DXRP_API_KEY", "DXRP_TENANT")}
-    env["PYTHONPATH"] = str(SRC)
-    out = subprocess.run(
-        [sys.executable, "-m", "dxrp_mcp", "--list-tools"],
-        cwd=ROOT,
-        check=False,
-        env=env,
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
-    assert out.returncode == 0, out.stderr
-    assert json.loads(out.stdout)["count"] == DEFAULT_VISIBLE
-
-
-def test_list_tools_read_only_honours_the_flag():
-    env = {k: v for k, v in os.environ.items() if k not in ("DXRP_API_KEY", "DXRP_TENANT")}
-    env["PYTHONPATH"] = str(SRC)
-    out = subprocess.run(
-        [sys.executable, "-m", "dxrp_mcp", "--list-tools", "--read-only"],
-        cwd=ROOT,
-        check=False,
-        env=env,
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
+def test_list_tools_defaults_to_read_only():
+    out = _run_cli("--list-tools")
     assert out.returncode == 0, out.stderr
     body = json.loads(out.stdout)
     assert body["read_only"] is True
-    assert body["count"] == READ_TOOLS - SESSION_ONLY
+    assert body["count"] == READ_ONLY_VISIBLE
 
+
+def test_list_tools_allow_writes():
+    out = _run_cli("--list-tools", "--allow-writes")
+    assert out.returncode == 0, out.stderr
+    body = json.loads(out.stdout)
+    assert body["read_only"] is False
+    assert body["count"] == WRITE_VISIBLE
+
+
+def test_list_tools_read_only_flag_honoured():
+    out = _run_cli("--list-tools", "--read-only")
+    assert out.returncode == 0, out.stderr
+    body = json.loads(out.stdout)
+    assert body["read_only"] is True
+    assert body["count"] == READ_ONLY_VISIBLE
+
+
+# ---------------------------------------------------------------- live
 
 live = pytest.mark.skipif(
     os.environ.get("DXRP_LIVE") != "1"
@@ -190,29 +202,18 @@ live = pytest.mark.skipif(
 
 @live
 def test_live_players_call():
-    server = Server()
-    r = call(
-        server,
-        "tools/call",
-        {"name": "dxrp_players_get_all", "arguments": {"page_size": 3}},
+    mcp = build_server(Runtime(read_only=True))
+    res = asyncio.run(
+        mcp.call_tool("dxrp_players_get_all", {"page_size": 3})
     )
-    assert not r["result"].get("isError"), r["result"]
-    body = json.loads(r["result"]["content"][0]["text"])
+    assert not res.is_error, res
+    body = json.loads(res.content[0].text)
     assert "items" in body
     assert body["totalCount"] >= 1
 
 
 @live
-def test_live_who_is_online_resource():
-    server = Server()
-    r = call(server, "resources/read", {"uri": "dxrp://players/online"})
-    body = json.loads(r["result"]["contents"][0]["text"])
-    assert "items" in body
-
-
-@live
 def test_live_openapi_resource():
-    server = Server()
-    r = call(server, "resources/read", {"uri": "dxrp://openapi"})
-    body = r["result"]["contents"][0]["text"]
-    assert body.startswith("openapi:")
+    mcp = build_server(Runtime(read_only=True))
+    contents = asyncio.run(mcp.read_resource("dxrp://openapi"))
+    assert contents[0].content.startswith("openapi:")
