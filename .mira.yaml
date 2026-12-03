@@ -1,0 +1,8 @@
+# Reviewer model pins for this repository.
+# Endpoint and key stay in the deployment config (they are secrets);
+# this file only pins which model ids a review and an index must use.
+llm:
+  provider: "openai"
+  model: "mira-nous"
+  indexing_model: "mira-nous"
+  security_model: "mira-nous"
