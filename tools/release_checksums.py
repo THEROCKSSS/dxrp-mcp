@@ -18,7 +18,9 @@ TARGET = DIST / "SHA256SUMS"
 
 def artifact_hashes() -> dict[str, str]:
     files = sorted(
-        p for p in DIST.iterdir() if p.is_file() and p.suffix in (".whl", ".gz")
+        p
+        for p in (DIST.iterdir() if DIST.is_dir() else [])
+        if p.is_file() and p.suffix in (".whl", ".gz")
     )
     if not files:
         raise SystemExit("no wheel or sdist in dist/; run: uv build")
