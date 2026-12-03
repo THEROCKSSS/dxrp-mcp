@@ -14,7 +14,6 @@ from __future__ import annotations
 import json
 import keyword
 import sys
-from pathlib import Path
 from typing import Annotated, Any
 
 from mcp.server.mcpserver import MCPServer
@@ -25,10 +24,10 @@ from pydantic import Field
 from dxrp_client import Client, DxrpError
 from dxrp_client import operations as ops
 
+from ._paths import SPEC
+from ._version import __version__ as VERSION
 from .catalog import Catalog, _snake
 
-VERSION = "0.2.0"
-ROOT = Path(__file__).resolve().parent.parent.parent
 INSTRUCTIONS = (
     "Tools map one-to-one onto DXRP API operations. Reads are safe. Writes are "
     "hidden by default; when enabled they still need confirm=true, and "
@@ -130,9 +129,9 @@ class Runtime:
 
     def read_resource(self, uri: str) -> str:
         if uri == "dxrp://catalog":
-            return (ROOT / "spec" / "tools.json").read_text(encoding="utf-8")
+            return (SPEC / "tools.json").read_text(encoding="utf-8")
         if uri == "dxrp://openapi":
-            return (ROOT / "spec" / "openapi.yaml").read_text(encoding="utf-8")
+            return (SPEC / "openapi.yaml").read_text(encoding="utf-8")
         if uri == "dxrp://players/online":
             return _render(ops.players_get_all(self.client, online_only=True, page_size=50))
         if uri == "dxrp://servers":

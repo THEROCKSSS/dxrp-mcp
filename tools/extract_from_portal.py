@@ -194,11 +194,11 @@ def extract_dtos(src: str) -> dict[str, dict]:
         declared = re.findall(r"([A-Za-z_$][\w$]*);", head)
 
         init = ""
-        im = re.search(r"init\(\w+\)\{(.*?)\}static fromJS", body, re.S)
+        im = re.search(r"init\(\w+\)\{(.*?)\}static fromJS", body, re.DOTALL)
         if im:
             init = im.group(1)
         tj = ""
-        tm = re.search(r"toJSON\(\w+\)\{(.*?)\}\s*$", body, re.S)
+        tm = re.search(r"toJSON\(\w+\)\{(.*?)\}\s*$", body, re.DOTALL)
         if tm:
             tj = tm.group(1)
 

@@ -64,7 +64,7 @@ def call(path: str, key: str, tenant: str) -> tuple[int, str, bytes]:
             return resp.status, resp.headers.get("content-type", ""), resp.read()
     except urllib.error.HTTPError as e:
         return e.code, e.headers.get("content-type", ""), e.read()
-    except Exception as e:  # network/DNS/timeout
+    except Exception as e:  # noqa: BLE001 - network/DNS/timeout
         return 0, "error", str(e).encode()
 
 

@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Sync (locked)
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Tests (offline)
+        run: uv run pytest
+
+      - name: Generated client is current
+        run: uv run python tools/gen_client.py --check
+
+      - name: Generated SVGs are current
+        run: uv run python tools/build_svgs.py --check
+
+      - name: Generated diagrams are current
+        run: uv run python tools/build_diagrams.py --check
+
+      - name: Package data is current
+        run: uv run python tools/sync_package_data.py --check
+
+      - name: Build wheel and sdist
+        run: uv build
+
+      - name: Install the wheel in a clean venv and smoke it
+        run: |
+          uv venv /tmp/verify
+          uv pip install --python /tmp/verify/bin/python dist/*.whl
+          cd /tmp
+          /tmp/verify/bin/dxrp-mcp --list-tools > /tmp/tools.json
+          /tmp/verify/bin/python - <<'PY'
+          import json
+          body = json.load(open("/tmp/tools.json"))
+          assert body["read_only"] is True, body["read_only"]
+          assert body["count"] == 115, body["count"]
+          print(f"wheel smoke: {body['count']} read-only tools from {body['version']}")
+          PY
