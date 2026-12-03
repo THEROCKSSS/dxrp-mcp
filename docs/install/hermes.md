@@ -31,5 +31,37 @@ Streamable HTTP is available if your Hermes build prefers it:
 dxrp-mcp --transport http --host 127.0.0.1 --port 8765 --path /mcp
 ```
 
-A packaged Hermes plugin manifest is not part of 0.2.0; this is the stdio command
-the plugin would wrap.
+The portable package wraps this command; see below.
+
+## Portable plugin package
+
+The repo ships an Agent Plugins v1 package at `integrations/hermes/`
+(`plugin.json` + `mcp.json`). It declares `trust: untrusted`, so Hermes asks
+before any write-capable tool call; read tools pass through.
+
+```bash
+hermes plugins validate integrations/hermes
+hermes plugins doctor integrations/hermes
+hermes plugins install agentsoul/dxrp-mcp/integrations/hermes
+hermes plugins enable dxrp-mcp
+```
+
+Portable packages install disabled and the MCP child gets a filtered
+environment, so `DXRP_API_KEY` and `DXRP_TENANT` must be set in the profile or
+shell for the `${...}` forwarding to work.
+
+The package launches `uvx --from dxrp-mcp==0.2.0 dxrp-mcp`, which needs the PyPI
+release. Until it is published, validate the package locally and override the
+server entry in `config.yaml` with the wheel command:
+
+```yaml
+mcp_servers:
+  dxrp:
+    command: uvx
+    args: ["--from", "dist/dxrp_mcp-0.2.0-py3-none-any.whl", "dxrp-mcp"]
+    cwd: C:/path/to/dxrp-mcp
+```
+
+`hermes plugins doctor` reports `registrations: 0 tool(s)` because it does not
+connect MCP servers; that is expected.
+

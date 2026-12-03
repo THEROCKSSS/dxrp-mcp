@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dxrp-mcp",
+  "version": "0.2.0",
+  "description": "DXRP network API MCP server: 333 operations, read-only by default, confirm-gated writes.",
+  "author": {
+    "name": "Owen"
+  },
+  "keywords": [
+    "dxrp",
+    "mcp",
+    "sbox",
+    "roleplay"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "dxrp": {
+          "trust": "untrusted",
+          "timeout": 300
+        }
+      }
+    }
+  }
+}
