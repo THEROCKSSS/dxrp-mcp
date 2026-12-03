@@ -13,8 +13,8 @@ This repository is built in three layers, in this order:
 | Layer | What it is | Where |
 |---|---|---|
 | 1. API reference | Every endpoint, verb, parameter and response DTO, extracted from the portal's own generated client and verified against the live API | [`docs/api/`](docs/api/README.md), [`spec/openapi.yaml`](spec/openapi.yaml) |
-| 2. Typed client | One typed function per operation, scope-aware, rate-limit-aware | `src/client/` (planned) |
-| 3. MCP server | Tools, resources and prompts an agent can call | `src/mcp/` (planned) |
+| 2. Typed client | One typed function per operation, scope-aware, rate-limit-aware | [`src/dxrp_client/`](src/dxrp_client/) |
+| 3. MCP server | Tools, resources and prompts an agent can call | [`src/dxrp_mcp/`](src/dxrp_mcp/) |
 
 The API reference comes first because everything else consumes it: the MCP
 tools, the Discord bot, and any future admin tooling all read the same
@@ -56,6 +56,21 @@ python tools/build_docs.py
 python tools/check_docs.py
 ```
 
+## Run the client and the MCP server
+
+```bash
+export PYTHONPATH=src DXRP_API_KEY=... DXRP_TENANT=...
+
+python -m dxrp_client.ping players     # typed client: live roster
+python -m dxrp_mcp                     # stdio MCP server, all 333 tools
+python -m dxrp_mcp --read-only         # only the 151 GET tools
+python -m dxrp_mcp --list-tools        # catalog as JSON, no credentials needed
+```
+
+The server speaks MCP over stdio and exposes one tool per API operation. Writes are
+refused unless the call carries `confirm=true`; `dry_run=true` returns the request that
+would be sent. A tool whose scope the key does not hold is not listed.
+
 ## Layout
 
 ```
@@ -63,7 +78,10 @@ docs/api/          the API reference (overview, auth, scopes, errors, endpoints)
 docs/tools/        the tool catalog — what an agent can call, grouped, with counts
 docs/plan/         the MCP server and Discord bot designs
 spec/              generated inventory, probes, tool catalog and OpenAPI document
-tools/             extractor, prober, catalog builder and documentation generator
+src/dxrp_client/   the generated typed client (one function per operation)
+src/dxrp_mcp/      the stdio MCP server (tools, resources, prompts)
+tests/             contract tests for the client and end-to-end tests for the server
+tools/             extractor, prober, client generator, catalog builder, docs and SVGs
 ```
 
 ## Credentials
@@ -76,8 +94,10 @@ the repo, a commit, or an issue.
 ## Status
 
 Documentation layer: generated and live-verified. Tool catalog: 333 tools across
-10 groups, published as [`docs/tools/index.html`](docs/tools/index.html). Client
-and MCP layers: see [ROADMAP.md](ROADMAP.md).
+10 groups, published as [`docs/tools/index.html`](docs/tools/index.html). Typed
+client and MCP server: implemented in `src/`, exercised by `tests/`. Packaging,
+protocol currency and the public release are the current phase — see
+[ROADMAP.md](ROADMAP.md).
 
 ## Tool catalog
 
