@@ -50,7 +50,7 @@ Response DTO in the portal client: `ar$1`.
 
 ## `GET /v1/gamemodes/{id}`
 
-*Get game (modes)* — operation `gameModesV1_Get` — 404 (not found for the probed id)
+*Get game (modes)* — operation `gameModesV1_Get` — verified
 
 | Parameter | In |
 |---|---|
@@ -58,10 +58,27 @@ Response DTO in the portal client: `ar$1`.
 
 | Field | Type |
 |---|---|
-| `type` | string |
-| `title` | string |
-| `status` | integer |
-| `traceId` | string |
+| `id` | string (uuid) |
+| `tenantId` | string (uuid) |
+| `name` | string |
+| `description` | null |
+| `visibility` | integer |
+| `configIdentifier` | integer |
+| `config` | string |
+| `defaultJobId` | string (uuid) |
+| `startingBalance` | integer |
+| `defaultEquipmentIds` | array<unknown> |
+| `addons` | array<unknown> |
+| `equipments` | array<unknown> |
+| `apps` | array<unknown> |
+| `entities` | array<unknown> |
+| `marketItems` | array<unknown> |
+| `jobs` | array<unknown> |
+| `jobGroups` | array<unknown> |
+| `buildingEntries` | array<unknown> |
+| `buildingBlacklist` | array<unknown> |
+| `created` | string (date-time) |
+| `lastModified` | string (date-time) |
 
 Response DTO in the portal client: `ie$3`.
 

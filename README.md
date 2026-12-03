@@ -47,6 +47,9 @@ python tools/probe_api.py --inventory spec/inventory.json --out spec/probes.json
 
 # render spec/openapi.yaml and docs/api/endpoints/*.md
 python tools/build_docs.py
+
+# fail if any hand-written doc names a route the API does not have
+python tools/check_docs.py
 ```
 
 ## Layout

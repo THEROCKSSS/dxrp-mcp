@@ -47,19 +47,11 @@ Response DTO in the portal client: `K$4`.
 
 ## `GET /v1/backups/{id}/download`
 
-*Get download url* — operation `backupsV1_GetDownloadUrl` — 404 (not found for the probed id)
+*Get download url* — operation `backupsV1_GetDownloadUrl` — verified
 
 | Parameter | In |
 |---|---|
 | `id` | path |
-
-| Field | Type |
-|---|---|
-| `title` | string |
-| `status` | integer |
-| `detail` | string |
-| `instance` | string |
-| `traceId` | string |
 
 ## `POST /v1/backups/{id}/restore`
 

@@ -76,7 +76,7 @@ Response DTO in the portal client: `Ui$2`.
 
 ## `GET /v1/items/{id}`
 
-*Get items* — operation `itemsV1_Get` — 404 (not found for the probed id)
+*Get items* — operation `itemsV1_Get` — verified
 
 | Parameter | In |
 |---|---|
@@ -84,10 +84,20 @@ Response DTO in the portal client: `Ui$2`.
 
 | Field | Type |
 |---|---|
-| `type` | string |
-| `title` | string |
-| `status` | integer |
-| `traceId` | string |
+| `id` | string (uuid) |
+| `name` | string |
+| `description` | null |
+| `imageUrl` | string |
+| `grantIdentifier` | null |
+| `grantContentId` | null |
+| `grantContentName` | null |
+| `type` | integer |
+| `rarity` | integer |
+| `isStackable` | boolean |
+| `maxStack` | null |
+| `isTradable` | boolean |
+| `isMarketable` | boolean |
+| `metadata` | null |
 
 Response DTO in the portal client: `X$9`.
 
@@ -111,18 +121,11 @@ Request body: JSON object.
 
 ## `GET /v1/items/{id}/image`
 
-*Download image* — operation `itemsV1_DownloadImage` — 404 (not found for the probed id)
+*Download image* — operation `itemsV1_DownloadImage` — verified
 
 | Parameter | In |
 |---|---|
 | `id` | path |
-
-| Field | Type |
-|---|---|
-| `type` | string |
-| `title` | string |
-| `status` | integer |
-| `traceId` | string |
 
 ## `POST /v1/items/{id}/image`
 
@@ -141,5 +144,12 @@ Response DTO in the portal client: `X$9`.
 | Parameter | In |
 |---|---|
 | `id` | path |
+
+| Field | Type |
+|---|---|
+| `playerId` | string |
+| `playerName` | string |
+| `rpName` | null |
+| `quantity` | integer |
 
 Response DTO in the portal client: `Ri$2`.

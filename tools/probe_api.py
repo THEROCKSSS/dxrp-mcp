@@ -37,11 +37,21 @@ UA = (
 )
 RATE_DELAY = 1.05  # API allows 10 requests / 10 s per key
 
+# Defence in depth: the inventory is regenerated from a third-party bundle, so a
+# hostile path must not be able to send the API key to another host.
+SAFE_PATH = re.compile(r"^/v1/[A-Za-z0-9_{}/.\-]*(\?[A-Za-z0-9_{}&=.,%\-]*)?$")
+
+
+def is_safe_path(path: str) -> bool:
+    return bool(SAFE_PATH.match(path)) and ".." not in path and "//" not in path
+
 
 # ---------------------------------------------------------------- http
 
 
 def call(path: str, key: str, tenant: str) -> tuple[int, str, bytes]:
+    if not is_safe_path(path):
+        raise SystemExit(f"refusing to probe an unsafe path: {path!r}")
     req = urllib.request.Request(BASE + path, method="GET")
     req.add_header("X-Api-Key", key)
     req.add_header("x-tenant", tenant)
@@ -137,10 +147,18 @@ PARAM_KEYS = {
 }
 
 
-def resolve(param: str, ids: dict[str, list[str]]) -> str | None:
-    for cand in PARAM_KEYS.get(param, [param, "id"]):
-        if ids.get(cand):
-            return ids[cand][0]
+def resolve(param: str, scoped: dict[str, list[str]], global_ids: dict[str, list[str]]) -> str | None:
+    """Resolve a path parameter, preferring ids harvested from the same tag.
+
+    The harvest is per collection as well as global: every path parameter called
+    `{id}` would otherwise be filled with the first id of whatever list happened
+    to answer first, which probes the wrong entity's route.
+    """
+    candidates = PARAM_KEYS.get(param, [param, "id"])
+    for source in (scoped, global_ids):
+        for cand in candidates:
+            if source.get(cand):
+                return source[cand][0]
     return None
 
 
@@ -169,16 +187,20 @@ def main() -> int:
         ops = [o for o in ops if o["tag"] in wanted]
 
     ids: dict[str, list[str]] = {}
+    ids_by_tag: dict[str, dict[str, list[str]]] = {}
 
-    # Pass 1: every parameterless list endpoint feeds the ID map.
+    # Pass 1: every parameterless list endpoint feeds the ID map, scoped to its tag.
     lists = [o for o in ops if not any(p["in"] == "path" for p in o["parameters"])]
     for op in lists:
         status, _ct, body = call(op["path"], key, tenant)
         if status == 200 and body:
             try:
-                harvest_ids(json.loads(body), ids)
+                payload = json.loads(body)
             except json.JSONDecodeError:
-                pass
+                payload = None
+            if payload is not None:
+                harvest_ids(payload, ids)
+                harvest_ids(payload, ids_by_tag.setdefault(op["tag"], {}))
         time.sleep(args.delay)
     print(f"discovered id keys: {sorted(ids)[:20]}{' …' if len(ids) > 20 else ''}")
 
@@ -193,7 +215,7 @@ def main() -> int:
         for p in op["parameters"]:
             if p["in"] != "path":
                 continue
-            value = resolve(p["name"], ids)
+            value = resolve(p["name"], ids_by_tag.get(op["tag"], {}), ids)
             if value is None:
                 unresolved.append(p["name"])
             else:

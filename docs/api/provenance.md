@@ -38,11 +38,11 @@ balance, Steam id or tenant identifier is written to this repository.
 |---|---|
 | GET operations in the inventory | 151 |
 | Probed | 147 |
-| Answered `200` — **verified** | 62 |
+| Answered `200` — **verified** | 74 |
 | `401` — needs a portal session, not an API key | 39 |
-| `404` — id not present in this tenant (empty collection) | 24 |
+| `404` — id not present in this tenant (empty collection) | 13 |
 | `403` — the key lacks the scope | 15 |
-| `400` — required query parameter missing | 6 |
+| `400` — required query parameter missing | 5 |
 | `500` — a genuine server-side fault | 1 |
 | Skipped — no id to substitute | 4 |
 
@@ -56,7 +56,7 @@ The last four categories are as informative as the `200`s:
   fact worth knowing before anyone promises an "admin MCP tool".
 - **15 × 403** are the scope gate working as designed (`platform/*`, `media`,
   `playersPlatform`).
-- **24 × 404** are mostly empty collections in this tenant — a map list that
+- **13 × 404** are mostly empty collections in this tenant — a map list that
   answers `[]` cannot supply a `{mapId}`. The operations are real; only the id
   was missing.
 

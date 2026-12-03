@@ -17,7 +17,7 @@ Two faces, deliberately separated:
 | `/online` | "Who is on right now" — server-grouped list, player count, uptime | `GET /v1/players?onlineOnly=true`, `GET /v1/servers` |
 | `/player <name\|steamid>` | Profile card: rank, playtime, balance-if-public, sanctions summary, alts | `GET /v1/players/{id}`, `GET /v1/players/alt` |
 | `/server` | Status board: name, map, players, uptime | `GET /v1/servers` |
-| `/leaderboard` | Top by playtime / balance / level | `GET /v1/leaderboard`, `GET /v1/public/*/top` |
+| `/leaderboard` | Top by playtime / balance / level | `GET /v1/public/leaderboard?tenantId=&stat=&activeOnly=` |
 | Button: **Refresh** | Re-renders the card with a fresh read (ephemeral) | same as source command |
 | Button: **My alts** | The caller's own linked-account view | `players/alt` |
 | `/link` | Connect a Discord account to a Steam id (bot-local table, no DXRP write) | — |

@@ -37,7 +37,7 @@ Response DTO in the portal client: `E$5`.
 
 ## `GET /v1/rulesets/{id}`
 
-*Get rulesets* — operation `rulesetsV1_Get` — 404 (not found for the probed id)
+*Get rulesets* — operation `rulesetsV1_Get` — verified
 
 | Parameter | In |
 |---|---|
@@ -45,10 +45,12 @@ Response DTO in the portal client: `E$5`.
 
 | Field | Type |
 |---|---|
-| `type` | string |
-| `title` | string |
-| `status` | integer |
-| `traceId` | string |
+| `id` | string (uuid) |
+| `name` | string |
+| `description` | string |
+| `content` | string |
+| `created` | string (date-time) |
+| `lastModified` | string (date-time) |
 
 Response DTO in the portal client: `E$5`.
 

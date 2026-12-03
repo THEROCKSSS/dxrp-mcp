@@ -43,7 +43,7 @@ Response DTO in the portal client: `Ne$3`.
 
 ## `GET /v1/public/polysta/assets/{id}`
 
-*Get public (assets)* — operation `publicAssetsV1_Get` — 404 (not found for the probed id)
+*Get public (assets)* — operation `publicAssetsV1_Get` — verified
 
 | Parameter | In |
 |---|---|
@@ -51,11 +51,31 @@ Response DTO in the portal client: `Ne$3`.
 
 | Field | Type |
 |---|---|
-| `title` | string |
-| `status` | integer |
-| `detail` | string |
-| `instance` | string |
-| `traceId` | string |
+| `id` | string (uuid) |
+| `ownerId` | string (uuid) |
+| `name` | string |
+| `description` | null |
+| `kind` | integer |
+| `fileName` | string |
+| `tags` | array<unknown> |
+| `visibility` | integer |
+| `downloadCount` | integer |
+| `latest` | object |
+| `latest.assetId` | string (uuid) |
+| `latest.number` | integer |
+| `latest.hash` | string |
+| `latest.size` | integer |
+| `latest.fileUrl` | string |
+| `latest.previewUrl` | string |
+| `latest.bounds` | object |
+| `latest.import` | null |
+| `latest.requires` | object |
+| `latest.notes` | null |
+| `latest.manifestUrl` | string |
+| `latest.created` | string (date-time) |
+| `latest.createdBy` | string |
+| `created` | string (date-time) |
+| `lastModified` | string (date-time) |
 
 Response DTO in the portal client: `V$6`.
 
@@ -69,7 +89,7 @@ Response DTO in the portal client: `V$6`.
 
 ## `GET /v1/public/polysta/assets/{id}/revisions`
 
-*Revisions* — operation `publicAssetsV1_Revisions` — 404 (not found for the probed id)
+*Revisions* — operation `publicAssetsV1_Revisions` — verified
 
 | Parameter | In |
 |---|---|
@@ -77,11 +97,23 @@ Response DTO in the portal client: `V$6`.
 
 | Field | Type |
 |---|---|
-| `title` | string |
-| `status` | integer |
-| `detail` | string |
-| `instance` | string |
-| `traceId` | string |
+| `assetId` | string (uuid) |
+| `number` | integer |
+| `hash` | string |
+| `size` | integer |
+| `fileUrl` | string |
+| `previewUrl` | string |
+| `bounds` | object |
+| `bounds.min` | array<number> |
+| `bounds.max` | array<number> |
+| `import` | null |
+| `requires` | object |
+| `requires.runtime` | integer |
+| `requires.scriptApi` | integer |
+| `notes` | null |
+| `manifestUrl` | string |
+| `created` | string (date-time) |
+| `createdBy` | string |
 
 Response DTO in the portal client: `k$3`.
 

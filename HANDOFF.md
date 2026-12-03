@@ -1,7 +1,7 @@
 # HANDOFF
 
-**Repo:** `agentsoul/dxrp-mcp` on Forgejo (`http://192.168.0.190:3000`)
-**Local checkout:** `hermes workspace/projects/dxrp-mcp`
+**Repo:** `agentsoul/dxrp-mcp` (self-hosted Forgejo)
+**Local checkout:** this repository
 **Updated:** 2026-12-03
 
 ## Where this is

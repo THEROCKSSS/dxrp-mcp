@@ -47,7 +47,7 @@ game servers.
 
 The client is generated from an NSwag specification, so the API is
 operation-oriented rather than resource-shaped in places
-(`POST /v1/players/{steamId}/age`, `GET /v1/factions/stale`). Do not assume a
+(`POST /v1/players/{id}/age`, `GET /v1/factions/stale`). Do not assume a
 CRUD shape from a path.
 
 ## Regenerating

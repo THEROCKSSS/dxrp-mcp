@@ -45,7 +45,7 @@ gates more than one group it is listed against each.
 | `players.view_incognito` | Player list | Includes players hidden from normal staff |
 | `player.view` | `GET /v1/players/{id}` | Single profile |
 | `player.alts.view` | `players/alt` | Alt-account detection |
-| `player.notes.manage` | `PUT /v1/players/{id}/notes` | |
+| `player.notes.manage` | `POST /v1/players/{id}/notes` | |
 | `ranks.assign` | `POST /v1/ranks/assign/{playerId}` | |
 | `store.manage` | `store`, `products` | Storefront and product CRUD |
 | `backups.manage` | `backups` | List, download, restore |

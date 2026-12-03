@@ -65,7 +65,7 @@ Response DTO in the portal client: `Xr$1`.
 
 ## `GET /v1/ranks/{id}`
 
-*Get ranks* — operation `ranksV1_Get` — 404 (not found for the probed id)
+*Get ranks* — operation `ranksV1_Get` — verified
 
 | Parameter | In |
 |---|---|
@@ -73,10 +73,15 @@ Response DTO in the portal client: `Xr$1`.
 
 | Field | Type |
 |---|---|
-| `type` | string |
-| `title` | string |
-| `status` | integer |
-| `traceId` | string |
+| `id` | string (uuid) |
+| `name` | string |
+| `color` | integer |
+| `order` | integer |
+| `isDefault` | boolean |
+| `permissions` | array<string> |
+| `inheritsFromId` | string (uuid) |
+| `flags` | integer |
+| `serverIds` | array<unknown> |
 
 Response DTO in the portal client: `F$5`.
 

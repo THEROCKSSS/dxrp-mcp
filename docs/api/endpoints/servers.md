@@ -45,7 +45,7 @@ Response DTO in the portal client: `je$3`.
 
 ## `GET /v1/servers/{id}`
 
-*Get servers* — operation `serversV1_Get` — 404 (not found for the probed id)
+*Get servers* — operation `serversV1_Get` — verified
 
 | Parameter | In |
 |---|---|
@@ -53,10 +53,36 @@ Response DTO in the portal client: `je$3`.
 
 | Field | Type |
 |---|---|
-| `type` | string |
-| `title` | string |
-| `status` | integer |
-| `traceId` | string |
+| `id` | string (uuid) |
+| `version` | string |
+| `name` | string |
+| `description` | string |
+| `players` | array<unknown> |
+| `uniquePlayers` | array<string> |
+| `onlinePlayers` | array<unknown> |
+| `maxConcurrentPlayers` | integer |
+| `maxPlayers` | integer |
+| `mapId` | string (uuid) |
+| `rulesetId` | string (uuid) |
+| `gameModeId` | string (uuid) |
+| `whitelistRankIds` | array<unknown> |
+| `created` | string (date-time) |
+| `uptime` | string |
+| `lastPulse` | string (date-time) |
+| `autoRestartUtcMinutes` | null |
+| `hostStats` | object |
+| `hostStats.outBytesPerSecond` | integer |
+| `hostStats.inBytesPerSecond` | integer |
+| `hostStats.fps` | integer |
+| `hostStats.avg30SecFps` | integer |
+| `hostStats.min30SecFps` | integer |
+| `latestSnapshotTimestamp` | string (date-time) |
+| `inheritedConfig` | string |
+| `configManifest` | object |
+| `configManifest.configIdentifier` | integer |
+| `configManifest.defaultConfig` | string |
+| `configManifest.fields` | array<object> |
+| `overrideConfig` | string |
 
 Response DTO in the portal client: `je$3`.
 
@@ -127,23 +153,15 @@ Request body: JSON object.
 
 ## `GET /v1/servers/{id}/token`
 
-*Generate token* — operation `serversV1_GenerateToken` — 404 (not found for the probed id)
+*Generate token* — operation `serversV1_GenerateToken` — verified
 
 | Parameter | In |
 |---|---|
 | `id` | path |
-
-| Field | Type |
-|---|---|
-| `title` | string |
-| `status` | integer |
-| `detail` | string |
-| `instance` | string |
-| `traceId` | string |
 
 ## `GET /v1/servers/{id}/world`
 
-*Get world servers* — operation `serversV1_GetWorld` — 404 (not found for the probed id)
+*Get world servers* — operation `serversV1_GetWorld` — verified
 
 | Parameter | In |
 |---|---|
@@ -151,9 +169,12 @@ Request body: JSON object.
 
 | Field | Type |
 |---|---|
-| `type` | string |
-| `title` | string |
-| `status` | integer |
-| `traceId` | string |
+| `serverName` | string |
+| `sample` | null |
+| `mapBounds` | null |
+| `mapId` | string (uuid) |
+| `mapMeshUpdated` | null |
+| `canExportMap` | boolean |
+| `mapExportPending` | boolean |
 
 Response DTO in the portal client: `Xt$5`.

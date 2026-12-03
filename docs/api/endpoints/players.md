@@ -65,11 +65,31 @@ Response DTO in the portal client: `qr`.
 
 ## `GET /v1/players/{id}`
 
-*Get players* — operation `playersV1_Get` — 400 (bad request for the probed id)
+*Get players* — operation `playersV1_Get` — verified
 
 | Parameter | In |
 |---|---|
 | `id` | path |
+
+| Field | Type |
+|---|---|
+| `avatarUrl` | string |
+| `notes` | null |
+| `level` | integer |
+| `sanctions` | array<unknown> |
+| `currentServers` | array<unknown> |
+| `ranks` | array<unknown> |
+| `id` | string |
+| `name` | string |
+| `rpName` | null |
+| `rankId` | null |
+| `rankName` | null |
+| `rankColor` | null |
+| `rankIds` | array<unknown> |
+| `balance` | integer |
+| `playTime` | integer |
+| `joined` | string (date-time) |
+| `lastSeen` | string (date-time) |
 
 Response DTO in the portal client: `Br$1`.
 

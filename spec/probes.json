@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03T02:54:40+00:00",
+  "generated_at": "2026-12-03T03:16:41+00:00",
   "base_url": "https://api.dxrp.net",
   "counts": {
     "operations": 151,
     "probed": 147,
-    "http_200": 62,
+    "http_200": 74,
     "skipped": 4
   },
   "results": [
@@ -865,27 +865,10 @@
       "verb": "GET",
       "path": "/v1/backups/{id}/download",
       "response_dto": null,
-      "status": 404,
-      "content_type": "application/problem+json",
+      "status": 200,
+      "content_type": "application/json",
       "shape": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "status": {
-            "type": "integer"
-          },
-          "detail": {
-            "type": "string"
-          },
-          "instance": {
-            "type": "string"
-          },
-          "traceId": {
-            "type": "string"
-          }
-        }
+        "type": "string"
       }
     },
     {
@@ -1342,22 +1325,88 @@
       "verb": "GET",
       "path": "/v1/gamemodes/{id}",
       "response_dto": "ie$3",
-      "status": 404,
-      "content_type": "application/problem+json",
+      "status": 200,
+      "content_type": "application/json",
       "shape": {
         "type": "object",
         "properties": {
-          "type": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tenantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
             "type": "string"
           },
-          "title": {
-            "type": "string"
+          "description": {
+            "type": "null"
           },
-          "status": {
+          "visibility": {
             "type": "integer"
           },
-          "traceId": {
+          "configIdentifier": {
+            "type": "integer"
+          },
+          "config": {
             "type": "string"
+          },
+          "defaultJobId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "startingBalance": {
+            "type": "integer"
+          },
+          "defaultEquipmentIds": {
+            "type": "array",
+            "items": {}
+          },
+          "addons": {
+            "type": "array",
+            "items": {}
+          },
+          "equipments": {
+            "type": "array",
+            "items": {}
+          },
+          "apps": {
+            "type": "array",
+            "items": {}
+          },
+          "entities": {
+            "type": "array",
+            "items": {}
+          },
+          "marketItems": {
+            "type": "array",
+            "items": {}
+          },
+          "jobs": {
+            "type": "array",
+            "items": {}
+          },
+          "jobGroups": {
+            "type": "array",
+            "items": {}
+          },
+          "buildingEntries": {
+            "type": "array",
+            "items": {}
+          },
+          "buildingBlacklist": {
+            "type": "array",
+            "items": {}
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastModified": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       }
@@ -1646,22 +1695,53 @@
       "verb": "GET",
       "path": "/v1/items/{id}",
       "response_dto": "X$9",
-      "status": 404,
-      "content_type": "application/problem+json",
+      "status": 200,
+      "content_type": "application/json",
       "shape": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "null"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "grantIdentifier": {
+            "type": "null"
+          },
+          "grantContentId": {
+            "type": "null"
+          },
+          "grantContentName": {
+            "type": "null"
+          },
           "type": {
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          },
-          "status": {
             "type": "integer"
           },
-          "traceId": {
-            "type": "string"
+          "rarity": {
+            "type": "integer"
+          },
+          "isStackable": {
+            "type": "boolean"
+          },
+          "maxStack": {
+            "type": "null"
+          },
+          "isTradable": {
+            "type": "boolean"
+          },
+          "isMarketable": {
+            "type": "boolean"
+          },
+          "metadata": {
+            "type": "null"
           }
         }
       }
@@ -1672,24 +1752,11 @@
       "verb": "GET",
       "path": "/v1/items/{id}/image",
       "response_dto": null,
-      "status": 404,
-      "content_type": "application/problem+json",
+      "status": 200,
+      "content_type": "image/webp",
       "shape": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          },
-          "status": {
-            "type": "integer"
-          },
-          "traceId": {
-            "type": "string"
-          }
-        }
+        "type": "binary",
+        "bytes": 131184
       }
     },
     {
@@ -1702,7 +1769,23 @@
       "content_type": "application/json",
       "shape": {
         "type": "array",
-        "items": {}
+        "items": {
+          "type": "object",
+          "properties": {
+            "playerId": {
+              "type": "string"
+            },
+            "playerName": {
+              "type": "string"
+            },
+            "rpName": {
+              "type": "null"
+            },
+            "quantity": {
+              "type": "integer"
+            }
+          }
+        }
       }
     },
     {
@@ -2496,10 +2579,69 @@
       "verb": "GET",
       "path": "/v1/players/{id}",
       "response_dto": "Br$1",
-      "status": 400,
+      "status": 200,
       "content_type": "application/json",
       "shape": {
-        "type": "string"
+        "type": "object",
+        "properties": {
+          "avatarUrl": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "null"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "sanctions": {
+            "type": "array",
+            "items": {}
+          },
+          "currentServers": {
+            "type": "array",
+            "items": {}
+          },
+          "ranks": {
+            "type": "array",
+            "items": {}
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rpName": {
+            "type": "null"
+          },
+          "rankId": {
+            "type": "null"
+          },
+          "rankName": {
+            "type": "null"
+          },
+          "rankColor": {
+            "type": "null"
+          },
+          "rankIds": {
+            "type": "array",
+            "items": {}
+          },
+          "balance": {
+            "type": "integer"
+          },
+          "playTime": {
+            "type": "integer"
+          },
+          "joined": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastSeen": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
       }
     },
     {
@@ -3292,25 +3434,116 @@
       "verb": "GET",
       "path": "/v1/public/polysta/assets/{id}",
       "response_dto": "V$6",
-      "status": 404,
-      "content_type": "application/problem+json",
+      "status": 200,
+      "content_type": "application/json",
       "shape": {
         "type": "object",
         "properties": {
-          "title": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
             "type": "string"
           },
-          "status": {
+          "description": {
+            "type": "null"
+          },
+          "kind": {
             "type": "integer"
           },
-          "detail": {
+          "fileName": {
             "type": "string"
           },
-          "instance": {
-            "type": "string"
+          "tags": {
+            "type": "array",
+            "items": {}
           },
-          "traceId": {
-            "type": "string"
+          "visibility": {
+            "type": "integer"
+          },
+          "downloadCount": {
+            "type": "integer"
+          },
+          "latest": {
+            "type": "object",
+            "properties": {
+              "assetId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "number": {
+                "type": "integer"
+              },
+              "hash": {
+                "type": "string"
+              },
+              "size": {
+                "type": "integer"
+              },
+              "fileUrl": {
+                "type": "string"
+              },
+              "previewUrl": {
+                "type": "string"
+              },
+              "bounds": {
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "max": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "import": {
+                "type": "null"
+              },
+              "requires": {
+                "type": "object",
+                "properties": {
+                  "runtime": {
+                    "type": "integer"
+                  },
+                  "scriptApi": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "notes": {
+                "type": "null"
+              },
+              "manifestUrl": {
+                "type": "string"
+              },
+              "created": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "createdBy": {
+                "type": "string"
+              }
+            }
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastModified": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       }
@@ -3321,25 +3554,76 @@
       "verb": "GET",
       "path": "/v1/public/polysta/assets/{id}/revisions",
       "response_dto": "k$3",
-      "status": 404,
-      "content_type": "application/problem+json",
+      "status": 200,
+      "content_type": "application/json",
       "shape": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "status": {
-            "type": "integer"
-          },
-          "detail": {
-            "type": "string"
-          },
-          "instance": {
-            "type": "string"
-          },
-          "traceId": {
-            "type": "string"
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "number": {
+              "type": "integer"
+            },
+            "hash": {
+              "type": "string"
+            },
+            "size": {
+              "type": "integer"
+            },
+            "fileUrl": {
+              "type": "string"
+            },
+            "previewUrl": {
+              "type": "string"
+            },
+            "bounds": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "max": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "import": {
+              "type": "null"
+            },
+            "requires": {
+              "type": "object",
+              "properties": {
+                "runtime": {
+                  "type": "integer"
+                },
+                "scriptApi": {
+                  "type": "integer"
+                }
+              }
+            },
+            "notes": {
+              "type": "null"
+            },
+            "manifestUrl": {
+              "type": "string"
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdBy": {
+              "type": "string"
+            }
           }
         }
       }
@@ -3615,22 +3899,43 @@
       "verb": "GET",
       "path": "/v1/ranks/{id}",
       "response_dto": "F$5",
-      "status": 404,
-      "content_type": "application/problem+json",
+      "status": 200,
+      "content_type": "application/json",
       "shape": {
         "type": "object",
         "properties": {
-          "type": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
             "type": "string"
           },
-          "title": {
-            "type": "string"
-          },
-          "status": {
+          "color": {
             "type": "integer"
           },
-          "traceId": {
-            "type": "string"
+          "order": {
+            "type": "integer"
+          },
+          "isDefault": {
+            "type": "boolean"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inheritsFromId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "flags": {
+            "type": "integer"
+          },
+          "serverIds": {
+            "type": "array",
+            "items": {}
           }
         }
       }
@@ -3679,22 +3984,31 @@
       "verb": "GET",
       "path": "/v1/rulesets/{id}",
       "response_dto": "E$5",
-      "status": 404,
-      "content_type": "application/problem+json",
+      "status": 200,
+      "content_type": "application/json",
       "shape": {
         "type": "object",
         "properties": {
-          "type": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
             "type": "string"
           },
-          "title": {
+          "description": {
             "type": "string"
           },
-          "status": {
-            "type": "integer"
-          },
-          "traceId": {
+          "content": {
             "type": "string"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastModified": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       }
@@ -3852,21 +4166,157 @@
       "verb": "GET",
       "path": "/v1/servers/{id}",
       "response_dto": "je$3",
-      "status": 404,
-      "content_type": "application/problem+json",
+      "status": 200,
+      "content_type": "application/json",
       "shape": {
         "type": "object",
         "properties": {
-          "type": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
             "type": "string"
           },
-          "title": {
+          "name": {
             "type": "string"
           },
-          "status": {
+          "description": {
+            "type": "string"
+          },
+          "players": {
+            "type": "array",
+            "items": {}
+          },
+          "uniquePlayers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "onlinePlayers": {
+            "type": "array",
+            "items": {}
+          },
+          "maxConcurrentPlayers": {
             "type": "integer"
           },
-          "traceId": {
+          "maxPlayers": {
+            "type": "integer"
+          },
+          "mapId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rulesetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gameModeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "whitelistRankIds": {
+            "type": "array",
+            "items": {}
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "uptime": {
+            "type": "string"
+          },
+          "lastPulse": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "autoRestartUtcMinutes": {
+            "type": "null"
+          },
+          "hostStats": {
+            "type": "object",
+            "properties": {
+              "outBytesPerSecond": {
+                "type": "integer"
+              },
+              "inBytesPerSecond": {
+                "type": "integer"
+              },
+              "fps": {
+                "type": "integer"
+              },
+              "avg30SecFps": {
+                "type": "integer"
+              },
+              "min30SecFps": {
+                "type": "integer"
+              }
+            }
+          },
+          "latestSnapshotTimestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "inheritedConfig": {
+            "type": "string"
+          },
+          "configManifest": {
+            "type": "object",
+            "properties": {
+              "configIdentifier": {
+                "type": "integer"
+              },
+              "defaultConfig": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "null"
+                    },
+                    "group": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "nullable": {
+                      "type": "boolean"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "step": {
+                      "type": "number"
+                    },
+                    "options": {
+                      "type": "null"
+                    },
+                    "item": {
+                      "type": "null"
+                    },
+                    "fields": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "overrideConfig": {
             "type": "string"
           }
         }
@@ -3881,7 +4331,7 @@
       "status": 200,
       "content_type": "application/json",
       "shape": {
-        "type": "null"
+        "type": "string"
       }
     },
     {
@@ -3890,27 +4340,10 @@
       "verb": "GET",
       "path": "/v1/servers/{id}/token",
       "response_dto": null,
-      "status": 404,
-      "content_type": "application/problem+json",
+      "status": 200,
+      "content_type": "application/json",
       "shape": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "status": {
-            "type": "integer"
-          },
-          "detail": {
-            "type": "string"
-          },
-          "instance": {
-            "type": "string"
-          },
-          "traceId": {
-            "type": "string"
-          }
-        }
+        "type": "string"
       }
     },
     {
@@ -3919,22 +4352,32 @@
       "verb": "GET",
       "path": "/v1/servers/{id}/world",
       "response_dto": "Xt$5",
-      "status": 404,
-      "content_type": "application/problem+json",
+      "status": 200,
+      "content_type": "application/json",
       "shape": {
         "type": "object",
         "properties": {
-          "type": {
+          "serverName": {
             "type": "string"
           },
-          "title": {
-            "type": "string"
+          "sample": {
+            "type": "null"
           },
-          "status": {
-            "type": "integer"
+          "mapBounds": {
+            "type": "null"
           },
-          "traceId": {
-            "type": "string"
+          "mapId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mapMeshUpdated": {
+            "type": "null"
+          },
+          "canExportMap": {
+            "type": "boolean"
+          },
+          "mapExportPending": {
+            "type": "boolean"
           }
         }
       }

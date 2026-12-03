@@ -3035,8 +3035,8 @@ paths:
         '429':
           description: Rate limit hit — respect Retry-After
       x-dxrp-source: portal-bundle
-      x-dxrp-verified: false
-      x-dxrp-observed-status: 404
+      x-dxrp-verified: true
+      x-dxrp-observed-status: 200
   /v1/backups/{id}/restore:
     post:
       operationId: backupsV1_Restore
@@ -4181,8 +4181,8 @@ paths:
         '429':
           description: Rate limit hit — respect Retry-After
       x-dxrp-source: portal-bundle
-      x-dxrp-verified: false
-      x-dxrp-observed-status: 404
+      x-dxrp-verified: true
+      x-dxrp-observed-status: 200
     put:
       operationId: gameModesV1_Update
       tags:
@@ -4871,8 +4871,8 @@ paths:
         '429':
           description: Rate limit hit — respect Retry-After
       x-dxrp-source: portal-bundle
-      x-dxrp-verified: false
-      x-dxrp-observed-status: 404
+      x-dxrp-verified: true
+      x-dxrp-observed-status: 200
     put:
       operationId: itemsV1_Update
       tags:
@@ -4951,8 +4951,8 @@ paths:
         '429':
           description: Rate limit hit — respect Retry-After
       x-dxrp-source: portal-bundle
-      x-dxrp-verified: false
-      x-dxrp-observed-status: 404
+      x-dxrp-verified: true
+      x-dxrp-observed-status: 200
     post:
       operationId: itemsV1_UploadImage
       tags:
@@ -7142,8 +7142,8 @@ paths:
         '429':
           description: Rate limit hit — respect Retry-After
       x-dxrp-source: portal-bundle
-      x-dxrp-verified: false
-      x-dxrp-observed-status: 400
+      x-dxrp-verified: true
+      x-dxrp-observed-status: 200
   /v1/players/{id}/age:
     post:
       operationId: playersV1_GetAccountAge
@@ -9115,8 +9115,8 @@ paths:
         '429':
           description: Rate limit hit — respect Retry-After
       x-dxrp-source: portal-bundle
-      x-dxrp-verified: false
-      x-dxrp-observed-status: 404
+      x-dxrp-verified: true
+      x-dxrp-observed-status: 200
   /v1/public/polysta/assets/{id}/downloads:
     post:
       operationId: publicAssetsV1_Download
@@ -9170,8 +9170,8 @@ paths:
         '429':
           description: Rate limit hit — respect Retry-After
       x-dxrp-source: portal-bundle
-      x-dxrp-verified: false
-      x-dxrp-observed-status: 404
+      x-dxrp-verified: true
+      x-dxrp-observed-status: 200
   /v1/public/polysta/assets/{id}/revisions/{number}:
     get:
       operationId: publicAssetsV1_Revision
@@ -9610,8 +9610,8 @@ paths:
         '429':
           description: Rate limit hit — respect Retry-After
       x-dxrp-source: portal-bundle
-      x-dxrp-verified: false
-      x-dxrp-observed-status: 404
+      x-dxrp-verified: true
+      x-dxrp-observed-status: 200
     put:
       operationId: ranksV1_Update
       tags:
@@ -9748,8 +9748,8 @@ paths:
         '429':
           description: Rate limit hit — respect Retry-After
       x-dxrp-source: portal-bundle
-      x-dxrp-verified: false
-      x-dxrp-observed-status: 404
+      x-dxrp-verified: true
+      x-dxrp-observed-status: 200
     put:
       operationId: rulesetsV1_Update
       tags:
@@ -10043,8 +10043,8 @@ paths:
         '429':
           description: Rate limit hit — respect Retry-After
       x-dxrp-source: portal-bundle
-      x-dxrp-verified: false
-      x-dxrp-observed-status: 404
+      x-dxrp-verified: true
+      x-dxrp-observed-status: 200
     put:
       operationId: serversV1_Update
       tags:
@@ -10275,8 +10275,8 @@ paths:
         '429':
           description: Rate limit hit — respect Retry-After
       x-dxrp-source: portal-bundle
-      x-dxrp-verified: false
-      x-dxrp-observed-status: 404
+      x-dxrp-verified: true
+      x-dxrp-observed-status: 200
   /v1/servers/{id}/world:
     get:
       operationId: serversV1_GetWorld
@@ -10305,8 +10305,8 @@ paths:
         '429':
           description: Rate limit hit — respect Retry-After
       x-dxrp-source: portal-bundle
-      x-dxrp-verified: false
-      x-dxrp-observed-status: 404
+      x-dxrp-verified: true
+      x-dxrp-observed-status: 200
   /v1/settings/network:
     get:
       operationId: settingsV1_Get

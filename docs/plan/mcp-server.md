@@ -52,14 +52,14 @@ tool list and makes the scope requirement guessable.
 |---|---|---|
 | `dxrp_players_list` | `GET /v1/players` | `players.view` |
 | `dxrp_players_online` | `GET /v1/players?onlineOnly=true` | `players.view` |
-| `dxrp_player_get` | `GET /v1/players/{steamId}` | `player.view` |
+| `dxrp_player_get` | `GET /v1/players/{id}` (Steam id) | `player.view` |
 | `dxrp_player_alts` | `GET /v1/players/alt` | `player.alts.view` |
 | `dxrp_servers_list` | `GET /v1/servers` | `servers.view` |
 | `dxrp_server_get` | `GET /v1/servers/{id}` | `servers.view` |
 | `dxrp_ranks_list` | `GET /v1/ranks` | `ranks.view` |
 | `dxrp_ranks_permissions` | `GET /v1/ranks/permissions` | `ranks.view` |
 | `dxrp_factions_stats` | `GET /v1/factions/stats` | `factions.view` |
-| `dxrp_sanctions_for_player` | `GET /v1/sanctions/player/{playerId}` | `sanctions.view` |
+| `dxrp_sanctions_for_player` | `GET /v1/sanctions?playerIdFilter={playerId}` | `sanctions.view` |
 | `dxrp_audit_events` | `GET /v1/audit/events` | `audit.view` |
 | `dxrp_network_snapshot` | `/v1/dashboard/tenant` + `/v1/public/servers` | `servers.view` |
 
@@ -69,9 +69,9 @@ tool list and makes the scope requirement guessable.
 |---|---|---|
 | `dxrp_sanction_issue` | `POST /v1/sanctions/player/{playerId}` | `sanctions.issue` |
 | `dxrp_sanction_expire` | `POST /v1/sanctions/{id}/expire` | `sanctions.pardon` |
-| `dxrp_player_note_add` | `PUT /v1/players/{id}/notes` | `player.notes.manage` |
-| `dxrp_player_balance_set` | `PUT /v1/players/{id}/balance` | `players.edit`-equivalent |
-| `dxrp_player_level_set` | `PUT /v1/players/{id}/level` | as above |
+| `dxrp_player_note_add` | `POST /v1/players/{id}/notes` | `player.notes.manage` |
+| `dxrp_player_balance_set` | `POST /v1/players/{id}/balance` | `players.edit`-equivalent |
+| `dxrp_player_level_set` | `POST /v1/players/{id}/level` | as above |
 | `dxrp_rank_assign` | `POST /v1/ranks/assign/{playerId}` | `ranks.assign` |
 
 **Phase 3 — operations (server control)**

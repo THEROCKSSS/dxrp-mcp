@@ -33,6 +33,15 @@ from pathlib import Path
 PORTAL = "https://dxrp.net/"
 UA = "Mozilla/5.0 (compatible; dxrp-mcp documentation extractor)"
 
+# A path from a third-party bundle must never be able to redirect the request
+# (or the API key) somewhere other than api.dxrp.net. Only relative /v1 paths
+# are accepted: no scheme, no host, no traversal, no query or fragment.
+SAFE_PATH = re.compile(r"^/v1/[A-Za-z0-9_{}/.\-]*$")
+
+
+def is_safe_path(path: str) -> bool:
+    return bool(SAFE_PATH.match(path)) and ".." not in path and "//" not in path
+
 
 # ---------------------------------------------------------------- fetching
 
@@ -98,6 +107,9 @@ def extract_operations(src: str) -> list[dict]:
         body_window = window[: call.start()]
 
         path = m.group("path")
+        if not is_safe_path(path.rstrip("?")):
+            print(f"skipping unsafe path from bundle: {path!r}", file=sys.stderr)
+            continue
         params: list[dict] = []
 
         for pm in re.finditer(r"replace\(`\{(\w+)\}`,encodeURIComponent\(``\+(\w+)\)\)", body_window):
