@@ -326,8 +326,8 @@ def architecture(catalog: dict) -> str:
     for i, (title, sub, color) in enumerate(stages):
         box(x, 350, 170, 92, title, [sub], color)
         if i < len(stages) - 1:
-            arrow(x + 170, 396, x + 200, 396)
-        x += 200
+            arrow(x + 170, 396, x + 193, 396)
+        x += 193
 
     notes = [
         ("Fail closed", "no key -> exit 2; no perms -> no tools"),

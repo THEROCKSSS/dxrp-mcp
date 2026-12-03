@@ -47,31 +47,31 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <rect x="32" y="350" width="170" height="92" rx="12" fill="#3ec7ff" fill-opacity=".10" stroke="#3ec7ff" stroke-opacity=".7"/>
 <text x="46" y="376" font-size="16" font-weight="700" style="fill:#3ec7ff">tools/call</text>
 <text x="46" y="400" font-size="10.5" class="mono muted">name + arguments</text>
-<line x1="202" y1="396" x2="225" y2="396" stroke="#4a5568" stroke-width="2"/>
-<polygon points="232,396 223,391 223,401" fill="#4a5568"/>
-<rect x="232" y="350" width="170" height="92" rx="12" fill="#3ddc84" fill-opacity=".10" stroke="#3ddc84" stroke-opacity=".7"/>
-<text x="246" y="376" font-size="16" font-weight="700" style="fill:#3ddc84">scope gate</text>
-<text x="246" y="400" font-size="10.5" class="mono muted">visible() + key perms</text>
-<line x1="402" y1="396" x2="425" y2="396" stroke="#4a5568" stroke-width="2"/>
-<polygon points="432,396 423,391 423,401" fill="#4a5568"/>
-<rect x="432" y="350" width="170" height="92" rx="12" fill="#ff8a1f" fill-opacity=".10" stroke="#ff8a1f" stroke-opacity=".7"/>
-<text x="446" y="376" font-size="16" font-weight="700" style="fill:#ff8a1f">confirm gate</text>
-<text x="446" y="400" font-size="10.5" class="mono muted">write? confirm/dry_run</text>
-<line x1="602" y1="396" x2="625" y2="396" stroke="#4a5568" stroke-width="2"/>
-<polygon points="632,396 623,391 623,401" fill="#4a5568"/>
-<rect x="632" y="350" width="170" height="92" rx="12" fill="#ffb02e" fill-opacity=".10" stroke="#ffb02e" stroke-opacity=".7"/>
-<text x="646" y="376" font-size="16" font-weight="700" style="fill:#ffb02e">rate limit</text>
-<text x="646" y="400" font-size="10.5" class="mono muted">10 req / 10 s per key</text>
-<line x1="802" y1="396" x2="825" y2="396" stroke="#4a5568" stroke-width="2"/>
-<polygon points="832,396 823,391 823,401" fill="#4a5568"/>
-<rect x="832" y="350" width="170" height="92" rx="12" fill="#b58cff" fill-opacity=".10" stroke="#b58cff" stroke-opacity=".7"/>
-<text x="846" y="376" font-size="16" font-weight="700" style="fill:#b58cff">HTTP</text>
-<text x="846" y="400" font-size="10.5" class="mono muted">HTTPS only, no redirect</text>
-<line x1="1002" y1="396" x2="1025" y2="396" stroke="#4a5568" stroke-width="2"/>
-<polygon points="1032,396 1023,391 1023,401" fill="#4a5568"/>
-<rect x="1032" y="350" width="170" height="92" rx="12" fill="#4dd0c4" fill-opacity=".10" stroke="#4dd0c4" stroke-opacity=".7"/>
-<text x="1046" y="376" font-size="16" font-weight="700" style="fill:#4dd0c4">result</text>
-<text x="1046" y="400" font-size="10.5" class="mono muted">JSON or typed ToolError</text>
+<line x1="202" y1="396" x2="218" y2="396" stroke="#4a5568" stroke-width="2"/>
+<polygon points="225,396 216,391 216,401" fill="#4a5568"/>
+<rect x="225" y="350" width="170" height="92" rx="12" fill="#3ddc84" fill-opacity=".10" stroke="#3ddc84" stroke-opacity=".7"/>
+<text x="239" y="376" font-size="16" font-weight="700" style="fill:#3ddc84">scope gate</text>
+<text x="239" y="400" font-size="10.5" class="mono muted">visible() + key perms</text>
+<line x1="395" y1="396" x2="411" y2="396" stroke="#4a5568" stroke-width="2"/>
+<polygon points="418,396 409,391 409,401" fill="#4a5568"/>
+<rect x="418" y="350" width="170" height="92" rx="12" fill="#ff8a1f" fill-opacity=".10" stroke="#ff8a1f" stroke-opacity=".7"/>
+<text x="432" y="376" font-size="16" font-weight="700" style="fill:#ff8a1f">confirm gate</text>
+<text x="432" y="400" font-size="10.5" class="mono muted">write? confirm/dry_run</text>
+<line x1="588" y1="396" x2="604" y2="396" stroke="#4a5568" stroke-width="2"/>
+<polygon points="611,396 602,391 602,401" fill="#4a5568"/>
+<rect x="611" y="350" width="170" height="92" rx="12" fill="#ffb02e" fill-opacity=".10" stroke="#ffb02e" stroke-opacity=".7"/>
+<text x="625" y="376" font-size="16" font-weight="700" style="fill:#ffb02e">rate limit</text>
+<text x="625" y="400" font-size="10.5" class="mono muted">10 req / 10 s per key</text>
+<line x1="781" y1="396" x2="797" y2="396" stroke="#4a5568" stroke-width="2"/>
+<polygon points="804,396 795,391 795,401" fill="#4a5568"/>
+<rect x="804" y="350" width="170" height="92" rx="12" fill="#b58cff" fill-opacity=".10" stroke="#b58cff" stroke-opacity=".7"/>
+<text x="818" y="376" font-size="16" font-weight="700" style="fill:#b58cff">HTTP</text>
+<text x="818" y="400" font-size="10.5" class="mono muted">HTTPS only, no redirect</text>
+<line x1="974" y1="396" x2="990" y2="396" stroke="#4a5568" stroke-width="2"/>
+<polygon points="997,396 988,391 988,401" fill="#4a5568"/>
+<rect x="997" y="350" width="170" height="92" rx="12" fill="#4dd0c4" fill-opacity=".10" stroke="#4dd0c4" stroke-opacity=".7"/>
+<text x="1011" y="376" font-size="16" font-weight="700" style="fill:#4dd0c4">result</text>
+<text x="1011" y="400" font-size="10.5" class="mono muted">JSON or typed ToolError</text>
 <rect x="32" y="500" width="272" height="86" rx="10" fill="#0f1420" stroke="#4a5568"/>
 <text x="46" y="528" font-size="12.5" font-weight="700">Fail closed</text>
 <text x="46" y="550" font-size="10" class="mono muted">no key -&gt; exit 2; no perms -&gt; no tools</text>
