@@ -1,17 +1,18 @@
 # Hermes
 
-Hermes runs MCP servers over stdio. Register the same command you would use in any
-other stdio client:
-
-```bash
-uvx --from dxrp-mcp==0.2.0 dxrp-mcp
-```
-
-Until the PyPI release exists:
+Hermes runs MCP servers over stdio. Until the PyPI release exists, build the wheel
+and run it (or install it):
 
 ```bash
 uv build
 uvx --from dist/dxrp_mcp-0.2.0-py3-none-any.whl dxrp-mcp
+```
+
+After the PyPI release, install the CLI explicitly and launch it:
+
+```bash
+uv tool install dxrp-mcp==0.2.0
+dxrp-mcp
 ```
 
 Provide `DXRP_API_KEY` and `DXRP_TENANT` in the server's environment. Keep it
