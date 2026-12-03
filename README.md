@@ -64,15 +64,19 @@ python tools/check_docs.py
 ```bash
 export PYTHONPATH=src DXRP_API_KEY=... DXRP_TENANT=...
 
-python -m dxrp_client.ping players     # typed client: live roster
-python -m dxrp_mcp                     # stdio MCP server, all 333 tools
-python -m dxrp_mcp --read-only         # only the 151 GET tools
-python -m dxrp_mcp --list-tools        # catalog as JSON, no credentials needed
+python -m dxrp_client.ping players        # typed client: live roster
+python -m dxrp_mcp                        # stdio, read-only (official SDK)
+python -m dxrp_mcp --allow-writes         # write tools; each still needs confirm=true
+python -m dxrp_mcp --transport http       # Streamable HTTP on 127.0.0.1:8765/mcp
+python -m dxrp_mcp --doctor               # identity, tenant and scope diagnosis
+python -m dxrp_mcp --list-tools           # catalog as JSON, no credentials needed
 ```
 
-The server speaks MCP over stdio and exposes one tool per API operation. Writes are
-refused unless the call carries `confirm=true`; `dry_run=true` returns the request that
-would be sent. A tool whose scope the key does not hold is not listed.
+The server is built on the official MCP SDK and negotiates protocol **2026-07-28**
+alongside the older `initialize` handshake. It is read-only by default: a write tool
+appears only with `--allow-writes`, refuses without `confirm=true`, and `dry_run=true`
+previews the request. A tool whose scope the key does not hold is not listed;
+`--toolsets players,servers` narrows the surface further.
 
 ## Layout
 

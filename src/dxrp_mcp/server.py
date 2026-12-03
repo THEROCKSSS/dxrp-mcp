@@ -27,7 +27,7 @@ from dxrp_client import operations as ops
 
 from .catalog import Catalog, _snake
 
-VERSION = "1.0.0"
+VERSION = "0.2.0"
 ROOT = Path(__file__).resolve().parent.parent.parent
 INSTRUCTIONS = (
     "Tools map one-to-one onto DXRP API operations. Reads are safe. Writes are "
