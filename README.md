@@ -56,9 +56,10 @@ python tools/check_docs.py
 
 ```
 docs/api/          the API reference (overview, auth, scopes, errors, endpoints)
+docs/tools/        the tool catalog — what an agent can call, grouped, with counts
 docs/plan/         the MCP server and Discord bot designs
-spec/              generated inventory, probes and OpenAPI document
-tools/             extractor, prober and documentation generator
+spec/              generated inventory, probes, tool catalog and OpenAPI document
+tools/             extractor, prober, catalog builder and documentation generator
 ```
 
 ## Credentials
@@ -70,5 +71,21 @@ the repo, a commit, or an issue.
 
 ## Status
 
-Documentation layer: generated and live-verified. Client and MCP layers: see
-[ROADMAP.md](ROADMAP.md).
+Documentation layer: generated and live-verified. Tool catalog: 333 tools across
+10 groups, published as [`docs/tools/index.html`](docs/tools/index.html). Client
+and MCP layers: see [ROADMAP.md](ROADMAP.md).
+
+## Tool catalog
+
+Every API operation becomes exactly one MCP tool, named
+`dxrp_<domain>_<operation>`. The catalog is generated, so the counts on the page
+cannot drift from the contract:
+
+```bash
+python tools/build_catalog.py     # spec/tools.json + docs/tools/index.html
+```
+
+Counts, read/write splits and live-verification state live in the generated page:
+[`docs/tools/index.html`](docs/tools/index.html). It is rebuilt from
+`spec/tools.json`, so the numbers cannot drift; this README intentionally does
+not repeat them.
