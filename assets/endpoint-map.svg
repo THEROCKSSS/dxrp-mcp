@@ -26,8 +26,8 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <text x="634" y="142" text-anchor="end" font-size="28" font-weight="800" style="fill:#ff8a1f">83</text>
 <text x="634" y="158" text-anchor="end" font-size="10" class="mono muted">platform</text>
 <text x="46" y="220" font-size="10.5" class="muted">39 read · 44 write</text>
-<text x="46" y="256" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_cache_clear</text>
-<text x="46" y="270" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_settings_get</text>
+<text x="46" y="256" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_settings_get</text>
+<text x="46" y="270" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_cache_clear</text>
 <text x="46" y="284" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_apikeys_create</text>
 <rect x="46" y="294" width="588" height="4" rx="2" fill="#4a5568"/>
 <rect x="46" y="294" width="276.3" height="4" rx="2" fill="#3ddc84"/>
@@ -38,9 +38,9 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <text x="1142" y="142" text-anchor="end" font-size="28" font-weight="800" style="fill:#3ec7ff">67</text>
 <text x="1142" y="158" text-anchor="end" font-size="10" class="mono muted">addons</text>
 <text x="674" y="220" font-size="10.5" class="muted">21 read · 46 write</text>
-<text x="674" y="256" font-size="10.5" class="mono" style="fill:#3ec7ff" opacity=".9">dxrp_games_get</text>
-<text x="674" y="270" font-size="10.5" class="mono" style="fill:#3ec7ff" opacity=".9">dxrp_addons_get</text>
-<text x="674" y="284" font-size="10.5" class="mono" style="fill:#3ec7ff" opacity=".9">dxrp_assets_get</text>
+<text x="674" y="256" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_games_get</text>
+<text x="674" y="270" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_assets_copy</text>
+<text x="674" y="284" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_addons_get</text>
 <rect x="674" y="294" width="468" height="4" rx="2" fill="#4a5568"/>
 <rect x="674" y="294" width="146.7" height="4" rx="2" fill="#3ddc84"/>
 </g>
@@ -50,9 +50,9 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <text x="556" y="344" text-anchor="end" font-size="28" font-weight="800" style="fill:#b58cff">48</text>
 <text x="556" y="360" text-anchor="end" font-size="10" class="mono muted">economy</text>
 <text x="46" y="382" font-size="10.5" class="muted">18 read · 30 write</text>
-<text x="46" y="418" font-size="10.5" class="mono" style="fill:#b58cff" opacity=".9">dxrp_store_get</text>
-<text x="46" y="432" font-size="10.5" class="mono" style="fill:#b58cff" opacity=".9">dxrp_store_set</text>
-<text x="46" y="446" font-size="10.5" class="mono" style="fill:#b58cff" opacity=".9">dxrp_store_list</text>
+<text x="46" y="418" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_store_get</text>
+<text x="46" y="432" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_store_set</text>
+<text x="46" y="446" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_store_list</text>
 <rect x="46" y="456" width="510" height="4" rx="2" fill="#4a5568"/>
 <rect x="46" y="456" width="191.2" height="4" rx="2" fill="#3ddc84"/>
 </g>
@@ -63,8 +63,8 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <text x="888" y="360" text-anchor="end" font-size="10" class="mono muted">public</text>
 <text x="596" y="382" font-size="10.5" class="muted">27 read · 2 write</text>
 <text x="596" y="418" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_publicgames_get</text>
-<text x="596" y="432" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_publicassets_get</text>
-<text x="596" y="446" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_publicgames_play</text>
+<text x="596" y="432" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_publicgames_play</text>
+<text x="596" y="446" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_publicassets_get</text>
 <rect x="596" y="456" width="292" height="4" rx="2" fill="#4a5568"/>
 <rect x="596" y="456" width="271.9" height="4" rx="2" fill="#3ddc84"/>
 </g>
@@ -74,9 +74,9 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <text x="1142" y="344" text-anchor="end" font-size="28" font-weight="800" style="fill:#ff5c8a">22</text>
 <text x="1142" y="360" text-anchor="end" font-size="10" class="mono muted">servers</text>
 <text x="928" y="382" font-size="10.5" class="muted">9 read · 13 write</text>
-<text x="928" y="418" font-size="10.5" class="mono" style="fill:#ff5c8a" opacity=".9">dxrp_servers_get</text>
-<text x="928" y="432" font-size="10.5" class="mono" style="fill:#ff5c8a" opacity=".9">dxrp_backups_delete</text>
-<text x="928" y="446" font-size="10.5" class="mono" style="fill:#ff5c8a" opacity=".9">dxrp_backups_update</text>
+<text x="928" y="418" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_servers_get</text>
+<text x="928" y="432" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_backups_delete</text>
+<text x="928" y="446" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_backups_update</text>
 <rect x="928" y="456" width="214" height="4" rx="2" fill="#4a5568"/>
 <rect x="928" y="456" width="87.5" height="4" rx="2" fill="#3ddc84"/>
 </g>
@@ -86,8 +86,8 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <text x="411" y="506" text-anchor="end" font-size="28" font-weight="800" style="fill:#ffb02e">20</text>
 <text x="411" y="522" text-anchor="end" font-size="10" class="mono muted">world</text>
 <text x="46" y="538" font-size="10.5" class="muted">9 read · 11 write</text>
-<text x="46" y="574" font-size="10.5" class="mono" style="fill:#ffb02e" opacity=".9">dxrp_maps_get</text>
-<text x="46" y="588" font-size="10.5" class="mono" style="fill:#ffb02e" opacity=".9">dxrp_maps_create</text>
+<text x="46" y="574" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_maps_get</text>
+<text x="46" y="588" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_maps_create</text>
 <rect x="46" y="598" width="365" height="4" rx="2" fill="#4a5568"/>
 <rect x="46" y="598" width="164.2" height="4" rx="2" fill="#3ddc84"/>
 </g>
@@ -97,8 +97,8 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <text x="796" y="506" text-anchor="end" font-size="28" font-weight="800" style="fill:#ff6b5e">19</text>
 <text x="796" y="522" text-anchor="end" font-size="10" class="mono muted">moderation</text>
 <text x="451" y="538" font-size="10.5" class="muted">11 read · 8 write</text>
-<text x="451" y="574" font-size="10.5" class="mono" style="fill:#ff6b5e" opacity=".9">dxrp_ranks_get</text>
-<text x="451" y="588" font-size="10.5" class="mono" style="fill:#ff6b5e" opacity=".9">dxrp_ranks_create</text>
+<text x="451" y="574" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_ranks_get</text>
+<text x="451" y="588" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_ranks_create</text>
 <rect x="451" y="598" width="345" height="4" rx="2" fill="#4a5568"/>
 <rect x="451" y="598" width="199.7" height="4" rx="2" fill="#3ddc84"/>
 </g>
@@ -108,8 +108,8 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <text x="1142" y="506" text-anchor="end" font-size="28" font-weight="800" style="fill:#4dd0c4">17</text>
 <text x="1142" y="522" text-anchor="end" font-size="10" class="mono muted">items</text>
 <text x="836" y="538" font-size="10.5" class="muted">8 read · 9 write</text>
-<text x="836" y="574" font-size="10.5" class="mono" style="fill:#4dd0c4" opacity=".9">dxrp_items_get</text>
-<text x="836" y="588" font-size="10.5" class="mono" style="fill:#4dd0c4" opacity=".9">dxrp_items_create</text>
+<text x="836" y="574" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_items_get</text>
+<text x="836" y="588" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_items_create</text>
 <rect x="836" y="598" width="306" height="4" rx="2" fill="#4a5568"/>
 <rect x="836" y="598" width="144.0" height="4" rx="2" fill="#3ddc84"/>
 </g>
@@ -119,8 +119,8 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <text x="614" y="648" text-anchor="end" font-size="28" font-weight="800" style="fill:#9aa7ff">15</text>
 <text x="614" y="664" text-anchor="end" font-size="10" class="mono muted">factions</text>
 <text x="46" y="680" font-size="10.5" class="muted">5 read · 10 write</text>
-<text x="46" y="696" font-size="10.5" class="mono" style="fill:#9aa7ff" opacity=".9">dxrp_factions_get</text>
-<text x="46" y="710" font-size="10.5" class="mono" style="fill:#9aa7ff" opacity=".9">dxrp_factions_update</text>
+<text x="46" y="696" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_factions_get</text>
+<text x="46" y="710" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_factions_update</text>
 <rect x="46" y="720" width="568" height="4" rx="2" fill="#4a5568"/>
 <rect x="46" y="720" width="189.3" height="4" rx="2" fill="#3ddc84"/>
 </g>
@@ -130,8 +130,8 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <text x="1142" y="648" text-anchor="end" font-size="28" font-weight="800" style="fill:#d7e36b">13</text>
 <text x="1142" y="664" text-anchor="end" font-size="10" class="mono muted">players</text>
 <text x="654" y="680" font-size="10.5" class="muted">7 read · 6 write</text>
-<text x="654" y="696" font-size="10.5" class="mono" style="fill:#d7e36b" opacity=".9">dxrp_players_get</text>
-<text x="654" y="710" font-size="10.5" class="mono" style="fill:#d7e36b" opacity=".9">dxrp_players_get_all</text>
+<text x="654" y="696" font-size="10.5" class="mono" style="fill:#3ddc84" opacity=".9">dxrp_players_get</text>
+<text x="654" y="710" font-size="10.5" class="mono" style="fill:#ff8a1f" opacity=".9">dxrp_players_set_level</text>
 <rect x="654" y="720" width="488" height="4" rx="2" fill="#4a5568"/>
 <rect x="654" y="720" width="262.8" height="4" rx="2" fill="#3ddc84"/>
 </g>

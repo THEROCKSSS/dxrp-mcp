@@ -90,10 +90,21 @@ def head(height: int, title: str, desc: str) -> list[str]:
     ]
 
 
-def sample_tools(group: dict, limit: int) -> list[str]:
-    # Short names read best in a tile.
+def sample_tools(group: dict, limit: int) -> list[dict]:
+    """Pick short names, but always show at least one read and one write."""
     ranked = sorted(group["tools"], key=lambda t: (len(t["name"]), t["name"]))
-    return [t["name"] for t in ranked[:limit]]
+    picks: list[dict] = []
+    for access in ("read", "write"):
+        for t in ranked:
+            if t["access"] == access and t not in picks:
+                picks.append(t)
+                break
+    for t in ranked:
+        if len(picks) >= limit:
+            break
+        if t not in picks:
+            picks.append(t)
+    return picks[:limit]
 
 
 def tile(
@@ -123,10 +134,11 @@ def tile(
         f'<text x="{x + 14}" y="{stats_y}" font-size="10.5" class="muted">'
         f'{read} read · {total - read} write</text>',
     ]
-    for i, name in enumerate(sample_tools(group, samples)):
+    for i, tool in enumerate(sample_tools(group, samples)):
+        ink = READ if tool["access"] == "read" else WRITE
         out.append(
             f'<text x="{x + 14}" y="{y + h - 18 - (samples - 1 - i) * 14}" font-size="10.5" '
-            f'class="mono" style="fill:{color}" opacity=".9">{escape(name)}</text>'
+            f'class="mono" style="fill:{ink}" opacity=".9">{escape(tool["name"])}</text>'
         )
     out.append(
         f'<rect x="{x + 14}" y="{y + h - 8}" width="{w - 28}" height="4" rx="2" fill="{FAINT}"/>'
