@@ -35,6 +35,8 @@ the catalog holds 154 read operations, and the other 39 are session-only and hid
 by default). Set `DXRP_API_KEY` and `DXRP_TENANT` to call the API. The PyPI name
 `dxrp-mcp` is reserved for the release; until it is published, use the wheel path
 above. Client-specific instructions: [`docs/install/`](docs/install/README.md).
+Hermes users can install the portable package with
+`hermes plugins install agentsoul/dxrp-mcp/integrations/hermes`.
 
 ## Why the docs exist at all
 

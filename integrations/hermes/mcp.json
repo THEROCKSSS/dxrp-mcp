@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "dxrp": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "dxrp-mcp==0.2.0",
+        "dxrp-mcp"
+      ],
+      "env": {
+        "DXRP_API_KEY": "${DXRP_API_KEY}",
+        "DXRP_TENANT": "${DXRP_TENANT}"
+      }
+    }
+  }
+}
