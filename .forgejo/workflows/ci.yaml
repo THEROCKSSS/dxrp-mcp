@@ -37,6 +37,9 @@ jobs:
       - name: Tool map is current
         run: uv run python tools/build_map.py --check
 
+      - name: Docs links resolve
+        run: uv run python tools/check_links.py
+
       - name: Package data is current
         run: uv run python tools/sync_package_data.py --check
 

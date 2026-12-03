@@ -300,10 +300,10 @@ def serve(
     return 0
 
 
-def doctor() -> int:
+def doctor(client: Client | None = None) -> int:
     """Print the identity, tenant, scope and catalog state the server would use."""
     try:
-        runtime = Runtime(read_only=True)
+        runtime = Runtime(client=client, read_only=True)
     except (RuntimeError, TypeError) as e:
         print(f"dxrp-mcp doctor: {e}", file=sys.stderr)
         return 2
@@ -320,7 +320,7 @@ def doctor() -> int:
     print("  protocol:      2026-07-28, 2025-11-25, 2025-06-18, 2024-11-05")
     print("  transports:    stdio, streamable-http")
     try:
-        ops.servers_get_all(runtime.client, page_size=1)
+        ops.servers_get_all(runtime.client)
     except DxrpError as e:
         if e.status == 403:
             print(
