@@ -87,7 +87,7 @@ and not part of the v1.0.0 MCP release.
 - [x] `dxrp-mcp doctor` for identity, tenant and scope diagnosis
 - [ ] CI: tests, generated-file checks, wheel build, install-and-smoke
 - [ ] `AGENTS.md` + generated `CLAUDE.md`, architecture and client install docs
-- [ ] Generated SVG diagrams, including a map of all 333 endpoints grouped by tool
+- [x] Generated SVG diagrams, including a map of all 333 endpoints grouped by tool
   category
 - [ ] `v1.0.0` tag, release assets, PyPI package, MCP Registry listing
 
