@@ -105,6 +105,24 @@ class Server:
         tool = self.catalog.get(name)
         if not tool or tool not in self.visible:
             return self._ok(mid, self._text(f"No such tool: {name}", error=True))
+
+        # The confirm gate is local and must answer before anything that can
+        # fail for an environmental reason (missing credentials, network). A
+        # write tool that refuses for the wrong reason teaches the caller the
+        # wrong fix.
+        is_write = tool["access"] != "read"
+        confirm = bool(args.pop("confirm", False))
+        dry_run = bool(args.pop("dry_run", False))
+        if is_write and not confirm:
+            return self._ok(
+                mid,
+                self._text(
+                    f"{name} is a write. Re-send with confirm=true "
+                    "(add dry_run=true to preview the request).",
+                    error=True,
+                ),
+            )
+
         if self.client is None:
             return self._ok(
                 mid,
@@ -116,20 +134,6 @@ class Server:
             )
 
         fn_name = self.catalog.client_map.get(tool["operation_id"])
-        if not fn_name or not hasattr(ops, fn_name):
-            return self._ok(mid, self._text(f"Tool {name} has no generated function", error=True))
-
-        is_write = tool["access"] != "read"
-        confirm = bool(args.pop("confirm", False))
-        dry_run = bool(args.pop("dry_run", False))
-        if is_write and not confirm:
-            return self._ok(
-                mid,
-                self._text(
-                    f"{name} is a write. Re-send with confirm=true (or dry_run=true to preview).",
-                    error=True,
-                ),
-            )
 
         kwargs: dict[str, Any] = {}
         for p in self.catalog.params.get(tool["operation_id"], []):
