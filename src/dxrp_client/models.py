@@ -2,8 +2,17 @@
 
 from __future__ import annotations
 
+import re
+
 from dataclasses import dataclass
 from typing import Any
+
+
+def _snake(name: str) -> str:
+    """Map camelCase API keys to the snake_case dataclass fields."""
+    s = re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
+    s = re.sub(r"[^a-z0-9_]", "_", s)
+    return re.sub(r"_+", "_", s).strip("_")
 
 
 @dataclass(slots=True)
@@ -20,8 +29,8 @@ class Dto__e_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto__e_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -36,8 +45,8 @@ class Dto__n_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto__n_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -49,8 +58,8 @@ class Dto__t_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto__t_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -69,8 +78,8 @@ class Dto_Ae_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ae_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -95,8 +104,8 @@ class Dto_Ai_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ai_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -107,8 +116,8 @@ class Dto_An_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_An_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -122,8 +131,8 @@ class Dto_Ar_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ar_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -138,8 +147,8 @@ class Dto_At_8:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_At_8":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -161,8 +170,8 @@ class Dto_B_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_B_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -183,8 +192,8 @@ class Dto_Be_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Be_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -199,8 +208,8 @@ class Dto_Bi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Bi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -213,8 +222,8 @@ class Dto_Bn_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Bn_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -229,8 +238,8 @@ class Dto_Bt_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Bt_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -253,8 +262,8 @@ class Dto_C_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_C_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -265,8 +274,8 @@ class Dto_C_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_C_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -279,8 +288,8 @@ class Dto_Ce_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ce_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -293,8 +302,8 @@ class Dto_Ci_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ci_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -306,8 +315,8 @@ class Dto_Cn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Cn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -324,8 +333,8 @@ class Dto_Cr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Cr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -338,8 +347,8 @@ class Dto_Ct_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ct_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -354,8 +363,8 @@ class Dto_D_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_D_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -369,8 +378,8 @@ class Dto_De_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_De_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -387,8 +396,8 @@ class Dto_De_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_De_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -401,8 +410,8 @@ class Dto_Di_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Di_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -416,8 +425,8 @@ class Dto_Dn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Dn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -444,8 +453,8 @@ class Dto_Dr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Dr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -458,8 +467,8 @@ class Dto_Dt_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Dt_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -475,8 +484,8 @@ class Dto_E_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_E_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -487,8 +496,8 @@ class Dto_Ec_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ec_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -501,8 +510,8 @@ class Dto_Ee_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ee_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -519,8 +528,8 @@ class Dto_Ei_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ei_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -537,8 +546,8 @@ class Dto_En_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_En_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -555,8 +564,8 @@ class Dto_Er:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Er":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -570,8 +579,8 @@ class Dto_Et_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Et_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -590,8 +599,8 @@ class Dto_F_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_F_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -606,8 +615,8 @@ class Dto_Fe_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Fe_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -622,8 +631,8 @@ class Dto_Fn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Fn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -638,8 +647,8 @@ class Dto_Ft_9:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ft_9":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -651,8 +660,8 @@ class Dto_G_8:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_G_8":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -672,8 +681,8 @@ class Dto_Ge_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ge_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -685,8 +694,8 @@ class Dto_Gi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Gi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -697,8 +706,8 @@ class Dto_Gn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Gn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -711,8 +720,8 @@ class Dto_Gr_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Gr_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -726,8 +735,8 @@ class Dto_Gt_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Gt_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -749,8 +758,8 @@ class Dto_H_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_H_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -761,8 +770,8 @@ class Dto_H_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_H_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -775,8 +784,8 @@ class Dto_He_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_He_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -787,8 +796,8 @@ class Dto_Hi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Hi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -804,8 +813,8 @@ class Dto_Hn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Hn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -816,8 +825,8 @@ class Dto_Hr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Hr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -836,8 +845,8 @@ class Dto_Ht_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ht_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -850,8 +859,8 @@ class Dto_Ic_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ic_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -863,8 +872,8 @@ class Dto_Ie_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ie_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -886,8 +895,8 @@ class Dto_Ii_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ii_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -902,8 +911,8 @@ class Dto_In_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_In_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -920,8 +929,8 @@ class Dto_Ir:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ir":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -937,8 +946,8 @@ class Dto_It_9:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_It_9":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -957,8 +966,8 @@ class Dto_J_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_J_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -977,8 +986,8 @@ class Dto_Je_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Je_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -995,8 +1004,8 @@ class Dto_Ji_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ji_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1009,8 +1018,8 @@ class Dto_Jn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Jn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1022,8 +1031,8 @@ class Dto_Jr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Jr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1035,8 +1044,8 @@ class Dto_Jt_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Jt_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1052,8 +1061,8 @@ class Dto_K_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_K_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1067,8 +1076,8 @@ class Dto_Ke_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ke_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1079,8 +1088,8 @@ class Dto_Ki_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ki_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1097,8 +1106,8 @@ class Dto_Kn_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Kn_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1111,8 +1120,8 @@ class Dto_Kr_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Kr_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1134,8 +1143,8 @@ class Dto_Kt_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Kt_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1148,8 +1157,8 @@ class Dto_L_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_L_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1171,8 +1180,8 @@ class Dto_Le_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Le_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1188,8 +1197,8 @@ class Dto_Ln_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ln_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1206,8 +1215,8 @@ class Dto_Lr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Lr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1219,8 +1228,8 @@ class Dto_Lt_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Lt_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1247,8 +1256,8 @@ class Dto_M_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_M_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1263,8 +1272,8 @@ class Dto_Me_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Me_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1278,8 +1287,8 @@ class Dto_Mi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Mi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1296,8 +1305,8 @@ class Dto_Mn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Mn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1312,8 +1321,8 @@ class Dto_Mr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Mr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1334,8 +1343,8 @@ class Dto_Mt_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Mt_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1352,8 +1361,8 @@ class Dto_Ne_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ne_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1374,8 +1383,8 @@ class Dto_Ni_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ni_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1386,8 +1395,8 @@ class Dto_Nn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Nn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1402,8 +1411,8 @@ class Dto_Nr:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Nr":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1423,8 +1432,8 @@ class Dto_Nt_8:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Nt_8":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1441,8 +1450,8 @@ class Dto_O_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_O_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1461,8 +1470,8 @@ class Dto_Oe_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Oe_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1474,8 +1483,8 @@ class Dto_Oi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Oi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1492,8 +1501,8 @@ class Dto_On_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_On_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1512,8 +1521,8 @@ class Dto_Or:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Or":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1530,8 +1539,8 @@ class Dto_Ot_8:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ot_8":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1544,8 +1553,8 @@ class Dto_Pe_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Pe_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1564,8 +1573,8 @@ class Dto_Pi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Pi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1576,8 +1585,8 @@ class Dto_Pn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Pn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1593,8 +1602,8 @@ class Dto_Pr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Pr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1606,8 +1615,8 @@ class Dto_Pt_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Pt_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1624,8 +1633,8 @@ class Dto_Q_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Q_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1647,8 +1656,8 @@ class Dto_Qe_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Qe_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1659,8 +1668,8 @@ class Dto_Qi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Qi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1674,8 +1683,8 @@ class Dto_Qn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Qn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1697,8 +1706,8 @@ class Dto_Qr_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Qr_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1713,8 +1722,8 @@ class Dto_Qt_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Qt_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1737,8 +1746,8 @@ class Dto_R_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_R_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1761,8 +1770,8 @@ class Dto_Re_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Re_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1776,8 +1785,8 @@ class Dto_Ri_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ri_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1791,8 +1800,8 @@ class Dto_Rn:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Rn":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1812,8 +1821,8 @@ class Dto_Rr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Rr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1828,8 +1837,8 @@ class Dto_Rt_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Rt_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1848,8 +1857,8 @@ class Dto_Se_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Se_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1866,8 +1875,8 @@ class Dto_Si_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Si_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1879,8 +1888,8 @@ class Dto_Sn_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Sn_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1896,8 +1905,8 @@ class Dto_Sr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Sr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1929,8 +1938,8 @@ class Dto_St_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_St_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1958,8 +1967,8 @@ class Dto_T_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_T_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1972,8 +1981,8 @@ class Dto_Te_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Te_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1984,8 +1993,8 @@ class Dto_Ti_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ti_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -1997,8 +2006,8 @@ class Dto_Tn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Tn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2015,8 +2024,8 @@ class Dto_Tr:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Tr":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2035,8 +2044,8 @@ class Dto_Tt_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Tt_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2063,8 +2072,8 @@ class Dto_U_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_U_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2092,8 +2101,8 @@ class Dto_Ue_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ue_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2109,8 +2118,8 @@ class Dto_Ui_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ui_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2128,8 +2137,8 @@ class Dto_Un_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Un_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2155,8 +2164,8 @@ class Dto_Ur_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ur_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2169,8 +2178,8 @@ class Dto_Ut_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ut_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2192,8 +2201,8 @@ class Dto_V_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_V_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2207,8 +2216,8 @@ class Dto_V_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_V_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2224,8 +2233,8 @@ class Dto_Ve_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ve_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2250,8 +2259,8 @@ class Dto_Vi_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Vi_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2263,8 +2272,8 @@ class Dto_Vn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Vn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2281,8 +2290,8 @@ class Dto_Vr:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Vr":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2302,8 +2311,8 @@ class Dto_Vt_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Vt_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2323,8 +2332,8 @@ class Dto_W_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_W_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2338,8 +2347,8 @@ class Dto_W_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_W_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2354,8 +2363,8 @@ class Dto_We_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_We_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2367,8 +2376,8 @@ class Dto_Wi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Wi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2382,8 +2391,8 @@ class Dto_Wn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Wn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2395,8 +2404,8 @@ class Dto_Wr_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Wr_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2415,8 +2424,8 @@ class Dto_Wt_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Wt_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2440,8 +2449,8 @@ class Dto_X_9:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_X_9":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2455,8 +2464,8 @@ class Dto_Xe_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Xe_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2468,8 +2477,8 @@ class Dto_Xi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Xi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2480,8 +2489,8 @@ class Dto_Xn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Xn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2497,8 +2506,8 @@ class Dto_Xr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Xr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2510,8 +2519,8 @@ class Dto_Xt:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Xt":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2528,8 +2537,8 @@ class Dto_Xt_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Xt_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2540,8 +2549,8 @@ class Dto_Y_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Y_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2555,8 +2564,8 @@ class Dto_Ye_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ye_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2570,8 +2579,8 @@ class Dto_Yi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Yi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2582,8 +2591,8 @@ class Dto_Yn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Yn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2596,8 +2605,8 @@ class Dto_Yr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Yr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2609,8 +2618,8 @@ class Dto_Yt_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Yt_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2624,8 +2633,8 @@ class Dto_Z_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Z_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2638,8 +2647,8 @@ class Dto_Ze_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Ze_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2652,8 +2661,8 @@ class Dto_Zi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Zi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2665,8 +2674,8 @@ class Dto_Zn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Zn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2683,8 +2692,8 @@ class Dto_Zr_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Zr_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2697,8 +2706,8 @@ class Dto_Zt_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_Zt_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2715,8 +2724,8 @@ class Dto___3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto___3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2727,8 +2736,8 @@ class Dto__i_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto__i_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2749,8 +2758,8 @@ class Dto__n_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto__n_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2768,8 +2777,8 @@ class Dto__r:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto__r":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2795,8 +2804,8 @@ class Dto__t_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto__t_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2814,8 +2823,8 @@ class Dto_ae_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ae_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2832,8 +2841,8 @@ class Dto_ai_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ai_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2847,8 +2856,8 @@ class Dto_an_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_an_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2860,8 +2869,8 @@ class Dto_ar_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ar_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2888,8 +2897,8 @@ class Dto_at_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_at_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2917,8 +2926,8 @@ class Dto_at_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_at_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2935,8 +2944,8 @@ class Dto_be_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_be_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2948,8 +2957,8 @@ class Dto_bi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_bi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2967,8 +2976,8 @@ class Dto_bn_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_bn_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2980,8 +2989,8 @@ class Dto_br_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_br_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -2993,8 +3002,8 @@ class Dto_bt_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_bt_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3011,8 +3020,8 @@ class Dto_ce_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ce_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3029,8 +3038,8 @@ class Dto_ci_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ci_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3043,8 +3052,8 @@ class Dto_cn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_cn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3061,8 +3070,8 @@ class Dto_cr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_cr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3075,8 +3084,8 @@ class Dto_cs_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_cs_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3094,8 +3103,8 @@ class Dto_ct_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ct_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3112,8 +3121,8 @@ class Dto_de_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_de_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3130,8 +3139,8 @@ class Dto_di_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_di_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3144,8 +3153,8 @@ class Dto_dn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_dn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3158,8 +3167,8 @@ class Dto_dr:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_dr":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3176,8 +3185,8 @@ class Dto_dt_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_dt_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3189,8 +3198,8 @@ class Dto_ee_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ee_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3205,8 +3214,8 @@ class Dto_ei_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ei_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3217,8 +3226,8 @@ class Dto_en_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_en_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3242,8 +3251,8 @@ class Dto_er_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_er_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3255,8 +3264,8 @@ class Dto_es_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_es_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3270,8 +3279,8 @@ class Dto_et_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_et_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3285,8 +3294,8 @@ class Dto_fe_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_fe_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3297,8 +3306,8 @@ class Dto_fe_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_fe_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3311,8 +3320,8 @@ class Dto_fi_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_fi_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3325,8 +3334,8 @@ class Dto_fn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_fn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3337,8 +3346,8 @@ class Dto_fn_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_fn_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3351,8 +3360,8 @@ class Dto_fr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_fr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3369,8 +3378,8 @@ class Dto_ft_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ft_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3384,8 +3393,8 @@ class Dto_ge:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ge":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3403,8 +3412,8 @@ class Dto_gi_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_gi_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3421,8 +3430,8 @@ class Dto_gn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_gn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3445,8 +3454,8 @@ class Dto_gr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_gr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3460,8 +3469,8 @@ class Dto_gt_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_gt_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3476,8 +3485,8 @@ class Dto_he_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_he_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3495,8 +3504,8 @@ class Dto_hi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_hi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3518,8 +3527,8 @@ class Dto_hn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_hn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3539,8 +3548,8 @@ class Dto_hr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_hr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3554,8 +3563,8 @@ class Dto_hs_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_hs_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3573,8 +3582,8 @@ class Dto_ht_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ht_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3605,8 +3614,8 @@ class Dto_ie_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ie_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3624,8 +3633,8 @@ class Dto_ii_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ii_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3645,8 +3654,8 @@ class Dto_ir_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ir_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3661,8 +3670,8 @@ class Dto_is_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_is_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3673,8 +3682,8 @@ class Dto_it_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_it_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3702,8 +3711,8 @@ class Dto_it_8:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_it_8":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3718,8 +3727,8 @@ class Dto_j_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_j_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3751,8 +3760,8 @@ class Dto_je_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_je_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3767,8 +3776,8 @@ class Dto_ji_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ji_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3784,8 +3793,8 @@ class Dto_jn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_jn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3797,8 +3806,8 @@ class Dto_jr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_jr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3815,8 +3824,8 @@ class Dto_jt_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_jt_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3839,8 +3848,8 @@ class Dto_k_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_k_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3855,8 +3864,8 @@ class Dto_ke_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ke_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3873,8 +3882,8 @@ class Dto_ki_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ki_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3887,8 +3896,8 @@ class Dto_kn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_kn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3901,8 +3910,8 @@ class Dto_kr:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_kr":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3913,8 +3922,8 @@ class Dto_kt_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_kt_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3931,8 +3940,8 @@ class Dto_kt_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_kt_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3945,8 +3954,8 @@ class Dto_le_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_le_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3958,8 +3967,8 @@ class Dto_le_8:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_le_8":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3974,8 +3983,8 @@ class Dto_li_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_li_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -3991,8 +4000,8 @@ class Dto_ln_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ln_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4007,8 +4016,8 @@ class Dto_lr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_lr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4020,8 +4029,8 @@ class Dto_ls_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ls_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4033,8 +4042,8 @@ class Dto_lt_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_lt_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4049,8 +4058,8 @@ class Dto_me_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_me_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4066,8 +4075,8 @@ class Dto_mi_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_mi_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4078,8 +4087,8 @@ class Dto_mn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_mn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4094,8 +4103,8 @@ class Dto_mr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_mr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4109,8 +4118,8 @@ class Dto_mt_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_mt_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4127,8 +4136,8 @@ class Dto_ne_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ne_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4155,8 +4164,8 @@ class Dto_ne_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ne_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4173,8 +4182,8 @@ class Dto_ni_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ni_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4190,8 +4199,8 @@ class Dto_nn_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_nn_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4217,8 +4226,8 @@ class Dto_nr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_nr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4229,8 +4238,8 @@ class Dto_ns_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ns_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4243,8 +4252,8 @@ class Dto_nt_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_nt_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4255,8 +4264,8 @@ class Dto_oc:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_oc":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4277,8 +4286,8 @@ class Dto_oe_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_oe_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4291,8 +4300,8 @@ class Dto_oi_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_oi_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4304,8 +4313,8 @@ class Dto_on_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_on_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4319,8 +4328,8 @@ class Dto_or_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_or_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4332,8 +4341,8 @@ class Dto_os_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_os_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4349,8 +4358,8 @@ class Dto_ot_8:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ot_8":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4363,8 +4372,8 @@ class Dto_pe_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_pe_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4377,8 +4386,8 @@ class Dto_pi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_pi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4396,8 +4405,8 @@ class Dto_pn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_pn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4414,8 +4423,8 @@ class Dto_pr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_pr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4434,8 +4443,8 @@ class Dto_pt_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_pt_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4452,8 +4461,8 @@ class Dto_q_8:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_q_8":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4468,8 +4477,8 @@ class Dto_qe_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_qe_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4488,8 +4497,8 @@ class Dto_qi_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_qi_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4509,8 +4518,8 @@ class Dto_qn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_qn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4522,8 +4531,8 @@ class Dto_qr:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_qr":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4537,8 +4546,8 @@ class Dto_qt_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_qt_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4551,8 +4560,8 @@ class Dto_re_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_re_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4571,8 +4580,8 @@ class Dto_ri_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ri_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4586,8 +4595,8 @@ class Dto_rn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_rn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4601,8 +4610,8 @@ class Dto_rr_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_rr_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4619,8 +4628,8 @@ class Dto_rs_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_rs_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4643,8 +4652,8 @@ class Dto_rt_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_rt_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4665,8 +4674,8 @@ class Dto_se_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_se_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4684,8 +4693,8 @@ class Dto_si_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_si_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4696,8 +4705,8 @@ class Dto_sn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_sn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4735,8 +4744,8 @@ class Dto_sr:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_sr":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4748,8 +4757,8 @@ class Dto_ss_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ss_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4762,8 +4771,8 @@ class Dto_st_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_st_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4776,8 +4785,8 @@ class Dto_te_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_te_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4795,8 +4804,8 @@ class Dto_ti_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ti_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4810,8 +4819,8 @@ class Dto_tn_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_tn_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4826,8 +4835,8 @@ class Dto_tr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_tr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4839,8 +4848,8 @@ class Dto_ts_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ts_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4858,8 +4867,8 @@ class Dto_tt_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_tt_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4873,8 +4882,8 @@ class Dto_ue_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ue_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4895,8 +4904,8 @@ class Dto_ui_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ui_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4915,8 +4924,8 @@ class Dto_un_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_un_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4929,8 +4938,8 @@ class Dto_ur:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ur":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4942,8 +4951,8 @@ class Dto_us_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_us_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4959,8 +4968,8 @@ class Dto_ut_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ut_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4971,8 +4980,8 @@ class Dto_vc_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_vc_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -4990,8 +4999,8 @@ class Dto_ve_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ve_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5010,8 +5019,8 @@ class Dto_vi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_vi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5023,8 +5032,8 @@ class Dto_vn_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_vn_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5040,8 +5049,8 @@ class Dto_vr:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_vr":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5052,8 +5061,8 @@ class Dto_vt_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_vt_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5065,8 +5074,8 @@ class Dto_vt_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_vt_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5081,8 +5090,8 @@ class Dto_we_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_we_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5103,8 +5112,8 @@ class Dto_wi_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_wi_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5116,8 +5125,8 @@ class Dto_wn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_wn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5132,8 +5141,8 @@ class Dto_wr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_wr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5144,8 +5153,8 @@ class Dto_wt_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_wt_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5167,8 +5176,8 @@ class Dto_wt_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_wt_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5180,8 +5189,8 @@ class Dto_x_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_x_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5194,8 +5203,8 @@ class Dto_xe_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_xe_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5210,8 +5219,8 @@ class Dto_xi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_xi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5222,8 +5231,8 @@ class Dto_xn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_xn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5248,8 +5257,8 @@ class Dto_xr:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_xr":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5264,8 +5273,8 @@ class Dto_xt_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_xt_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5277,8 +5286,8 @@ class Dto_yc:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_yc":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5305,8 +5314,8 @@ class Dto_ye_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ye_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5323,8 +5332,8 @@ class Dto_yi_2:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_yi_2":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5337,8 +5346,8 @@ class Dto_yn_3:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_yn_3":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5350,8 +5359,8 @@ class Dto_yr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_yr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5365,8 +5374,8 @@ class Dto_yt_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_yt_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5387,8 +5396,8 @@ class Dto_z_6:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_z_6":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5405,8 +5414,8 @@ class Dto_ze_5:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_ze_5":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5417,8 +5426,8 @@ class Dto_zi_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_zi_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5430,8 +5439,8 @@ class Dto_zn_4:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_zn_4":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5444,8 +5453,8 @@ class Dto_zr_1:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_zr_1":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})
 
 
 @dataclass(slots=True)
@@ -5460,5 +5469,5 @@ class Dto_zt_7:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Dto_zt_7":
-        known = {f for f in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in (raw or {}).items() if k in known})
+        known = {_snake(f): f for f in cls.__dataclass_fields__}
+        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() if _snake(k) in known})

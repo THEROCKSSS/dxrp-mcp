@@ -122,11 +122,37 @@ def test_non_v1_paths_are_refused():
         c.request("GET", "/v1/../administration")
 
 
+def test_base_url_must_be_https():
+    with pytest.raises(ValueError):
+        Client(api_key="x", tenant="y", base_url="http://example.invalid")
+
+
+def test_from_dict_maps_camel_case():
+    from dxrp_client import models
+
+    for name in dir(models):
+        cls = getattr(models, name)
+        fields = getattr(cls, "__dataclass_fields__", None)
+        if not fields:
+            continue
+        multi = [f for f in fields if "_" in f]
+        if not multi:
+            continue
+        snake = multi[0]
+        camel = "".join(part.capitalize() if i else part for i, part in enumerate(snake.split("_")))
+        obj = cls.from_dict({camel: "x"})
+        assert getattr(obj, snake) == "x"
+        return
+    pytest.skip("no multi-word DTO field to exercise")
+
+
 # ---------------------------------------------------------------- live
 
 
 live = pytest.mark.skipif(
-    os.environ.get("DXRP_LIVE") != "1" or not os.environ.get("DXRP_API_KEY"),
+    os.environ.get("DXRP_LIVE") != "1"
+    or not os.environ.get("DXRP_API_KEY")
+    or not os.environ.get("DXRP_TENANT"),
     reason="set DXRP_LIVE=1 and DXRP_API_KEY/DXRP_TENANT to run live checks",
 )
 

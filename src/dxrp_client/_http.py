@@ -24,10 +24,26 @@ from datetime import datetime, timezone
 from typing import Any
 
 BASE_URL = os.environ.get("DXRP_API_BASE", "https://api.dxrp.net").rstrip("/")
-UA = (
+# Cloudflare on api.dxrp.net rejects non-browser user agents. These are
+# overridable so the impersonation is explicit and can be changed without a
+# code edit when Cloudflare's checks move.
+UA = os.environ.get(
+    "DXRP_USER_AGENT",
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36"
+    "(KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
 )
+ORIGIN = os.environ.get("DXRP_ORIGIN", "https://dxrp.net")
+REFERER = os.environ.get("DXRP_REFERER", ORIGIN + "/")
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse redirects: a 3xx must never carry the API key to another host."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
 
 
 class DxrpError(Exception):
@@ -99,6 +115,9 @@ class Client:
         self.api_key = api_key or os.environ.get("DXRP_API_KEY", "").strip()
         self.tenant = tenant or os.environ.get("DXRP_TENANT", "").strip()
         self.base_url = (base_url or BASE_URL).rstrip("/")
+        parsed = urllib.parse.urlparse(self.base_url)
+        if parsed.scheme != "https" or not parsed.netloc:
+            raise ValueError("DXRP_API_BASE must be an https:// URL")
         self.timeout = timeout
         self.limiter = limiter or RateLimiter()
         self.max_retries = max_retries
@@ -159,12 +178,12 @@ class Client:
             req.add_header("x-tenant", self.tenant)
             req.add_header("Accept", "application/json")
             req.add_header("User-Agent", UA)
-            req.add_header("Origin", "https://dxrp.net")
-            req.add_header("Referer", "https://dxrp.net/")
+            req.add_header("Origin", ORIGIN)
+            req.add_header("Referer", REFERER)
             if data:
                 req.add_header("Content-Type", "application/json")
             try:
-                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                with _OPENER.open(req, timeout=self.timeout) as resp:
                     raw = resp.read()
                     if not raw:
                         return None
@@ -180,7 +199,7 @@ class Client:
                 except json.JSONDecodeError:
                     payload = {"detail": raw[:400].decode("utf-8", "replace")}
 
-                if e.code == 429 and attempt <= self.max_retries:
+                if e.code == 429 and method == "GET" and attempt <= self.max_retries:
                     retry = _retry_after_seconds(
                         e.headers.get("Retry-After") or payload.get("retry_after")
                     )

@@ -159,8 +159,17 @@ def build(inv: dict) -> tuple[str, str, dict]:
         "",
         "from __future__ import annotations",
         "",
+        "import re",
+        "",
         "from dataclasses import dataclass",
         "from typing import Any",
+        "",
+        "",
+        "def _snake(name: str) -> str:",
+        '    """Map camelCase API keys to the snake_case dataclass fields."""',
+        '    s = re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()',
+        '    s = re.sub(r"[^a-z0-9_]", "_", s)',
+        '    return re.sub(r"_+", "_", s).strip("_")',
         "",
         "",
     ]
@@ -182,8 +191,11 @@ def build(inv: dict) -> tuple[str, str, dict]:
         mlines.append("")
         mlines.append("    @classmethod")
         mlines.append("    def from_dict(cls, raw: dict[str, Any]) -> \"" + cls + "\":")
-        mlines.append("        known = {f for f in cls.__dataclass_fields__}")
-        mlines.append("        return cls(**{k: v for k, v in (raw or {}).items() if k in known})")
+        mlines.append("        known = {_snake(f): f for f in cls.__dataclass_fields__}")
+        mlines.append(
+            "        return cls(**{known[_snake(k)]: v for k, v in (raw or {}).items() "
+            "if _snake(k) in known})"
+        )
         mlines.append("")
         mlines.append("")
     models_src = "\n".join(mlines).rstrip() + "\n"
