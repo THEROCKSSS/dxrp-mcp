@@ -25,7 +25,11 @@ Until the PyPI release exists:
     "dxrp": {
       "command": "uvx",
       "args": ["--from", "dist/dxrp_mcp-0.2.0-py3-none-any.whl", "dxrp-mcp"],
-      "cwd": "/absolute/path/to/dxrp-mcp"
+      "cwd": "/absolute/path/to/dxrp-mcp",
+      "env": {
+        "DXRP_API_KEY": "your-key",
+        "DXRP_TENANT": "your-tenant-uuid"
+      }
     }
   }
 }
@@ -34,7 +38,9 @@ Until the PyPI release exists:
 Verify the launch before adding it to a client:
 
 ```bash
-DXRP_API_KEY=... DXRP_TENANT=... uvx --from dist/dxrp_mcp-0.2.0-py3-none-any.whl dxrp-mcp --list-tools
+export DXRP_API_KEY=...   # prefer a secret manager or env file over typed history
+export DXRP_TENANT=...
+uvx --from dist/dxrp_mcp-0.2.0-py3-none-any.whl dxrp-mcp --list-tools
 ```
 
 The output is JSON with `count` (read-only tools for a typical key: 115) and

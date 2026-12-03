@@ -25,5 +25,7 @@ needs writes; every write still needs `confirm=true`.
 Equivalent stdio command outside Codex:
 
 ```bash
-DXRP_API_KEY=... DXRP_TENANT=... uvx --from dist/dxrp_mcp-0.2.0-py3-none-any.whl dxrp-mcp
+export DXRP_API_KEY=...   # prefer a secret manager or env file over typed history
+export DXRP_TENANT=...
+uvx --from dist/dxrp_mcp-0.2.0-py3-none-any.whl dxrp-mcp
 ```

@@ -30,10 +30,11 @@ uv build
 uvx --from dist/dxrp_mcp-0.2.0-py3-none-any.whl dxrp-mcp --list-tools
 ```
 
-`--list-tools` needs no credentials and prints the read-only catalog (115 tools).
-Set `DXRP_API_KEY` and `DXRP_TENANT` to call the API. The PyPI name `dxrp-mcp` is
-reserved for the release; until it is published, use the wheel path above.
-Client-specific instructions: [`docs/install/`](docs/install/README.md).
+`--list-tools` needs no credentials and prints the read-only catalog (115 tools;
+the catalog holds 154 read operations, and the other 39 are session-only and hidden
+by default). Set `DXRP_API_KEY` and `DXRP_TENANT` to call the API. The PyPI name
+`dxrp-mcp` is reserved for the release; until it is published, use the wheel path
+above. Client-specific instructions: [`docs/install/`](docs/install/README.md).
 
 ## Why the docs exist at all
 
