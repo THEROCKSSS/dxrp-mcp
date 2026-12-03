@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T20:50:50+00:00",
+  "generated_at": "2026-12-03T21:03:07+00:00",
   "source_bundle": "https://dxrp.net/main-52U42TYN.js",
   "naming": "one tool per API operation: dxrp_<tag>_<operation>",
   "totals": {
@@ -2317,7 +2317,7 @@
           "scope_verified": true,
           "verified": false,
           "observed_status": 400,
-          "probe_state": "unprobed",
+          "probe_state": "probed_other",
           "session_only": false
         },
         {
@@ -2457,7 +2457,7 @@
           "scope_verified": true,
           "verified": false,
           "observed_status": 400,
-          "probe_state": "unprobed",
+          "probe_state": "probed_other",
           "session_only": false
         },
         {
@@ -2471,7 +2471,7 @@
           "scope_verified": true,
           "verified": false,
           "observed_status": 400,
-          "probe_state": "unprobed",
+          "probe_state": "probed_other",
           "session_only": false
         },
         {
@@ -2485,7 +2485,7 @@
           "scope_verified": true,
           "verified": false,
           "observed_status": 400,
-          "probe_state": "unprobed",
+          "probe_state": "probed_other",
           "session_only": false
         },
         {
@@ -2874,7 +2874,7 @@
           "scope_verified": true,
           "verified": false,
           "observed_status": 400,
-          "probe_state": "unprobed",
+          "probe_state": "probed_other",
           "session_only": false
         },
         {
