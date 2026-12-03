@@ -54,13 +54,20 @@ Tenant: the uuid in the key's `roles` prefix, confirmed by `GET /v1/identity/me`
 ```bash
 cd "hermes workspace/projects/dxrp-mcp"
 uv run --with pytest python -m pytest
-# 1 failed, 13 passed, 76 skipped
+# 23 passed, 77 skipped
+ruff check src/dxrp_mcp tests tools/build_catalog.py tools/build_diagrams.py
+# All checks passed!
+python tools/build_diagrams.py --check
+# diagrams are up to date
 ```
 
-The failure is `test_write_tool_refuses_without_confirm`: in a shell with no
-`DXRP_API_KEY` / `DXRP_TENANT`, the MCP server answers "No credentials" before
-the confirm guard is reached. The guard itself is enforced in `Client.request`.
-The 76 skips are live tests waiting on `DXRP_LIVE=1`.
+The 77 skips are live tests waiting on `DXRP_LIVE=1` plus the parameterised
+live-shape cases. The listed tool counts are 279 by default, 333 with
+`--include-session-only --allow-unverified-scopes`, and 115 with `--read-only`.
+
+PR #4's base is `familiar/integration` (the merge of #2 and #3) so the review
+sees the server and docs diff rather than the generated catalog and client.
+Merge order is still #2 → #3 → #4.
 
 ## What is next, in order
 
