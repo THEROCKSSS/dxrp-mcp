@@ -31,6 +31,7 @@ a shell history, or a service unit.
 
 ```bash
 umask 077
+install -m 600 /dev/null ~/.runner.env
 cat > ~/.runner.env <<'EOF'
 GITEA_INSTANCE_URL=http://127.0.0.1:3000
 GITEA_RUNNER_REGISTRATION_TOKEN=<token>
@@ -96,8 +97,52 @@ and open a PR; `.forgejo/workflows/ci.yaml` should start.
 ## 5. Hygiene
 
 - After registration, remove `~/.runner.env`; the credentials live in
-  `/data/.runner` in the volume. Recreate the container without `--env-file` so
-  the token is not stored in the container config.
+  `/data/.runner` in the volume. Recreate the container with the **non-secret**
+  settings kept explicitly, so the token is gone but the generated config is
+  still loaded:
+
+  ```bash
+  podman rm -f forgejo-runner
+  podman create --name forgejo-runner \
+    --network host \
+    -e CONFIG_FILE=/data/config.yaml \
+    -e GITEA_INSTANCE_URL=http://127.0.0.1:3000 \
+    -v /run/user/$(id -u)/podman/podman.sock:/var/run/docker.sock \
+    -v forgejo-runner-data:/data \
+    <runner-image>
+  ```
+
+- A rootless container with `--restart unless-stopped` does **not** survive a
+  host reboot unless the user's Podman service runs. Enable a systemd user unit
+  and linger. A minimal quadlet at
+  `~/.config/containers/systemd/forgejo-runner.container`:
+
+  ```ini
+  [Unit]
+  Description=Forgejo runner
+
+  [Container]
+  ContainerName=forgejo-runner
+  Image=<runner-image>
+  Network=host
+  Volume=%t/podman/podman.sock:/var/run/docker.sock
+  Volume=forgejo-runner-data:/data
+  Environment=CONFIG_FILE=/data/config.yaml
+  Environment=GITEA_INSTANCE_URL=http://127.0.0.1:3000
+
+  [Install]
+  WantedBy=default.target
+  ```
+
+  ```bash
+  podman rm -f forgejo-runner
+  systemctl --user daemon-reload
+  systemctl --user enable --now forgejo-runner
+  loginctl enable-linger "$USER"
+  ```
+
+  Do not run both the ad-hoc container and the systemd unit: they share the
+  name and the volume.
 - Keep the image tag pinned and bump it deliberately.
 - A runner executes PR code. Keep the repository private or require review
   before workflows run; do not give the runner a user with unrelated secrets.
