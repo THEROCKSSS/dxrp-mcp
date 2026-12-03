@@ -121,8 +121,8 @@ class Server:
         # write tool that refuses for the wrong reason teaches the caller the
         # wrong fix.
         is_write = tool["access"] != "read"
-        confirm = bool(args.pop("confirm", False))
-        dry_run = bool(args.pop("dry_run", False))
+        confirm = args.pop("confirm", False) is True
+        dry_run = args.pop("dry_run", False) is True
         if is_write and not (confirm or dry_run):
             return self._ok(
                 mid,
@@ -326,15 +326,24 @@ def serve(
         except json.JSONDecodeError:
             print(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "parse error"}}), flush=True)
             continue
+        if not isinstance(msg, dict):
+            print(
+                json.dumps(
+                    {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "invalid request"}}
+                ),
+                flush=True,
+            )
+            continue
+        is_notification = "id" not in msg
         try:
             response = server.handle(msg)
         except Exception as e:  # noqa: BLE001
             traceback.print_exc(file=sys.stderr)
-            response = {
+            response = None if is_notification else {
                 "jsonrpc": "2.0",
                 "id": msg.get("id"),
                 "error": {"code": -32603, "message": f"{type(e).__name__}: {e}"},
             }
-        if response is not None:
+        if response is not None and not is_notification:
             print(json.dumps(response), flush=True)
     return 0

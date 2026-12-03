@@ -65,15 +65,15 @@ def load() -> dict:
 
 def head(height: int, title: str, desc: str) -> list[str]:
     return [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" width="{W}" height="{height}" '
-        f'role="img" aria-labelledby="t d">',
+        (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" width="{W}" height="{height}" '
+        f'role="img" aria-labelledby="t d">'),
         f'<title id="t">{escape(title)}</title>',
         f'<desc id="d">{escape(desc)}</desc>',
         "<defs>",
-        '<linearGradient id="shine" x1="0" x2="1">'
+        ('<linearGradient id="shine" x1="0" x2="1">'
         '<stop offset="0" stop-color="#fff" stop-opacity="0"/>'
         '<stop offset=".5" stop-color="#fff" stop-opacity=".05"/>'
-        '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>',
+        '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'),
         "</defs>",
         "<style>",
         f'text {{ font-family: {SANS}; fill: {INK}; }}',
@@ -139,15 +139,15 @@ def tile(
     stats_y = y + max(62, h - 34 - samples * 14 - 6)
     out = [
         f'<g class="tile" style="animation-delay:{delay}">',
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{color}" fill-opacity=".12" '
-        f'stroke="{color}" stroke-opacity=".7"/>',
+        (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{color}" fill-opacity=".12" '
+        f'stroke="{color}" stroke-opacity=".7"/>'),
         f'<text x="{x + 14}" y="{y + 27}" font-size="17" font-weight="700">{escape(group["name"])}</text>',
-        f'<text x="{x + w - 14}" y="{y + 30}" text-anchor="end" font-size="28" font-weight="800" '
-        f'style="fill:{color}">{total}</text>',
-        f'<text x="{x + w - 14}" y="{y + 46}" text-anchor="end" font-size="10" class="mono muted">'
-        f'{escape(group["slug"])}</text>',
-        f'<text x="{x + 14}" y="{stats_y}" font-size="10.5" class="muted">'
-        f'{read} read · {total - read} write</text>',
+        (f'<text x="{x + w - 14}" y="{y + 30}" text-anchor="end" font-size="28" font-weight="800" '
+        f'style="fill:{color}">{total}</text>'),
+        (f'<text x="{x + w - 14}" y="{y + 46}" text-anchor="end" font-size="10" class="mono muted">'
+        f'{escape(group["slug"])}</text>'),
+        (f'<text x="{x + 14}" y="{stats_y}" font-size="10.5" class="muted">'
+        f'{read} read · {total - read} write</text>'),
     ]
     for i, tool in enumerate(sample_tools(group, samples)):
         ink = READ if tool["access"] == "read" else WRITE
@@ -174,18 +174,18 @@ def endpoint_map(catalog: dict) -> str:
     out = head(
         height,
         f"{total} DXRP API operations as MCP tools",
-        f"Every DXRP API operation is one MCP tool. Ten groups, bigger tile for more tools: "
+        "Every DXRP API operation is one MCP tool. Ten groups, bigger tile for more tools: "
         + ", ".join(f'{g["name"]} {len(g["tools"])}' for g in groups)
         + f". {total} tools in all; {read} read and {total - read} write.",
     )
     out += [
         f'<text x="{M}" y="56" font-size="29" font-weight="800">The whole DXRP API, as agent tools</text>',
-        f'<text x="{M}" y="84" font-size="14" class="muted">Every operation becomes one MCP tool. '
-        f"Bigger tile, more tools. Ten groups.</text>",
-        f'<text x="{W - M}" y="62" text-anchor="end" font-size="46" font-weight="800" '
-        f'style="fill:{WRITE}">{total}</text>',
-        f'<text x="{W - M}" y="84" text-anchor="end" font-size="12.5" class="muted">'
-        f"tools · {read} read · {total - read} write</text>",
+        (f'<text x="{M}" y="84" font-size="14" class="muted">Every operation becomes one MCP tool. '
+        f"Bigger tile, more tools. Ten groups.</text>"),
+        (f'<text x="{W - M}" y="62" text-anchor="end" font-size="46" font-weight="800" '
+        f'style="fill:{WRITE}">{total}</text>'),
+        (f'<text x="{W - M}" y="84" text-anchor="end" font-size="12.5" class="muted">'
+        f"tools · {read} read · {total - read} write</text>"),
     ]
 
     idx = 0
@@ -206,10 +206,10 @@ def endpoint_map(catalog: dict) -> str:
             x += w
 
     out += [
-        f'<text x="{M}" y="{height - 14}" font-size="11" class="faint mono">'
-        f'generated from spec/tools.json · tools/build_diagrams.py</text>',
-        f'<text x="{W - M}" y="{height - 14}" text-anchor="end" font-size="11" class="faint mono">'
-        f'{total} tools · {catalog["totals"]["verified"]} verified live</text>',
+        (f'<text x="{M}" y="{height - 14}" font-size="11" class="faint mono">'
+        f'generated from spec/tools.json · tools/build_diagrams.py</text>'),
+        (f'<text x="{W - M}" y="{height - 14}" text-anchor="end" font-size="11" class="faint mono">'
+        f'{total} tools · {catalog["totals"]["verified"]} verified live</text>'),
         f'<rect class="sweep" x="0" y="112" width="320" height="{height - 140}" fill="url(#shine)"/>',
         "</svg>",
     ]
@@ -220,7 +220,6 @@ def endpoint_index(catalog: dict) -> str:
     groups = catalog["groups"]
     row_h = 18
     head_h = 104
-    body = head_h
     heights = []
     for g in groups:
         heights.append(34 + len(g["tools"]) * row_h + 14)
@@ -232,18 +231,18 @@ def endpoint_index(catalog: dict) -> str:
     )
     out += [
         f'<text x="{M}" y="56" font-size="29" font-weight="800">Every DXRP tool, in one place</text>',
-        f'<text x="{M}" y="84" font-size="14" class="muted">'
+        (f'<text x="{M}" y="84" font-size="14" class="muted">'
         f'{catalog["totals"]["tools"]} operations · {catalog["totals"]["read"]} read · '
-        f'{catalog["totals"]["write"]} write · {catalog["totals"]["verified"]} verified live</text>',
+        f'{catalog["totals"]["write"]} write · {catalog["totals"]["verified"]} verified live</text>'),
     ]
     y = head_h
     for gi, g in enumerate(groups):
         color = COLORS[gi % len(COLORS)]
         out += [
-            f'<text x="{M}" y="{y}" font-size="16" font-weight="700" style="fill:{color}">'
-            f'{escape(g["name"])}</text>',
-            f'<text x="{W - M}" y="{y}" text-anchor="end" font-size="11" class="mono muted">'
-            f'{escape(g["slug"])} · {len(g["tools"])} tools</text>',
+            (f'<text x="{M}" y="{y}" font-size="16" font-weight="700" style="fill:{color}">'
+            f'{escape(g["name"])}</text>'),
+            (f'<text x="{W - M}" y="{y}" text-anchor="end" font-size="11" class="mono muted">'
+            f'{escape(g["slug"])} · {len(g["tools"])} tools</text>'),
             f'<line x1="{M}" y1="{y + 8}" x2="{W - M}" y2="{y + 8}" stroke="{FAINT}" stroke-width="1"/>',
         ]
         y += 22
@@ -263,8 +262,8 @@ def endpoint_index(catalog: dict) -> str:
             y += row_h
         y += 14
     out += [
-        f'<text x="{M}" y="{height - 16}" font-size="11" class="faint mono">'
-        f'generated from spec/tools.json · one row per operation</text>',
+        (f'<text x="{M}" y="{height - 16}" font-size="11" class="faint mono">'
+        f'generated from spec/tools.json · one row per operation</text>'),
         "</svg>",
     ]
     return "\n".join(out) + "\n"

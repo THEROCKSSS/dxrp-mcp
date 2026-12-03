@@ -162,8 +162,28 @@ def test_list_tools_works_without_credentials():
     assert json.loads(out.stdout)["count"] == DEFAULT_VISIBLE
 
 
+def test_list_tools_read_only_honours_the_flag():
+    env = {k: v for k, v in os.environ.items() if k not in ("DXRP_API_KEY", "DXRP_TENANT")}
+    env["PYTHONPATH"] = str(SRC)
+    out = subprocess.run(
+        [sys.executable, "-m", "dxrp_mcp", "--list-tools", "--read-only"],
+        cwd=ROOT,
+        check=False,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert out.returncode == 0, out.stderr
+    body = json.loads(out.stdout)
+    assert body["read_only"] is True
+    assert body["count"] == READ_TOOLS - SESSION_ONLY
+
+
 live = pytest.mark.skipif(
-    os.environ.get("DXRP_LIVE") != "1" or not os.environ.get("DXRP_API_KEY"),
+    os.environ.get("DXRP_LIVE") != "1"
+    or not os.environ.get("DXRP_API_KEY")
+    or not os.environ.get("DXRP_TENANT"),
     reason="set DXRP_LIVE=1 and DXRP_API_KEY/DXRP_TENANT to run live calls",
 )
 
