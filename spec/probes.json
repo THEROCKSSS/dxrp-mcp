@@ -1,0 +1,4483 @@
+{
+  "generated_at": "2026-12-03T03:16:41+00:00",
+  "base_url": "https://api.dxrp.net",
+  "counts": {
+    "operations": 151,
+    "probed": 147,
+    "http_200": 74,
+    "skipped": 4
+  },
+  "results": [
+    {
+      "operation_id": "addonsV1_GetAll",
+      "tag": "addons",
+      "verb": "GET",
+      "path": "/v1/addons",
+      "response_dto": "Si$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "identifier": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "visibility": {
+                  "type": "integer"
+                },
+                "price": {
+                  "type": "integer"
+                },
+                "thumbnailUrl": {
+                  "type": "null"
+                },
+                "revisionCount": {
+                  "type": "integer"
+                },
+                "usageCount": {
+                  "type": "integer"
+                },
+                "created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "lastModified": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "addonsV1_GetLicensed",
+      "tag": "addons",
+      "verb": "GET",
+      "path": "/v1/addons/licensed",
+      "response_dto": "vi$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "name": {
+              "type": "string"
+            },
+            "identifier": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "visibility": {
+              "type": "integer"
+            },
+            "grantingTenantId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "grantingTenantName": {
+              "type": "string"
+            },
+            "expiresAt": {
+              "type": "null"
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "addonsV1_GetEntitlements",
+      "tag": "addons",
+      "verb": "GET",
+      "path": "/v1/addons/{addonId}/entitlements",
+      "response_dto": "_$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {}
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "addonsV1_GetReviews",
+      "tag": "addons",
+      "verb": "GET",
+      "path": "/v1/addons/{addonId}/reviews",
+      "response_dto": "ne$4",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {}
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "addonsV1_GetOwnReview",
+      "tag": "addons",
+      "verb": "GET",
+      "path": "/v1/addons/{addonId}/reviews/mine",
+      "response_dto": "se$3",
+      "status": 404,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "addonsV1_GetRevisions",
+      "tag": "addons",
+      "verb": "GET",
+      "path": "/v1/addons/{addonId}/revisions",
+      "response_dto": "ki$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {}
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "addonsV1_Get",
+      "tag": "addons",
+      "verb": "GET",
+      "path": "/v1/addons/{id}",
+      "response_dto": "U$7",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "networkIdentifier": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "about": {
+            "type": "null"
+          },
+          "visibility": {
+            "type": "integer"
+          },
+          "sboxIdentifier": {
+            "type": "null"
+          },
+          "price": {
+            "type": "integer"
+          },
+          "thumbnailUrl": {
+            "type": "null"
+          },
+          "screenshotUrls": {
+            "type": "array",
+            "items": {}
+          },
+          "videoUrl": {
+            "type": "null"
+          },
+          "usageCount": {
+            "type": "integer"
+          },
+          "revisionCount": {
+            "type": "integer"
+          },
+          "revisions": {
+            "type": "array",
+            "items": {}
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastModified": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "platformAuditV1_List",
+      "tag": "platformAudit",
+      "verb": "GET",
+      "path": "/v1/administration/audit",
+      "response_dto": "ft$3",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "billingAdministrationV1_GetLedger",
+      "tag": "billingAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/billing/ledger",
+      "response_dto": "be$3",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "billingAdministrationV1_GetAllPayouts",
+      "tag": "billingAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/billing/payouts",
+      "response_dto": "Q$6",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "cacheV1_GetEntries",
+      "tag": "cache",
+      "verb": "GET",
+      "path": "/v1/administration/cache/entries",
+      "response_dto": "bt$6",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "cacheV1_GetEntry",
+      "tag": "cache",
+      "verb": "GET",
+      "path": "/v1/administration/cache/entry",
+      "response_dto": "gt$5",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "cacheV1_GetPrefixes",
+      "tag": "cache",
+      "verb": "GET",
+      "path": "/v1/administration/cache/prefixes",
+      "response_dto": "mt$4",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "cacheV1_GetStats",
+      "tag": "cache",
+      "verb": "GET",
+      "path": "/v1/administration/cache/stats",
+      "response_dto": "dt$5",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "changelogAdministrationV1_GetAll",
+      "tag": "changelogAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/changelog",
+      "response_dto": "J$5",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "changelogAdministrationV1_GetProjects",
+      "tag": "changelogAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/changelog/projects",
+      "response_dto": "vt$6",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "changelogAdministrationV1_Get",
+      "tag": "changelogAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/changelog/{id}",
+      "response_dto": "J$5",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "accountsAdministrationV1_ListTenants",
+      "tag": "accountsAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/core/tenants",
+      "response_dto": "fe$5",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "accountsAdministrationV1_GetTenant",
+      "tag": "accountsAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/core/tenants/{id}",
+      "response_dto": "Ye$4",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "accountsAdministrationV1_ListAvailableUsers",
+      "tag": "accountsAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/core/tenants/{id}/available-users",
+      "response_dto": "ue$3",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "accountsAdministrationV1_ListUsers",
+      "tag": "accountsAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/core/users",
+      "response_dto": "ue$3",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "accountsAdministrationV1_GetUser",
+      "tag": "accountsAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/core/users/{id}",
+      "response_dto": "He$3",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "accountsAdministrationV1_ListAvailableTenants",
+      "tag": "accountsAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/core/users/{id}/available-tenants",
+      "response_dto": "fe$5",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "administrationV1_GetDatabaseInsights",
+      "tag": "administration",
+      "verb": "GET",
+      "path": "/v1/administration/database/insights",
+      "response_dto": "ut$5",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "entitlementsAdministrationV1_GetAll",
+      "tag": "entitlementsAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/entitlements",
+      "response_dto": "_$3",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "featureFlagsAdministrationV1_GetAll",
+      "tag": "featureFlagsAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/feature-flags",
+      "response_dto": "ve$3",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "administrationV1_GetHealth",
+      "tag": "administration",
+      "verb": "GET",
+      "path": "/v1/administration/health",
+      "response_dto": "st$7",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "administrationV1_GetLogs",
+      "tag": "administration",
+      "verb": "GET",
+      "path": "/v1/administration/logs",
+      "response_dto": "lt$5",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "administrationV1_GetPeriodicWork",
+      "tag": "administration",
+      "verb": "GET",
+      "path": "/v1/administration/periodic",
+      "response_dto": "it$8",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "administrationV1_GetRuntime",
+      "tag": "administration",
+      "verb": "GET",
+      "path": "/v1/administration/runtime",
+      "response_dto": "ht$4",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "storageAdministrationV1_GetObjects",
+      "tag": "storageAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/storage/objects",
+      "response_dto": "Pt$6",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "storageAdministrationV1_GetOverview",
+      "tag": "storageAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/storage/overview",
+      "response_dto": "wt$7",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "storageAdministrationV1_GetTenants",
+      "tag": "storageAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/storage/tenants",
+      "response_dto": "It$9",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "administrationV1_GetTraffic",
+      "tag": "administration",
+      "verb": "GET",
+      "path": "/v1/administration/traffic",
+      "response_dto": "Qe$4",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "apiBansAdministrationV1_GetAll",
+      "tag": "apiBansAdministration",
+      "verb": "GET",
+      "path": "/v1/administration/traffic/bans",
+      "response_dto": "de$3",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "apiKeysV1_GetAll",
+      "tag": "apiKeys",
+      "verb": "GET",
+      "path": "/v1/apikeys",
+      "response_dto": "li$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": {
+              "type": "string"
+            },
+            "expires": {
+              "type": "null"
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "permissions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "logsV1_GetEntityLogs2",
+      "tag": "logs",
+      "verb": "GET",
+      "path": "/v1/audit/entity-actions",
+      "response_dto": "O$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "playerId": {
+                  "type": "null"
+                },
+                "userId": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "entityName": {
+                  "type": "string"
+                },
+                "entityId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "additionalData": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "logsV1_GetAllLogs2",
+      "tag": "logs",
+      "verb": "GET",
+      "path": "/v1/audit/events",
+      "response_dto": "O$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "playerId": {
+                  "type": "null"
+                },
+                "userId": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "entityName": {
+                  "type": "string"
+                },
+                "entityId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "additionalData": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "logsV1_GetServerLogs2",
+      "tag": "logs",
+      "verb": "GET",
+      "path": "/v1/audit/server-logs",
+      "response_dto": "O$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "playerId": {
+                  "type": "null"
+                },
+                "userId": {
+                  "type": "null"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "entityName": {
+                  "type": "string"
+                },
+                "entityId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "additionalData": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "backupsV1_GetBackups",
+      "tag": "backups",
+      "verb": "GET",
+      "path": "/v1/backups",
+      "response_dto": "K$4",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "sizeBytes": {
+              "type": "integer"
+            },
+            "totalBalance": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "isFavorite": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "backupsV1_GetDownloadUrl",
+      "tag": "backups",
+      "verb": "GET",
+      "path": "/v1/backups/{id}/download",
+      "response_dto": null,
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "string"
+      }
+    },
+    {
+      "operation_id": "billingV1_PreviewCoupon",
+      "tag": "billing",
+      "verb": "GET",
+      "path": "/v1/billing/checkout/preview",
+      "response_dto": "fi$3",
+      "status": 400,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "errors": {
+            "type": "object",
+            "properties": {
+              "couponCode": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "billingV1_GetPaymentUser",
+      "tag": "billing",
+      "verb": "GET",
+      "path": "/v1/billing/payment-user",
+      "response_dto": "pi$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "steamId": {
+            "type": "null"
+          },
+          "effectiveAddonPlatformCutPercent": {
+            "type": "integer"
+          },
+          "effectiveStorePlatformCutPercent": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "configV1_GetManifest",
+      "tag": "config",
+      "verb": "GET",
+      "path": "/v1/config/manifest",
+      "response_dto": "re$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "configIdentifier": {
+            "type": "integer"
+          },
+          "defaultConfig": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "null"
+                },
+                "group": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "nullable": {
+                  "type": "boolean"
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "step": {
+                  "type": "number"
+                },
+                "options": {
+                  "type": "null"
+                },
+                "item": {
+                  "type": "null"
+                },
+                "fields": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "configV1_GetManifests",
+      "tag": "config",
+      "verb": "GET",
+      "path": "/v1/config/manifests",
+      "response_dto": "re$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "configIdentifier": {
+              "type": "integer"
+            },
+            "defaultConfig": {
+              "type": "string"
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "null"
+                  },
+                  "group": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "nullable": {
+                    "type": "boolean"
+                  },
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  },
+                  "step": {
+                    "type": "number"
+                  },
+                  "options": {
+                    "type": "null"
+                  },
+                  "item": {
+                    "type": "null"
+                  },
+                  "fields": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "couponsV1_GetAll",
+      "tag": "coupons",
+      "verb": "GET",
+      "path": "/v1/coupons",
+      "response_dto": "H$4",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    {
+      "operation_id": "dashboardV1_GetPlayerDashboard",
+      "tag": "dashboard",
+      "verb": "GET",
+      "path": "/v1/dashboard/player",
+      "response_dto": "ti$4",
+      "status": 500,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "dashboardV1_GetTenantDashboard",
+      "tag": "dashboard",
+      "verb": "GET",
+      "path": "/v1/dashboard/tenant",
+      "response_dto": "ei$4",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "totalPlayers": {
+            "type": "integer"
+          },
+          "totalPlayers24H": {
+            "type": "integer"
+          },
+          "totalOnlinePlayers": {
+            "type": "integer"
+          },
+          "totalBalance": {
+            "type": "integer"
+          },
+          "balanceHistory": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "entitlementsV1_GetMine",
+      "tag": "entitlements",
+      "verb": "GET",
+      "path": "/v1/entitlements/mine",
+      "response_dto": "hi$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    {
+      "operation_id": "factionsV1_GetAll",
+      "tag": "factions",
+      "verb": "GET",
+      "path": "/v1/factions",
+      "response_dto": "M$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    {
+      "operation_id": "factionsV1_GetStale",
+      "tag": "factions",
+      "verb": "GET",
+      "path": "/v1/factions/stale",
+      "response_dto": "M$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    {
+      "operation_id": "factionsV1_GetStats",
+      "tag": "factions",
+      "verb": "GET",
+      "path": "/v1/factions/stats",
+      "response_dto": "qi$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "totalFactions": {
+            "type": "integer"
+          },
+          "totalMembers": {
+            "type": "integer"
+          },
+          "totalTreasury": {
+            "type": "integer"
+          },
+          "totalExperience": {
+            "type": "integer"
+          },
+          "highestLevel": {
+            "type": "integer"
+          },
+          "staleFactions": {
+            "type": "integer"
+          },
+          "staleDays": {
+            "type": "integer"
+          },
+          "weeklyNetFlow": {
+            "type": "integer"
+          },
+          "largestMovements": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "factionsV1_GetTransactions",
+      "tag": "factions",
+      "verb": "GET",
+      "path": "/v1/factions/transactions",
+      "response_dto": "Ei$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {}
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "factionsV1_Get",
+      "tag": "factions",
+      "verb": "GET",
+      "path": "/v1/factions/{id}",
+      "response_dto": "M$3",
+      "status": 404,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "gameModesV1_GetAll",
+      "tag": "gameModes",
+      "verb": "GET",
+      "path": "/v1/gamemodes",
+      "response_dto": "pr$1",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "null"
+            },
+            "visibility": {
+              "type": "integer"
+            },
+            "jobCount": {
+              "type": "integer"
+            },
+            "addonCount": {
+              "type": "integer"
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "gameModesV1_Get",
+      "tag": "gameModes",
+      "verb": "GET",
+      "path": "/v1/gamemodes/{id}",
+      "response_dto": "ie$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tenantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "null"
+          },
+          "visibility": {
+            "type": "integer"
+          },
+          "configIdentifier": {
+            "type": "integer"
+          },
+          "config": {
+            "type": "string"
+          },
+          "defaultJobId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "startingBalance": {
+            "type": "integer"
+          },
+          "defaultEquipmentIds": {
+            "type": "array",
+            "items": {}
+          },
+          "addons": {
+            "type": "array",
+            "items": {}
+          },
+          "equipments": {
+            "type": "array",
+            "items": {}
+          },
+          "apps": {
+            "type": "array",
+            "items": {}
+          },
+          "entities": {
+            "type": "array",
+            "items": {}
+          },
+          "marketItems": {
+            "type": "array",
+            "items": {}
+          },
+          "jobs": {
+            "type": "array",
+            "items": {}
+          },
+          "jobGroups": {
+            "type": "array",
+            "items": {}
+          },
+          "buildingEntries": {
+            "type": "array",
+            "items": {}
+          },
+          "buildingBlacklist": {
+            "type": "array",
+            "items": {}
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastModified": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "coreTenantsV1_ListMemberships",
+      "tag": "coreTenants",
+      "verb": "GET",
+      "path": "/v1/identity/core-tenants",
+      "response_dto": "L$6",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "coreTenantsV1_ListInvites",
+      "tag": "coreTenants",
+      "verb": "GET",
+      "path": "/v1/identity/core-tenants/{tenantId}/invites",
+      "response_dto": "qe$5",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "identityV1_GetMe",
+      "tag": "identity",
+      "verb": "GET",
+      "path": "/v1/identity/me",
+      "response_dto": "Le$4",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "coreUserId": {
+            "type": "null"
+          },
+          "steamId": {
+            "type": "null"
+          },
+          "isApiKey": {
+            "type": "boolean"
+          },
+          "isSboxUser": {
+            "type": "boolean"
+          },
+          "impersonatedBy": {
+            "type": "null"
+          },
+          "displayName": {
+            "type": "null"
+          },
+          "profile": {
+            "type": "null"
+          },
+          "picture": {
+            "type": "null"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tenantPermissions": {
+            "type": "object",
+            "properties": {}
+          },
+          "tenantFeatures": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "identityV1_GetAvailableTenants",
+      "tag": "identity",
+      "verb": "GET",
+      "path": "/v1/identity/tenants",
+      "response_dto": "Fe$4",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    {
+      "operation_id": "inventoriesV1_GetInventory",
+      "tag": "inventories",
+      "verb": "GET",
+      "path": "/v1/inventories/{playerId}",
+      "response_dto": "Ce$4",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "definition": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "null"
+                },
+                "imageUrl": {
+                  "type": "string"
+                },
+                "grantIdentifier": {
+                  "type": "null"
+                },
+                "grantContentId": {
+                  "type": "null"
+                },
+                "type": {
+                  "type": "integer"
+                },
+                "rarity": {
+                  "type": "integer"
+                },
+                "isTradable": {
+                  "type": "boolean"
+                },
+                "isStackable": {
+                  "type": "boolean"
+                },
+                "maxStack": {
+                  "type": "null"
+                }
+              }
+            },
+            "quantity": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "itemsV1_GetAll",
+      "tag": "items",
+      "verb": "GET",
+      "path": "/v1/items",
+      "response_dto": "Vi$1",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "null"
+            },
+            "imageUrl": {
+              "type": "string"
+            },
+            "grantIdentifier": {
+              "type": "null"
+            },
+            "grantContentId": {
+              "type": "null"
+            },
+            "grantContentName": {
+              "type": "null"
+            },
+            "type": {
+              "type": "integer"
+            },
+            "rarity": {
+              "type": "integer"
+            },
+            "isStackable": {
+              "type": "boolean"
+            },
+            "maxStack": {
+              "type": "null"
+            },
+            "isTradable": {
+              "type": "boolean"
+            },
+            "isMarketable": {
+              "type": "boolean"
+            },
+            "ownerCount": {
+              "type": "integer"
+            },
+            "totalQuantity": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "itemsV1_GetGrantContentTypes",
+      "tag": "items",
+      "verb": "GET",
+      "path": "/v1/items/grant-content-types",
+      "response_dto": "Oi$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "itemType": {
+              "type": "integer"
+            },
+            "contentType": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "itemsV1_GetGrantableContent",
+      "tag": "items",
+      "verb": "GET",
+      "path": "/v1/items/grantable-content",
+      "response_dto": "Ui$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "name": {
+              "type": "string"
+            },
+            "addonName": {
+              "type": "string"
+            },
+            "primaryReference": {
+              "type": "string"
+            },
+            "labels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "gameModes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "itemsV1_Get",
+      "tag": "items",
+      "verb": "GET",
+      "path": "/v1/items/{id}",
+      "response_dto": "X$9",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "null"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "grantIdentifier": {
+            "type": "null"
+          },
+          "grantContentId": {
+            "type": "null"
+          },
+          "grantContentName": {
+            "type": "null"
+          },
+          "type": {
+            "type": "integer"
+          },
+          "rarity": {
+            "type": "integer"
+          },
+          "isStackable": {
+            "type": "boolean"
+          },
+          "maxStack": {
+            "type": "null"
+          },
+          "isTradable": {
+            "type": "boolean"
+          },
+          "isMarketable": {
+            "type": "boolean"
+          },
+          "metadata": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "itemsV1_DownloadImage",
+      "tag": "items",
+      "verb": "GET",
+      "path": "/v1/items/{id}/image",
+      "response_dto": null,
+      "status": 200,
+      "content_type": "image/webp",
+      "shape": {
+        "type": "binary",
+        "bytes": 131184
+      }
+    },
+    {
+      "operation_id": "itemsV1_GetOwners",
+      "tag": "items",
+      "verb": "GET",
+      "path": "/v1/items/{id}/owners",
+      "response_dto": "Ri$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "playerId": {
+              "type": "string"
+            },
+            "playerName": {
+              "type": "string"
+            },
+            "rpName": {
+              "type": "null"
+            },
+            "quantity": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "logsV1_GetEntityLogs",
+      "tag": "logs",
+      "verb": "GET",
+      "path": "/v1/logs/entity-logs",
+      "response_dto": "O$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "playerId": {
+                  "type": "null"
+                },
+                "userId": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "entityName": {
+                  "type": "string"
+                },
+                "entityId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "additionalData": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "logsV1_GetAllLogs",
+      "tag": "logs",
+      "verb": "GET",
+      "path": "/v1/logs/events",
+      "response_dto": "O$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "playerId": {
+                  "type": "null"
+                },
+                "userId": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "entityName": {
+                  "type": "string"
+                },
+                "entityId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "additionalData": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "logsV1_GetServerLogs",
+      "tag": "logs",
+      "verb": "GET",
+      "path": "/v1/logs/server-logs",
+      "response_dto": "O$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "playerId": {
+                  "type": "null"
+                },
+                "userId": {
+                  "type": "null"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "entityName": {
+                  "type": "string"
+                },
+                "entityId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "additionalData": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "mapsV1_GetAll",
+      "tag": "maps",
+      "verb": "GET",
+      "path": "/v1/maps",
+      "response_dto": "cr$1",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    {
+      "operation_id": "mapsV1_Get",
+      "tag": "maps",
+      "verb": "GET",
+      "path": "/v1/maps/{id}",
+      "response_dto": "Oe$3",
+      "status": 404,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "mapsV1_GetMesh",
+      "tag": "maps",
+      "verb": "GET",
+      "path": "/v1/maps/{id}/mesh",
+      "response_dto": "hr$1",
+      "status": 404,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "mapsV1_GetMeshStatus",
+      "tag": "maps",
+      "verb": "GET",
+      "path": "/v1/maps/{id}/mesh/status",
+      "response_dto": "fr$1",
+      "status": 404,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "mediaWebV1_GetViewerState",
+      "tag": "mediaWeb",
+      "verb": "GET",
+      "path": "/v1/media/state",
+      "response_dto": "Kr$2",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "mediaWebV1_GetComments",
+      "tag": "mediaWeb",
+      "verb": "GET",
+      "path": "/v1/media/{id}/comments",
+      "response_dto": "Wr$2",
+      "status": 404,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "monetizationV1_GetBreakdown",
+      "tag": "monetization",
+      "verb": "GET",
+      "path": "/v1/monetization/breakdown",
+      "response_dto": "mi$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    {
+      "operation_id": "monetizationV1_GetSales",
+      "tag": "monetization",
+      "verb": "GET",
+      "path": "/v1/monetization/sales",
+      "response_dto": "ai$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {}
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "notificationsV1_Get",
+      "tag": "notifications",
+      "verb": "GET",
+      "path": "/v1/notifications",
+      "response_dto": "De$5",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "notificationsV1_GetCount",
+      "tag": "notifications",
+      "verb": "GET",
+      "path": "/v1/notifications/count",
+      "response_dto": null,
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "payoutV1_GetMyPayouts",
+      "tag": "payout",
+      "verb": "GET",
+      "path": "/v1/payout",
+      "response_dto": "Q$6",
+      "status": 400,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "payoutV1_GetEarnings",
+      "tag": "payout",
+      "verb": "GET",
+      "path": "/v1/payout/earnings",
+      "response_dto": "bi$2",
+      "status": 400,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "payoutV1_GetLedger",
+      "tag": "payout",
+      "verb": "GET",
+      "path": "/v1/payout/ledger",
+      "response_dto": "yi$2",
+      "status": 400,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "addonReviewsPlatformV1_GetAll",
+      "tag": "addonReviewsPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/addon-reviews",
+      "response_dto": "ne$4",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "apiKeysPlatformV1_GetAll",
+      "tag": "apiKeysPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/apikeys",
+      "response_dto": "ni$4",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "apiKeysPlatformV1_GetUsage",
+      "tag": "apiKeysPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/apikeys/{id}/usage",
+      "response_dto": "oi$3",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "billingPlatformV1_GetLedger",
+      "tag": "billingPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/billing/ledger",
+      "response_dto": "be$3",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "billingPlatformV1_GetAllPayouts",
+      "tag": "billingPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/billing/payouts",
+      "response_dto": "Q$6",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "entitlementsPlatformV1_GetAll",
+      "tag": "entitlementsPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/entitlements",
+      "response_dto": "_$3",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "mediaPlatformV1_GetAll",
+      "tag": "mediaPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/media",
+      "response_dto": "Er",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "mediaPlatformV1_GetComments",
+      "tag": "mediaPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/media/{id}/comments",
+      "response_dto": "Lr$1",
+      "status": 404,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "playersPlatformV1_GetAll",
+      "tag": "playersPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/players",
+      "response_dto": "Vr",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "playersPlatformV1_GetStats",
+      "tag": "playersPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/players/stats",
+      "response_dto": "Jr$1",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "playersPlatformV1_Lookup",
+      "tag": "playersPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/players/{steamId}",
+      "response_dto": "Ur$1",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "sanctionsPlatformV1_GetRecent",
+      "tag": "sanctionsPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/sanctions",
+      "response_dto": "ui$3",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "tenantsPlatformV1_GetAll",
+      "tag": "tenantsPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/tenants",
+      "response_dto": "Zr$2",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "tenantsPlatformV1_GetStats",
+      "tag": "tenantsPlatform",
+      "verb": "GET",
+      "path": "/v1/platform/tenants/stats",
+      "response_dto": "Yr$1",
+      "status": 403,
+      "content_type": ""
+    },
+    {
+      "operation_id": "playersV1_GetAll",
+      "tag": "players",
+      "verb": "GET",
+      "path": "/v1/players",
+      "response_dto": "Tr",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "rpName": {
+                  "type": "null"
+                },
+                "rankId": {
+                  "type": "null"
+                },
+                "rankName": {
+                  "type": "null"
+                },
+                "rankColor": {
+                  "type": "null"
+                },
+                "rankIds": {
+                  "type": "array",
+                  "items": {}
+                },
+                "balance": {
+                  "type": "integer"
+                },
+                "playTime": {
+                  "type": "integer"
+                },
+                "joined": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "lastSeen": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "playersV1_GetPlayersWithAlts",
+      "tag": "players",
+      "verb": "GET",
+      "path": "/v1/players/alt",
+      "response_dto": "qr",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "matchType": {
+              "type": "integer"
+            },
+            "players": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "rpName": {
+                    "type": "null"
+                  },
+                  "rankId": {
+                    "type": "null"
+                  },
+                  "rankName": {
+                    "type": "null"
+                  },
+                  "rankColor": {
+                    "type": "null"
+                  },
+                  "rankIds": {
+                    "type": "array",
+                    "items": {}
+                  },
+                  "balance": {
+                    "type": "integer"
+                  },
+                  "playTime": {
+                    "type": "integer"
+                  },
+                  "joined": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "lastSeen": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "playersV1_Get",
+      "tag": "players",
+      "verb": "GET",
+      "path": "/v1/players/{id}",
+      "response_dto": "Br$1",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "avatarUrl": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "null"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "sanctions": {
+            "type": "array",
+            "items": {}
+          },
+          "currentServers": {
+            "type": "array",
+            "items": {}
+          },
+          "ranks": {
+            "type": "array",
+            "items": {}
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rpName": {
+            "type": "null"
+          },
+          "rankId": {
+            "type": "null"
+          },
+          "rankName": {
+            "type": "null"
+          },
+          "rankColor": {
+            "type": "null"
+          },
+          "rankIds": {
+            "type": "array",
+            "items": {}
+          },
+          "balance": {
+            "type": "integer"
+          },
+          "playTime": {
+            "type": "integer"
+          },
+          "joined": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastSeen": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "assetsV1_List",
+      "tag": "assets",
+      "verb": "GET",
+      "path": "/v1/polysta/assets",
+      "response_dto": "Ne$3",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "assetsV1_Get",
+      "tag": "assets",
+      "verb": "GET",
+      "path": "/v1/polysta/assets/{id}",
+      "response_dto": "V$6",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "assetRevisionsV1_List",
+      "tag": "assetRevisions",
+      "verb": "GET",
+      "path": "/v1/polysta/assets/{id}/revisions",
+      "response_dto": "k$3",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "assetRevisionsV1_Get",
+      "tag": "assetRevisions",
+      "verb": "GET",
+      "path": "/v1/polysta/assets/{id}/revisions/{number}",
+      "response_dto": "Pe$3",
+      "status": null,
+      "skipped": "unresolved path params: number"
+    },
+    {
+      "operation_id": "assetsV1_Usage",
+      "tag": "assets",
+      "verb": "GET",
+      "path": "/v1/polysta/assets/{id}/usage",
+      "response_dto": "Lt$6",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "gamesV1_List",
+      "tag": "games",
+      "verb": "GET",
+      "path": "/v1/polysta/games",
+      "response_dto": "Ot$8",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "gamesV1_Get",
+      "tag": "games",
+      "verb": "GET",
+      "path": "/v1/polysta/games/{id}",
+      "response_dto": "Ut$6",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "gameDependenciesV1_List",
+      "tag": "gameDependencies",
+      "verb": "GET",
+      "path": "/v1/polysta/games/{id}/dependencies",
+      "response_dto": "q$8",
+      "status": 401,
+      "content_type": ""
+    },
+    {
+      "operation_id": "gamesV1_GetSource",
+      "tag": "games",
+      "verb": "GET",
+      "path": "/v1/polysta/games/{id}/versions/{number}/source",
+      "response_dto": "xt$6",
+      "status": null,
+      "skipped": "unresolved path params: number"
+    },
+    {
+      "operation_id": "productsV1_GetAll",
+      "tag": "products",
+      "verb": "GET",
+      "path": "/v1/products",
+      "response_dto": "R$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    {
+      "operation_id": "publicV1_GetAnnouncements",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/announcements",
+      "response_dto": null,
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "string"
+      }
+    },
+    {
+      "operation_id": "publicV1_GetTopBalances",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/balances/top",
+      "response_dto": "x$4",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    {
+      "operation_id": "publicChangelogV1_GetChangelog",
+      "tag": "publicChangelog",
+      "verb": "GET",
+      "path": "/v1/public/changelog",
+      "response_dto": "ze$5",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "project": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "integer"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "category": {
+                        "type": "integer"
+                      },
+                      "areas": {
+                        "type": "integer"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "sortOrder": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "publishedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "isNew": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicV1_RedirectToCheckout",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/checkout",
+      "response_dto": null,
+      "status": 400,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "errors": {
+            "type": "object",
+            "properties": {
+              "tenant": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "returnUrl": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicV1_GetDefaultGameMode",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/gamemode/default",
+      "response_dto": "ie$3",
+      "status": 403,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicV1_GetLandingData",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/landing",
+      "response_dto": "wr$1",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "totalServers": {
+            "type": "integer"
+          },
+          "tenants": {
+            "type": "integer"
+          },
+          "uniquePlayers": {
+            "type": "integer"
+          },
+          "currentPlayers": {
+            "type": "integer"
+          },
+          "totalHoursPlayed": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicV1_GetLeaderboard",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/leaderboard",
+      "response_dto": "Ar$1",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    {
+      "operation_id": "publicV1_GetPublicAddons",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/market/addons",
+      "response_dto": "Ir",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "identifier": {
+                  "type": "string"
+                },
+                "networkIdentifier": {
+                  "type": "string"
+                },
+                "networkName": {
+                  "type": "string"
+                },
+                "isOwnedByCallingNetwork": {
+                  "type": "boolean"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "integer"
+                },
+                "usageCount": {
+                  "type": "integer"
+                },
+                "thumbnailUrl": {
+                  "type": "string"
+                },
+                "about": {
+                  "type": "string"
+                },
+                "sboxIdentifier": {
+                  "type": "string"
+                },
+                "videoUrl": {
+                  "type": "string"
+                },
+                "screenshotUrls": {
+                  "type": "array",
+                  "items": {}
+                },
+                "latestRevision": {
+                  "type": "null"
+                },
+                "reviewSummary": {
+                  "type": "object",
+                  "properties": {
+                    "averageRating": {
+                      "type": "integer"
+                    },
+                    "reviewCount": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "lastModified": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicV1_GetPublicAddon",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/market/addons/{networkIdentifier}/{addonIdentifier}",
+      "response_dto": "Ue$4",
+      "status": 404,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicV1_GetPublicAddonReviews",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/market/addons/{networkIdentifier}/{addonIdentifier}/reviews",
+      "response_dto": "ne$4",
+      "status": 404,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicV1_GetPublicNetwork",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/market/networks/{identifier}",
+      "response_dto": "kr",
+      "status": 404,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicV1_GetPublicProducts",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/market/networks/{networkIdentifier}/products",
+      "response_dto": "R$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    {
+      "operation_id": "publicV1_GetMediaFeed",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/media",
+      "response_dto": "yr$1",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "authorSteamId": {
+                  "type": "string"
+                },
+                "authorName": {
+                  "type": "string"
+                },
+                "networkId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "networkName": {
+                  "type": "string"
+                },
+                "caption": {
+                  "type": "string"
+                },
+                "mediaUrl": {
+                  "type": "string"
+                },
+                "contentType": {
+                  "type": "string"
+                },
+                "durationSeconds": {
+                  "type": "null"
+                },
+                "publishedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "upvotes": {
+                  "type": "integer"
+                },
+                "commentCount": {
+                  "type": "integer"
+                },
+                "comments": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicV1_GetMotdData",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/motd/{serverId}",
+      "response_dto": "vr",
+      "status": 404,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicV1_GetPlayerCount",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/players/count",
+      "response_dto": null,
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "integer"
+      }
+    },
+    {
+      "operation_id": "publicV1_GetTopPlaytime",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/playtime/top",
+      "response_dto": "x$4",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "null"
+      }
+    },
+    {
+      "operation_id": "publicAssetsV1_List",
+      "tag": "publicAssets",
+      "verb": "GET",
+      "path": "/v1/public/polysta/assets",
+      "response_dto": "Ne$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "ownerId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "null"
+                },
+                "kind": {
+                  "type": "integer"
+                },
+                "fileName": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {}
+                },
+                "visibility": {
+                  "type": "integer"
+                },
+                "downloadCount": {
+                  "type": "integer"
+                },
+                "latest": {
+                  "type": "object",
+                  "properties": {
+                    "assetId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "number": {
+                      "type": "integer"
+                    },
+                    "hash": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer"
+                    },
+                    "fileUrl": {
+                      "type": "string"
+                    },
+                    "previewUrl": {
+                      "type": "string"
+                    },
+                    "bounds": {
+                      "type": "object",
+                      "properties": {
+                        "min": {
+                          "type": "array",
+                          "items": {
+                            "type": "\u2026"
+                          }
+                        },
+                        "max": {
+                          "type": "array",
+                          "items": {
+                            "type": "\u2026"
+                          }
+                        }
+                      }
+                    },
+                    "import": {
+                      "type": "null"
+                    },
+                    "requires": {
+                      "type": "object",
+                      "properties": {
+                        "runtime": {
+                          "type": "integer"
+                        },
+                        "scriptApi": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "notes": {
+                      "type": "null"
+                    },
+                    "manifestUrl": {
+                      "type": "string"
+                    },
+                    "created": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "createdBy": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "lastModified": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicAssetsV1_Get",
+      "tag": "publicAssets",
+      "verb": "GET",
+      "path": "/v1/public/polysta/assets/{id}",
+      "response_dto": "V$6",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "null"
+          },
+          "kind": {
+            "type": "integer"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {}
+          },
+          "visibility": {
+            "type": "integer"
+          },
+          "downloadCount": {
+            "type": "integer"
+          },
+          "latest": {
+            "type": "object",
+            "properties": {
+              "assetId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "number": {
+                "type": "integer"
+              },
+              "hash": {
+                "type": "string"
+              },
+              "size": {
+                "type": "integer"
+              },
+              "fileUrl": {
+                "type": "string"
+              },
+              "previewUrl": {
+                "type": "string"
+              },
+              "bounds": {
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "max": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "import": {
+                "type": "null"
+              },
+              "requires": {
+                "type": "object",
+                "properties": {
+                  "runtime": {
+                    "type": "integer"
+                  },
+                  "scriptApi": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "notes": {
+                "type": "null"
+              },
+              "manifestUrl": {
+                "type": "string"
+              },
+              "created": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "createdBy": {
+                "type": "string"
+              }
+            }
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastModified": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicAssetsV1_Revisions",
+      "tag": "publicAssets",
+      "verb": "GET",
+      "path": "/v1/public/polysta/assets/{id}/revisions",
+      "response_dto": "k$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "number": {
+              "type": "integer"
+            },
+            "hash": {
+              "type": "string"
+            },
+            "size": {
+              "type": "integer"
+            },
+            "fileUrl": {
+              "type": "string"
+            },
+            "previewUrl": {
+              "type": "string"
+            },
+            "bounds": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "max": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "import": {
+              "type": "null"
+            },
+            "requires": {
+              "type": "object",
+              "properties": {
+                "runtime": {
+                  "type": "integer"
+                },
+                "scriptApi": {
+                  "type": "integer"
+                }
+              }
+            },
+            "notes": {
+              "type": "null"
+            },
+            "manifestUrl": {
+              "type": "string"
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdBy": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicAssetsV1_Revision",
+      "tag": "publicAssets",
+      "verb": "GET",
+      "path": "/v1/public/polysta/assets/{id}/revisions/{number}",
+      "response_dto": "Pe$3",
+      "status": null,
+      "skipped": "unresolved path params: number"
+    },
+    {
+      "operation_id": "publicGamesV1_Discover",
+      "tag": "publicGames",
+      "verb": "GET",
+      "path": "/v1/public/polysta/games",
+      "response_dto": "jt$7",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "null"
+                },
+                "thumbnailUrl": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {}
+                },
+                "playCount": {
+                  "type": "integer"
+                },
+                "published": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicGamesV1_Tags",
+      "tag": "publicGames",
+      "verb": "GET",
+      "path": "/v1/public/polysta/games/tags",
+      "response_dto": "Jt$4",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    {
+      "operation_id": "publicGamesV1_Get",
+      "tag": "publicGames",
+      "verb": "GET",
+      "path": "/v1/public/polysta/games/{slug}",
+      "response_dto": "Vt$5",
+      "status": null,
+      "skipped": "unresolved path params: slug"
+    },
+    {
+      "operation_id": "publicV1_GetRuleset",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/ruleset",
+      "response_dto": "E$5",
+      "status": 404,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicV1_GetServers",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/servers",
+      "response_dto": "Sr$1",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "network": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "gameMode": {
+              "type": "string"
+            },
+            "ruleset": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "playerCount": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "publicV1_GetTopStreak",
+      "tag": "public",
+      "verb": "GET",
+      "path": "/v1/public/streaks/top",
+      "response_dto": "x$4",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "null"
+      }
+    },
+    {
+      "operation_id": "publicChangelogV1_GetLatestVersion",
+      "tag": "publicChangelog",
+      "verb": "GET",
+      "path": "/v1/public/version",
+      "response_dto": null,
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "string"
+      }
+    },
+    {
+      "operation_id": "ranksV1_GetAll",
+      "tag": "ranks",
+      "verb": "GET",
+      "path": "/v1/ranks",
+      "response_dto": "F$5",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "name": {
+              "type": "string"
+            },
+            "color": {
+              "type": "integer"
+            },
+            "order": {
+              "type": "integer"
+            },
+            "isDefault": {
+              "type": "boolean"
+            },
+            "permissions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "inheritsFromId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "flags": {
+              "type": "integer"
+            },
+            "serverIds": {
+              "type": "array",
+              "items": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "ranksV1_GetPermissions",
+      "tag": "ranks",
+      "verb": "GET",
+      "path": "/v1/ranks/permissions",
+      "response_dto": "Xr$1",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "identifier": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string"
+            },
+            "isAddonPermission": {
+              "type": "boolean"
+            },
+            "addonName": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "ranksV1_Get",
+      "tag": "ranks",
+      "verb": "GET",
+      "path": "/v1/ranks/{id}",
+      "response_dto": "F$5",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "color": {
+            "type": "integer"
+          },
+          "order": {
+            "type": "integer"
+          },
+          "isDefault": {
+            "type": "boolean"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inheritsFromId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "flags": {
+            "type": "integer"
+          },
+          "serverIds": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "rulesetsV1_GetAll",
+      "tag": "rulesets",
+      "verb": "GET",
+      "path": "/v1/rulesets",
+      "response_dto": "E$5",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "lastModified": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "rulesetsV1_Get",
+      "tag": "rulesets",
+      "verb": "GET",
+      "path": "/v1/rulesets/{id}",
+      "response_dto": "E$5",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastModified": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "sanctionsV1_GetAll",
+      "tag": "sanctions",
+      "verb": "GET",
+      "path": "/v1/sanctions",
+      "response_dto": "ci$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "playerId": {
+                  "type": "string"
+                },
+                "created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "type": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "isGlobal": {
+                  "type": "boolean"
+                },
+                "state": {
+                  "type": "integer"
+                },
+                "flags": {
+                  "type": "integer"
+                },
+                "duration": {
+                  "type": "null"
+                },
+                "servedMinutes": {
+                  "type": "integer"
+                },
+                "createdBy": {
+                  "type": "null"
+                },
+                "lastModified": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "serversV1_GetAll",
+      "tag": "servers",
+      "verb": "GET",
+      "path": "/v1/servers",
+      "response_dto": "Ht$7",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "players": {
+              "type": "array",
+              "items": {}
+            },
+            "maxConcurrentPlayers": {
+              "type": "integer"
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "uptime": {
+              "type": "string"
+            },
+            "lastPulse": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "hostStats": {
+              "type": "object",
+              "properties": {
+                "outBytesPerSecond": {
+                  "type": "integer"
+                },
+                "inBytesPerSecond": {
+                  "type": "integer"
+                },
+                "fps": {
+                  "type": "integer"
+                },
+                "avg30SecFps": {
+                  "type": "integer"
+                },
+                "min30SecFps": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "serversV1_Get",
+      "tag": "servers",
+      "verb": "GET",
+      "path": "/v1/servers/{id}",
+      "response_dto": "je$3",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "players": {
+            "type": "array",
+            "items": {}
+          },
+          "uniquePlayers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "onlinePlayers": {
+            "type": "array",
+            "items": {}
+          },
+          "maxConcurrentPlayers": {
+            "type": "integer"
+          },
+          "maxPlayers": {
+            "type": "integer"
+          },
+          "mapId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rulesetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gameModeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "whitelistRankIds": {
+            "type": "array",
+            "items": {}
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "uptime": {
+            "type": "string"
+          },
+          "lastPulse": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "autoRestartUtcMinutes": {
+            "type": "null"
+          },
+          "hostStats": {
+            "type": "object",
+            "properties": {
+              "outBytesPerSecond": {
+                "type": "integer"
+              },
+              "inBytesPerSecond": {
+                "type": "integer"
+              },
+              "fps": {
+                "type": "integer"
+              },
+              "avg30SecFps": {
+                "type": "integer"
+              },
+              "min30SecFps": {
+                "type": "integer"
+              }
+            }
+          },
+          "latestSnapshotTimestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "inheritedConfig": {
+            "type": "string"
+          },
+          "configManifest": {
+            "type": "object",
+            "properties": {
+              "configIdentifier": {
+                "type": "integer"
+              },
+              "defaultConfig": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "null"
+                    },
+                    "group": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "nullable": {
+                      "type": "boolean"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "step": {
+                      "type": "number"
+                    },
+                    "options": {
+                      "type": "null"
+                    },
+                    "item": {
+                      "type": "null"
+                    },
+                    "fields": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "overrideConfig": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "serversV1_GetSnapshot",
+      "tag": "servers",
+      "verb": "GET",
+      "path": "/v1/servers/{id}/snapshot",
+      "response_dto": null,
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "string"
+      }
+    },
+    {
+      "operation_id": "serversV1_GenerateToken",
+      "tag": "servers",
+      "verb": "GET",
+      "path": "/v1/servers/{id}/token",
+      "response_dto": null,
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "string"
+      }
+    },
+    {
+      "operation_id": "serversV1_GetWorld",
+      "tag": "servers",
+      "verb": "GET",
+      "path": "/v1/servers/{id}/world",
+      "response_dto": "Xt$5",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "serverName": {
+            "type": "string"
+          },
+          "sample": {
+            "type": "null"
+          },
+          "mapBounds": {
+            "type": "null"
+          },
+          "mapId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mapMeshUpdated": {
+            "type": "null"
+          },
+          "canExportMap": {
+            "type": "boolean"
+          },
+          "mapExportPending": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "settingsV1_Get",
+      "tag": "settings",
+      "verb": "GET",
+      "path": "/v1/settings/network",
+      "response_dto": "W$4",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "tenantName": {
+            "type": "string"
+          },
+          "tenantIdentifier": {
+            "type": "string"
+          },
+          "canChangeIdentifier": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "null"
+          },
+          "thumbnailUrl": {
+            "type": "null"
+          },
+          "discordInviteCode": {
+            "type": "null"
+          },
+          "discordModLogWebhookUrl": {
+            "type": "null"
+          },
+          "discordMediaWebhookUrl": {
+            "type": "null"
+          },
+          "discordLogWebhookUrl": {
+            "type": "null"
+          },
+          "allowedReturnUrlHosts": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "storeV1_List",
+      "tag": "store",
+      "verb": "GET",
+      "path": "/v1/store",
+      "response_dto": "xe$2",
+      "status": 200,
+      "content_type": "application/json",
+      "shape": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            },
+            "expiresAt": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation_id": "storeV1_Get",
+      "tag": "store",
+      "verb": "GET",
+      "path": "/v1/store/{key}",
+      "response_dto": "xe$2",
+      "status": 404,
+      "content_type": "application/problem+json",
+      "shape": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

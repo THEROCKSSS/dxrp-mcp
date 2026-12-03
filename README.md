@@ -1,3 +1,74 @@
-# dxrp-mcp
+# DXRP MCP server
 
-DXRP MCP server - typed API client, OpenAPI reference and MCP tools for the DXRP network
+An MCP server that lets an AI agent drive the DXRP network API — read players,
+servers, ranks, factions, sanctions, items, maps and audit logs, and (with the
+right scopes) act on them.
+
+This repository is built in three layers, in this order:
+
+| Layer | What it is | Where |
+|---|---|---|
+| 1. API reference | Every endpoint, verb, parameter and response DTO, extracted from the portal's own generated client and verified against the live API | [`docs/api/`](docs/api/README.md), [`spec/openapi.yaml`](spec/openapi.yaml) |
+| 2. Typed client | One typed function per operation, scope-aware, rate-limit-aware | `src/client/` (planned) |
+| 3. MCP server | Tools, resources and prompts an agent can call | `src/mcp/` (planned) |
+
+The API reference comes first because everything else consumes it: the MCP
+tools, the Discord bot, and any future admin tooling all read the same
+generated contract.
+
+## Why the docs exist at all
+
+The public docs at <https://dxrp.net/docs/api/api-documentation> cover
+authentication and scopes but state, in their own words, that *"the full
+endpoint schema isn't documented yet"*. The DXRP portal is an Angular app that
+ships an NSwag-generated TypeScript client — one method per API operation — so
+the complete surface is recoverable, and this repo recovers it:
+
+| Number | Meaning |
+|---|---|
+| 333 | operations (verb + path pairs) |
+| 263 | distinct paths |
+| 321 | response DTOs with their field lists |
+| 230 | operations with a known response DTO |
+
+`tools/extract_from_portal.py` regenerates the inventory whenever the portal
+ships a new bundle; `tools/probe_api.py` re-verifies it against the live API.
+
+## Quick start
+
+```bash
+# regenerate the inventory from the live portal bundle (no credentials needed)
+python tools/extract_from_portal.py --out spec/inventory.json
+
+# probe the live API (needs a key; see docs/api/authentication.md)
+export DXRP_API_KEY=...   # never commit this
+export DXRP_TENANT=...
+python tools/probe_api.py --inventory spec/inventory.json --out spec/probes.json
+
+# render spec/openapi.yaml and docs/api/endpoints/*.md
+python tools/build_docs.py
+
+# fail if any hand-written doc names a route the API does not have
+python tools/check_docs.py
+```
+
+## Layout
+
+```
+docs/api/          the API reference (overview, auth, scopes, errors, endpoints)
+docs/plan/         the MCP server and Discord bot designs
+spec/              generated inventory, probes and OpenAPI document
+tools/             extractor, prober and documentation generator
+```
+
+## Credentials
+
+Nothing in this repository needs a credential to read the API *surface* — the
+bundle is public. Only `tools/probe_api.py` needs a key, and it reads
+`DXRP_API_KEY` / `DXRP_TENANT` from the environment. Keys are never written to
+the repo, a commit, or an issue.
+
+## Status
+
+Documentation layer: generated and live-verified. Client and MCP layers: see
+[ROADMAP.md](ROADMAP.md).
