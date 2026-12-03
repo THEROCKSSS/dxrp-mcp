@@ -1,0 +1,36 @@
+"""The release manifest must track the code version and entry point."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from dxrp_mcp._version import __version__
+
+MANIFEST = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
+
+
+def test_name_is_reverse_dns():
+    assert re.fullmatch(r"[a-z0-9][a-z0-9.-]*/[a-z0-9][a-z0-9._-]*", MANIFEST["name"])
+    assert MANIFEST["name"].count("/") == 1
+
+
+def test_version_tracks_the_package():
+    assert MANIFEST["version"] == __version__
+    assert MANIFEST["packages"][0]["version"] == __version__
+
+
+def test_package_is_pypi_stdio_with_required_env():
+    package = MANIFEST["packages"][0]
+    assert package["registryType"] == "pypi"
+    assert package["identifier"] == "dxrp-mcp"
+    assert package["transport"] == {"type": "stdio"}
+    env = {item["name"]: item for item in package["environmentVariables"]}
+    assert set(env) == {"DXRP_API_KEY", "DXRP_TENANT"}
+    assert env["DXRP_API_KEY"]["isSecret"] is True
+    assert env["DXRP_TENANT"]["isRequired"] is True

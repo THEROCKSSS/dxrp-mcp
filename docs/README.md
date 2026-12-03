@@ -9,8 +9,12 @@
 | [`tools/index.html`](tools/index.html) | human | Browsable tool catalog |
 | [`map/index.html`](map/index.html) | human | Searchable, filterable map of all 333 tools |
 | [`install/README.md`](install/README.md) | human | Install in a generic client, Claude Desktop, Codex, Hermes |
+| [`install/vscode.md`](install/vscode.md) | human | VS Code `mcp.json` with secret inputs |
+| [`install/cursor.md`](install/cursor.md) | human | Cursor `mcp.json` |
+| [`integrations/dxrp.md`](integrations/dxrp.md) | human | Community-tool note, verification steps, outreach draft |
 | [`../ARCHITECTURE.md`](../ARCHITECTURE.md) | agent | Layers, request path, protocol, packaging |
 | [`../SECURITY.md`](../SECURITY.md) | human | Threat model and reporting |
 | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | agent | Setup, generated files, PR rules |
 | `../AGENTS.md` | agent | Repository map and invariants (pending approval, not yet in the repo) |
 | [`../CHANGELOG.md`](../CHANGELOG.md) | human | Release history |
+| [`../server.json`](../server.json) | machine | MCP Registry manifest (current version) |

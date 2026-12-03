@@ -120,7 +120,9 @@ protocol 2026-07-28, stdio + Streamable HTTP and the wheel are implemented and
 verified. CI is committed but its runner is offline. Remaining: public release
 (PyPI / MCP Registry, Owen's gate), `AGENTS.md` / `CLAUDE.md`, and the `v1.0.0`
 tag. See [`ROADMAP.md`](ROADMAP.md), [`ARCHITECTURE.md`](ARCHITECTURE.md),
-[`SECURITY.md`](SECURITY.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
+[`SECURITY.md`](SECURITY.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md). The DXRP
+recognition pack and outreach draft are in
+[`docs/integrations/dxrp.md`](docs/integrations/dxrp.md).
 
 ## Tool catalog
 

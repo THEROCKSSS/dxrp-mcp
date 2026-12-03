@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.therocksss/dxrp-mcp",
+  "title": "DXRP MCP",
+  "description": "MCP server for the DXRP network API: 333 operations, read-only by default.",
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "dxrp-mcp",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "DXRP_API_KEY",
+          "description": "DXRP API key from the portal (Network -> API Keys).",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "DXRP_TENANT",
+          "description": "Tenant UUID: the prefix of roles[0] from GET /v1/identity/me.",
+          "isRequired": true,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

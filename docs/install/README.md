@@ -33,6 +33,8 @@ tools; each write still needs `confirm=true`.
 - [Claude Desktop](claude-desktop.md)
 - [Codex CLI](codex.md)
 - [Hermes](hermes.md)
+- [VS Code](vscode.md)
+- [Cursor](cursor.md)
 
 For Streamable HTTP instead of stdio:
 
