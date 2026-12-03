@@ -28,31 +28,41 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 class Server:
-    def __init__(self, client: Client | None = None, read_only: bool = False):
+    def __init__(
+        self,
+        client: Client | None = None,
+        read_only: bool = False,
+        include_session_only: bool = False,
+        allow_unverified_scopes: bool = False,
+        offline: bool = False,
+    ):
         self.catalog = Catalog()
         self.client = client
-        if self.client is None:
-            try:
-                self.client = Client()
-            except SystemExit:
-                # No credentials: still list the catalog so a client can discover
-                # the tools, but refuse to execute until a key is configured.
-                self.client = None
+        if self.client is None and not offline:
+            # A serving process must authenticate. Offline mode exists for
+            # --list-tools, which answers the catalog without any credentials.
+            self.client = Client()
         self.read_only = read_only
         self.granted = self._fetch_scopes() if self.client else None
-        self.visible = self.catalog.visible(self.granted, read_only=read_only)
+        self.visible = self.catalog.visible(
+            self.granted,
+            read_only=read_only,
+            include_session_only=include_session_only,
+            allow_unverified_scopes=allow_unverified_scopes,
+        )
 
     # -- identity -------------------------------------------------------
 
-    def _fetch_scopes(self) -> set[str] | None:
-        """Scopes this key can use, or None when the API does not report them."""
-        try:
-            me = ops.identity_me(self.client)  # type: ignore[arg-type]
-        except Exception:
-            return None
+    def _fetch_scopes(self) -> set[str]:
+        """Scopes this key can use. A live server never falls back to no gating."""
+        me = ops.identity_get_me(self.client)  # type: ignore[arg-type]
         perms = (me or {}).get("tenantPermissions") or {}
-        keys = set(perms) if isinstance(perms, dict) else set()
-        return keys or None
+        if not isinstance(perms, dict):
+            raise TypeError(
+                "GET /v1/identity/me did not report tenantPermissions; refusing to list "
+                "tools without a scope set"
+            )
+        return set(perms)
 
     # -- jsonrpc --------------------------------------------------------
 
@@ -113,7 +123,7 @@ class Server:
         is_write = tool["access"] != "read"
         confirm = bool(args.pop("confirm", False))
         dry_run = bool(args.pop("dry_run", False))
-        if is_write and not confirm:
+        if is_write and not (confirm or dry_run):
             return self._ok(
                 mid,
                 self._text(
@@ -173,6 +183,12 @@ class Server:
                 "mimeType": "application/json",
             },
             {
+                "uri": "dxrp://openapi",
+                "name": "OpenAPI document",
+                "description": "The full DXRP OpenAPI 3.1 contract (YAML)",
+                "mimeType": "application/yaml",
+            },
+            {
                 "uri": "dxrp://players/online",
                 "name": "Players online",
                 "description": "Live roster of online players",
@@ -191,17 +207,23 @@ class Server:
         try:
             if uri == "dxrp://catalog":
                 body = (ROOT / "spec" / "tools.json").read_text(encoding="utf-8")
+                mime = "application/json"
+            elif uri == "dxrp://openapi":
+                body = (ROOT / "spec" / "openapi.yaml").read_text(encoding="utf-8")
+                mime = "application/yaml"
             elif uri == "dxrp://players/online":
                 body = json.dumps(
                     ops.players_get_all(self.client, online_only=True, page_size=50), indent=2
                 )
+                mime = "application/json"
             elif uri == "dxrp://servers":
                 body = json.dumps(ops.servers_get_all(self.client), indent=2)
+                mime = "application/json"
             else:
                 return self._err(mid, -32602, f"Unknown resource: {uri}")
         except Exception as e:  # noqa: BLE001
             return self._err(mid, -32000, f"{type(e).__name__}: {e}")
-        return self._ok(mid, {"contents": [{"uri": uri, "mimeType": "application/json", "text": body}]})
+        return self._ok(mid, {"contents": [{"uri": uri, "mimeType": mime, "text": body}]})
 
     # -- prompts --------------------------------------------------------
 
@@ -270,11 +292,19 @@ def _render(payload: Any) -> str:
     return json.dumps(payload, indent=2, ensure_ascii=False)
 
 
-def serve(read_only: bool = False) -> int:
+def serve(
+    read_only: bool = False,
+    include_session_only: bool = False,
+    allow_unverified_scopes: bool = False,
+) -> int:
     """Read newline-delimited JSON-RPC from stdin, write responses to stdout."""
     try:
-        server = Server(read_only=read_only)
-    except SystemExit as e:
+        server = Server(
+            read_only=read_only,
+            include_session_only=include_session_only,
+            allow_unverified_scopes=allow_unverified_scopes,
+        )
+    except (RuntimeError, TypeError) as e:
         print(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32000, "message": str(e)}}))
         print(str(e), file=sys.stderr)
         return 2

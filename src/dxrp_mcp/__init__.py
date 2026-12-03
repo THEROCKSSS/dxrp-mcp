@@ -5,5 +5,5 @@ from __future__ import annotations
 from .catalog import Catalog
 from .server import VERSION, Server, serve
 
-__all__ = ["Catalog", "Server", "serve", "VERSION"]
+__all__ = ["VERSION", "Catalog", "Server", "serve"]
 __version__ = VERSION

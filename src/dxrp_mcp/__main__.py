@@ -17,13 +17,20 @@ from .server import VERSION, Server, serve
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="dxrp_mcp")
     ap.add_argument("--read-only", action="store_true", help="expose only GET tools")
+    ap.add_argument("--include-session-only", action="store_true", help="also list operations that need a portal session cookie")
+    ap.add_argument("--allow-unverified-scopes", action="store_true", help="also list writes whose scope the public table does not name")
     ap.add_argument("--list-tools", action="store_true", help="print the tool list as JSON and exit")
     ap.add_argument("--group", help="with --list-tools, filter to one group slug")
     args = ap.parse_args(argv)
 
     if args.list_tools:
-        server = Server()
-        tools = [server.catalog.describe(t) for t in server.visible]
+        server = Server(offline=True, read_only=args.read_only)
+        tools = [server.catalog.describe(t) for t in server.catalog.visible(
+            None,
+            read_only=args.read_only,
+            include_session_only=args.include_session_only,
+            allow_unverified_scopes=args.allow_unverified_scopes,
+        )]
         if args.group:
             tools = [
                 t
@@ -46,7 +53,11 @@ def main(argv: list[str] | None = None) -> int:
         print()
         return 0
 
-    return serve(read_only=args.read_only)
+    return serve(
+        read_only=args.read_only,
+        include_session_only=args.include_session_only,
+        allow_unverified_scopes=args.allow_unverified_scopes,
+    )
 
 
 if __name__ == "__main__":

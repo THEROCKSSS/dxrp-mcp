@@ -51,11 +51,30 @@ class Catalog:
     def get(self, name: str) -> dict | None:
         return self._by_name.get(name)
 
-    def visible(self, granted_scopes: set[str] | None, read_only: bool = False) -> list[dict]:
-        """Tools this key may use. `None` means "no gating" (offline/list mode)."""
+    def visible(
+        self,
+        granted_scopes: set[str] | None,
+        read_only: bool = False,
+        include_session_only: bool = False,
+        allow_unverified_scopes: bool = False,
+    ) -> list[dict]:
+        """Tools this key may use.
+
+        `granted_scopes=None` means "offline catalog mode" (no gating). A live
+        server always passes a real set, so an API that reports no permissions
+        cannot silently turn gating off.
+        """
         out = []
         for tool in self.all():
             if read_only and tool["access"] != READ_ONLY:
+                continue
+            if tool.get("session_only") and not include_session_only:
+                continue
+            if (
+                tool["access"] != READ_ONLY
+                and tool["scope"] is None
+                and not allow_unverified_scopes
+            ):
                 continue
             if granted_scopes is not None and tool["scope"] and tool["scope"] not in granted_scopes:
                 continue
@@ -99,7 +118,12 @@ class Catalog:
 
     def describe(self, tool: dict) -> dict:
         verb = tool["verb"]
-        scope = tool["scope"] or "public (no auth)"
+        if tool["scope"] is None:
+            scope = "unverified (not listed by default)"
+        elif tool["scope"] == "":
+            scope = "public (no auth)"
+        else:
+            scope = tool["scope"]
         return {
             "name": tool["name"],
             "description": (
