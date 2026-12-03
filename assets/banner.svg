@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="DXRP MCP — one tool per API operation">
+<defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#161b22"/></pattern><style>.mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }.ttl { font-size: 15px; font-weight: 700; fill: #58a6ff; letter-spacing: 2.4px; }.h1 { font-size: 46px; font-weight: 700; fill: #e6edf3; letter-spacing: -0.5px; }.sub { font-size: 15px; fill: #8b949e; }.num { font-size: 34px; font-weight: 700; fill: #e6edf3; }.lbl { font-size: 12.5px; fill: #8b949e; letter-spacing: 0.3px; }.row { font-size: 14px; fill: #e6edf3; }.cnt { font-size: 14px; font-weight: 700; fill: #58a6ff; }</style></defs>
+<rect width="1200" height="320" fill="#0d1117"/>
+<rect width="1200" height="320" fill="url(#dots)" opacity="0.55"/>
+<line x1="0" y1="4" x2="1200" y2="4" stroke="#58a6ff" stroke-width="3" opacity="0.85"/>
+<circle cx="1085" cy="92" r="120" fill="none" stroke="#203856" stroke-width="2"/>
+<circle cx="1085" cy="92" r="86" fill="none" stroke="#1f6feb" stroke-dasharray="3 9"/>
+<text class="mono ttl" x="64" y="66">DXRP · MCP SERVER</text>
+<text class="mono h1" x="62" y="124">Every API operation, one tool.</text>
+<text class="mono sub" x="64" y="158">Generated from the portal's own client bundle — no endpoint is hand-written.</text>
+<text class="mono num" x="64" y="238">333</text>
+<text class="mono lbl" x="64" y="262">TOOLS</text>
+<text class="mono num" x="274" y="238">10</text>
+<text class="mono lbl" x="274" y="262">GROUPS</text>
+<text class="mono num" x="484" y="238">154</text>
+<text class="mono lbl" x="484" y="262">READ</text>
+<text class="mono num" x="694" y="238">179</text>
+<text class="mono lbl" x="694" y="262">WRITE</text>
+<text class="mono num" x="904" y="238">74</text>
+<text class="mono lbl" x="904" y="262">VERIFIED LIVE</text>
+<line x1="64" y1="284" x2="1136" y2="284" stroke="#30363d" stroke-width="1"/>
+<text class="mono lbl" x="64" y="304">api.dxrp.net/v1 · X-Api-Key + x-tenant · 10 req / 10 s · writes behind confirm</text>
+</svg>
