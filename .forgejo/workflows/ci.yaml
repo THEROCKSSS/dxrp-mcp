@@ -1,0 +1,73 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install uv (pinned)
+        run: |
+          python -m pip install --user "uv==0.12.1"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Sync (locked)
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Tests (offline)
+        run: uv run pytest
+
+      - name: Generated client is current
+        run: uv run python tools/gen_client.py --check
+
+      - name: Generated SVGs are current
+        run: uv run python tools/build_svgs.py --check
+
+      - name: Generated diagrams are current
+        run: uv run python tools/build_diagrams.py --check
+
+      - name: Package data is current
+        run: uv run python tools/sync_package_data.py --check
+
+      - name: Build wheel and sdist
+        run: uv build
+
+      - name: Install the wheel in a clean venv and smoke it
+        run: |
+          uv venv /tmp/verify
+          uv pip install --python /tmp/verify/bin/python dist/*.whl
+          uv run python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          spec = json.loads(Path("spec/tools.json").read_text(encoding="utf-8"))
+          expected = sum(
+              1
+              for group in spec["groups"]
+              for tool in group["tools"]
+              if tool["access"] == "read" and not tool.get("session_only")
+          )
+          out = subprocess.run(
+              ["/tmp/verify/bin/dxrp-mcp", "--list-tools"],
+              cwd="/tmp",
+              check=True,
+              text=True,
+              capture_output=True,
+          )
+          body = json.loads(out.stdout)
+          assert body["read_only"] is True, body["read_only"]
+          assert body["count"] == expected, (body["count"], expected)
+          print(
+              f"wheel smoke: {body['count']} read-only tools "
+              f"from {body['version']}, expected {expected}"
+          )
+          PY

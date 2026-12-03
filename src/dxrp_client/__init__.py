@@ -10,8 +10,8 @@
 
 from __future__ import annotations
 
-from ._http import BASE_URL, Client, DxrpError, RateLimiter
 from . import models, operations
+from ._http import BASE_URL, Client, DxrpError, RateLimiter
 
 __all__ = ["BASE_URL", "Client", "DxrpError", "RateLimiter", "models", "operations"]
 __version__ = "0.1.0"

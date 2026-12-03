@@ -1,9 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
 [project]
-name = "dxrp-client"
-version = "0.2.0"
-description = "Typed client for the DXRP network API, generated from spec/inventory.json"
+name = "dxrp-mcp"
+dynamic = ["version"]
+description = "MCP server and typed client for the DXRP network API"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["mcp>=2.3,<3"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.scripts]
+dxrp-mcp = "dxrp_mcp.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.hatch.version]
+path = "src/dxrp_mcp/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dxrp_client", "src/dxrp_mcp"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
@@ -13,3 +36,4 @@ addopts = "-q"
 [tool.ruff]
 line-length = 110
 target-version = "py310"
+extend-exclude = ["dist", "src/dxrp_client/models.py", "src/dxrp_client/operations.py"]
