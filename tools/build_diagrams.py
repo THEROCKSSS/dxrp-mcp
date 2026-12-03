@@ -111,6 +111,12 @@ def sample_tools(group: dict, limit: int) -> list[dict]:
     for t in ranked:
         if len(picks) >= limit:
             break
+        if t in picks or t["verb"] == "DELETE":
+            continue
+        picks.append(t)
+    for t in ranked:
+        if len(picks) >= limit:
+            break
         if t not in picks:
             picks.append(t)
     return picks[:limit]
