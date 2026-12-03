@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="t d">
+<title id="t">Tool call lifecycle</title>
+<desc id="d">From tools/call to a typed result: scope gate, write gate, token bucket, HTTPS, problem+json.</desc>
+<defs>
+<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<style>
+text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e6ebf5; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.muted { fill: #8b96ad; }
+.faint { fill: #4a5568; }
+.tile { animation: reveal .55s ease-out both; transform-box: fill-box; transform-origin: center; }
+@keyframes reveal { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+.sweep { animation: sweep 9s ease-in-out infinite; }
+@keyframes sweep { 0%,45% { transform: translateX(-420px); } 62%,100% { transform: translateX(1400px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="1200" height="520" rx="20" fill="#0f1420"/>
+<text x="32" y="56" font-size="29" font-weight="800">What happens to one tool call</text>
+<text x="32" y="84" font-size="14" class="muted">Reads skip the confirm gate; writes cannot.</text>
+<text x="32" y="140" font-size="12" class="mono" style="fill:#3ddc84">READ PATH</text>
+<text x="32" y="300" font-size="12" class="mono" style="fill:#ff8a1f">WRITE PATH</text>
+<rect x="32" y="170" width="166" height="56" rx="28" fill="#3ec7ff" fill-opacity=".12" stroke="#3ec7ff" stroke-opacity=".8"/>
+<text x="115.0" y="192" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#3ec7ff">tools/call</text>
+<text x="115.0" y="208" text-anchor="middle" font-size="9" class="mono muted">name, args</text>
+<line x1="198" y1="198" x2="217" y2="198" stroke="#4a5568" stroke-width="2"/>
+<polygon points="224,198 215,193 215,203" fill="#4a5568"/>
+<rect x="224" y="170" width="166" height="56" rx="28" fill="#3ddc84" fill-opacity=".12" stroke="#3ddc84" stroke-opacity=".8"/>
+<text x="307.0" y="192" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#3ddc84">catalog + scope</text>
+<text x="307.0" y="208" text-anchor="middle" font-size="9" class="mono muted">visible + key perms</text>
+<line x1="390" y1="198" x2="409" y2="198" stroke="#4a5568" stroke-width="2"/>
+<polygon points="416,198 407,193 407,203" fill="#4a5568"/>
+<rect x="416" y="170" width="166" height="56" rx="28" fill="#ffb02e" fill-opacity=".12" stroke="#ffb02e" stroke-opacity=".8"/>
+<text x="499.0" y="192" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#ffb02e">token bucket</text>
+<text x="499.0" y="208" text-anchor="middle" font-size="9" class="mono muted">10 req / 10 s</text>
+<line x1="582" y1="198" x2="601" y2="198" stroke="#4a5568" stroke-width="2"/>
+<polygon points="608,198 599,193 599,203" fill="#4a5568"/>
+<rect x="608" y="170" width="166" height="56" rx="28" fill="#b58cff" fill-opacity=".12" stroke="#b58cff" stroke-opacity=".8"/>
+<text x="691.0" y="192" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#b58cff">HTTPS</text>
+<text x="691.0" y="208" text-anchor="middle" font-size="9" class="mono muted">UA + Origin</text>
+<line x1="774" y1="198" x2="793" y2="198" stroke="#4a5568" stroke-width="2"/>
+<polygon points="800,198 791,193 791,203" fill="#4a5568"/>
+<rect x="800" y="170" width="166" height="56" rx="28" fill="#3ddc84" fill-opacity=".12" stroke="#3ddc84" stroke-opacity=".8"/>
+<text x="883.0" y="192" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#3ddc84">API /v1</text>
+<text x="883.0" y="208" text-anchor="middle" font-size="9" class="mono muted">GET / HEAD</text>
+<line x1="966" y1="198" x2="985" y2="198" stroke="#4a5568" stroke-width="2"/>
+<polygon points="992,198 983,193 983,203" fill="#4a5568"/>
+<rect x="992" y="170" width="166" height="56" rx="28" fill="#4dd0c4" fill-opacity=".12" stroke="#4dd0c4" stroke-opacity=".8"/>
+<text x="1075.0" y="192" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#4dd0c4">MCP result</text>
+<text x="1075.0" y="208" text-anchor="middle" font-size="9" class="mono muted">JSON text</text>
+<rect x="32" y="330" width="166" height="56" rx="28" fill="#3ec7ff" fill-opacity=".12" stroke="#3ec7ff" stroke-opacity=".8"/>
+<text x="115.0" y="352" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#3ec7ff">tools/call</text>
+<text x="115.0" y="368" text-anchor="middle" font-size="9" class="mono muted">write tool present</text>
+<line x1="198" y1="358" x2="217" y2="358" stroke="#4a5568" stroke-width="2"/>
+<polygon points="224,358 215,353 215,363" fill="#4a5568"/>
+<rect x="224" y="330" width="166" height="56" rx="28" fill="#3ddc84" fill-opacity=".12" stroke="#3ddc84" stroke-opacity=".8"/>
+<text x="307.0" y="352" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#3ddc84">scope gate</text>
+<text x="307.0" y="368" text-anchor="middle" font-size="9" class="mono muted">write scope held</text>
+<line x1="390" y1="358" x2="409" y2="358" stroke="#4a5568" stroke-width="2"/>
+<polygon points="416,358 407,353 407,363" fill="#4a5568"/>
+<rect x="416" y="330" width="166" height="56" rx="28" fill="#ff8a1f" fill-opacity=".12" stroke="#ff8a1f" stroke-opacity=".8"/>
+<text x="499.0" y="352" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#ff8a1f">confirm</text>
+<text x="499.0" y="368" text-anchor="middle" font-size="9" class="mono muted">confirm or dry_run</text>
+<line x1="582" y1="358" x2="601" y2="358" stroke="#4a5568" stroke-width="2"/>
+<polygon points="608,358 599,353 599,363" fill="#4a5568"/>
+<rect x="608" y="330" width="166" height="56" rx="28" fill="#ffb02e" fill-opacity=".12" stroke="#ffb02e" stroke-opacity=".8"/>
+<text x="691.0" y="352" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#ffb02e">rate limit</text>
+<text x="691.0" y="368" text-anchor="middle" font-size="9" class="mono muted">shares the bucket</text>
+<line x1="774" y1="358" x2="793" y2="358" stroke="#4a5568" stroke-width="2"/>
+<polygon points="800,358 791,353 791,363" fill="#4a5568"/>
+<rect x="800" y="330" width="166" height="56" rx="28" fill="#ff8a1f" fill-opacity=".12" stroke="#ff8a1f" stroke-opacity=".8"/>
+<text x="883.0" y="352" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#ff8a1f">API /v1</text>
+<text x="883.0" y="368" text-anchor="middle" font-size="9" class="mono muted">POST / PUT / PATCH / DELETE</text>
+<line x1="966" y1="358" x2="985" y2="358" stroke="#4a5568" stroke-width="2"/>
+<polygon points="992,358 983,353 983,363" fill="#4a5568"/>
+<rect x="992" y="330" width="166" height="56" rx="28" fill="#4dd0c4" fill-opacity=".12" stroke="#4dd0c4" stroke-opacity=".8"/>
+<text x="1075.0" y="352" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#4dd0c4">MCP result</text>
+<text x="1075.0" y="368" text-anchor="middle" font-size="9" class="mono muted">traceId on error</text>
+<rect x="32" y="420" width="1136" height="54" rx="10" fill="#0f1420" stroke="#4a5568"/>
+<text x="48" y="443" font-size="11.5" class="mono" style="fill:#8b96ad">no key -> exit 2 · no tenantPermissions -> no tools · write without confirm -> ToolError · dry_run -> request preview</text>
+<text x="48" y="462" font-size="10.5" class="mono" style="fill:#4a5568">retry only idempotent GET on 429 · redirects refused · API key never leaves api.dxrp.net</text>
+<text x="32" y="504" font-size="11" class="faint mono">generated · tools/build_diagrams.py</text>
+</svg>

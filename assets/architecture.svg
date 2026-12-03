@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-labelledby="t d">
+<title id="t">dxrp-mcp architecture</title>
+<desc id="d">MCP client to DXRP API: transports, scope and confirm gates, typed client, rate limit.</desc>
+<defs>
+<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<style>
+text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e6ebf5; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.muted { fill: #8b96ad; }
+.faint { fill: #4a5568; }
+.tile { animation: reveal .55s ease-out both; transform-box: fill-box; transform-origin: center; }
+@keyframes reveal { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+.sweep { animation: sweep 9s ease-in-out infinite; }
+@keyframes sweep { 0%,45% { transform: translateX(-420px); } 62%,100% { transform: translateX(1400px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="1200" height="700" rx="20" fill="#0f1420"/>
+<text x="32" y="56" font-size="29" font-weight="800">One server, two transports, four gates</text>
+<text x="32" y="84" font-size="14" class="muted">Every call crosses the same scope, confirm, rate-limit and tenant checks.</text>
+<rect x="32" y="120" width="210" height="150" rx="12" fill="#3ec7ff" fill-opacity=".10" stroke="#3ec7ff" stroke-opacity=".7"/>
+<text x="46" y="146" font-size="16" font-weight="700" style="fill:#3ec7ff">MCP client</text>
+<text x="46" y="170" font-size="10.5" class="mono muted">Claude / Codex / Hermes</text>
+<text x="46" y="187" font-size="10.5" class="mono muted">stdio or HTTP</text>
+<text x="46" y="204" font-size="10.5" class="mono muted">one tool per op</text>
+<rect x="292" y="120" width="220" height="150" rx="12" fill="#b58cff" fill-opacity=".10" stroke="#b58cff" stroke-opacity=".7"/>
+<text x="306" y="146" font-size="16" font-weight="700" style="fill:#b58cff">Transport</text>
+<text x="306" y="170" font-size="10.5" class="mono muted">stdio (default)</text>
+<text x="306" y="187" font-size="10.5" class="mono muted">Streamable HTTP</text>
+<text x="306" y="204" font-size="10.5" class="mono muted">127.0.0.1:8765/mcp</text>
+<rect x="562" y="120" width="290" height="150" rx="12" fill="#3ddc84" fill-opacity=".10" stroke="#3ddc84" stroke-opacity=".7"/>
+<text x="576" y="146" font-size="16" font-weight="700" style="fill:#3ddc84">MCP server</text>
+<text x="576" y="170" font-size="10.5" class="mono muted">tool router + catalog</text>
+<text x="576" y="187" font-size="10.5" class="mono muted">scope gate (key perms)</text>
+<text x="576" y="204" font-size="10.5" class="mono muted">confirm / dry_run gate</text>
+<rect x="902" y="120" width="266" height="150" rx="12" fill="#ff8a1f" fill-opacity=".10" stroke="#ff8a1f" stroke-opacity=".7"/>
+<text x="916" y="146" font-size="16" font-weight="700" style="fill:#ff8a1f">DXRP API</text>
+<text x="916" y="170" font-size="10.5" class="mono muted">https://api.dxrp.net/v1</text>
+<text x="916" y="187" font-size="10.5" class="mono muted">X-Api-Key + x-tenant</text>
+<text x="916" y="204" font-size="10.5" class="mono muted">problem+json + traceId</text>
+<line x1="242" y1="195" x2="285" y2="195" stroke="#4a5568" stroke-width="2"/>
+<polygon points="292,195 283,190 283,200" fill="#4a5568"/>
+<line x1="512" y1="195" x2="555" y2="195" stroke="#4a5568" stroke-width="2"/>
+<polygon points="562,195 553,190 553,200" fill="#4a5568"/>
+<line x1="852" y1="195" x2="895" y2="195" stroke="#4a5568" stroke-width="2"/>
+<polygon points="902,195 893,190 893,200" fill="#4a5568"/>
+<rect x="32" y="350" width="170" height="92" rx="12" fill="#3ec7ff" fill-opacity=".10" stroke="#3ec7ff" stroke-opacity=".7"/>
+<text x="46" y="376" font-size="16" font-weight="700" style="fill:#3ec7ff">tools/call</text>
+<text x="46" y="400" font-size="10.5" class="mono muted">name + arguments</text>
+<line x1="202" y1="396" x2="225" y2="396" stroke="#4a5568" stroke-width="2"/>
+<polygon points="232,396 223,391 223,401" fill="#4a5568"/>
+<rect x="232" y="350" width="170" height="92" rx="12" fill="#3ddc84" fill-opacity=".10" stroke="#3ddc84" stroke-opacity=".7"/>
+<text x="246" y="376" font-size="16" font-weight="700" style="fill:#3ddc84">scope gate</text>
+<text x="246" y="400" font-size="10.5" class="mono muted">visible() + key perms</text>
+<line x1="402" y1="396" x2="425" y2="396" stroke="#4a5568" stroke-width="2"/>
+<polygon points="432,396 423,391 423,401" fill="#4a5568"/>
+<rect x="432" y="350" width="170" height="92" rx="12" fill="#ff8a1f" fill-opacity=".10" stroke="#ff8a1f" stroke-opacity=".7"/>
+<text x="446" y="376" font-size="16" font-weight="700" style="fill:#ff8a1f">confirm gate</text>
+<text x="446" y="400" font-size="10.5" class="mono muted">write? confirm/dry_run</text>
+<line x1="602" y1="396" x2="625" y2="396" stroke="#4a5568" stroke-width="2"/>
+<polygon points="632,396 623,391 623,401" fill="#4a5568"/>
+<rect x="632" y="350" width="170" height="92" rx="12" fill="#ffb02e" fill-opacity=".10" stroke="#ffb02e" stroke-opacity=".7"/>
+<text x="646" y="376" font-size="16" font-weight="700" style="fill:#ffb02e">rate limit</text>
+<text x="646" y="400" font-size="10.5" class="mono muted">10 req / 10 s per key</text>
+<line x1="802" y1="396" x2="825" y2="396" stroke="#4a5568" stroke-width="2"/>
+<polygon points="832,396 823,391 823,401" fill="#4a5568"/>
+<rect x="832" y="350" width="170" height="92" rx="12" fill="#b58cff" fill-opacity=".10" stroke="#b58cff" stroke-opacity=".7"/>
+<text x="846" y="376" font-size="16" font-weight="700" style="fill:#b58cff">HTTP</text>
+<text x="846" y="400" font-size="10.5" class="mono muted">HTTPS only, no redirect</text>
+<line x1="1002" y1="396" x2="1025" y2="396" stroke="#4a5568" stroke-width="2"/>
+<polygon points="1032,396 1023,391 1023,401" fill="#4a5568"/>
+<rect x="1032" y="350" width="170" height="92" rx="12" fill="#4dd0c4" fill-opacity=".10" stroke="#4dd0c4" stroke-opacity=".7"/>
+<text x="1046" y="376" font-size="16" font-weight="700" style="fill:#4dd0c4">result</text>
+<text x="1046" y="400" font-size="10.5" class="mono muted">JSON or typed ToolError</text>
+<rect x="32" y="500" width="272" height="86" rx="10" fill="#0f1420" stroke="#4a5568"/>
+<text x="46" y="528" font-size="12.5" font-weight="700">Fail closed</text>
+<text x="46" y="550" font-size="10" class="mono muted">no key -&gt; exit 2; no perms -&gt; no tools</text>
+<rect x="320" y="500" width="272" height="86" rx="10" fill="#0f1420" stroke="#4a5568"/>
+<text x="334" y="528" font-size="12.5" font-weight="700">Read-only default</text>
+<text x="334" y="550" font-size="10" class="mono muted">--allow-writes hides writes until asked</text>
+<rect x="608" y="500" width="272" height="86" rx="10" fill="#0f1420" stroke="#4a5568"/>
+<text x="622" y="528" font-size="12.5" font-weight="700">Session-only hidden</text>
+<text x="622" y="550" font-size="10" class="mono muted">39 ops need a portal cookie</text>
+<rect x="896" y="500" width="272" height="86" rx="10" fill="#0f1420" stroke="#4a5568"/>
+<text x="910" y="528" font-size="12.5" font-weight="700">Package data</text>
+<text x="910" y="550" font-size="10" class="mono muted">wheel ships spec/, no checkout needed</text>
+<text x="32" y="684" font-size="11" class="faint mono">generated from spec/tools.json · tools/build_diagrams.py</text>
+</svg>

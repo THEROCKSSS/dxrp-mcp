@@ -269,6 +269,221 @@ def endpoint_index(catalog: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+def architecture(catalog: dict) -> str:
+    """Layered architecture: client -> transport -> server gates -> typed client -> API."""
+    height = 700
+    out = head(
+        height,
+        "dxrp-mcp architecture",
+        "MCP client to DXRP API: transports, scope and confirm gates, typed client, rate limit.",
+    )
+    out += [
+        f'<text x="{M}" y="56" font-size="29" font-weight="800">One server, two transports, four gates</text>',
+        (f'<text x="{M}" y="84" font-size="14" class="muted">'
+        f'Every call crosses the same scope, confirm, rate-limit and tenant checks.</text>'),
+    ]
+
+    def box(x, y, w, h, title, lines, color):
+        out.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{color}" '
+            f'fill-opacity=".10" stroke="{color}" stroke-opacity=".7"/>'
+        )
+        out.append(
+            f'<text x="{x + 14}" y="{y + 26}" font-size="16" font-weight="700" '
+            f'style="fill:{color}">{escape(title)}</text>'
+        )
+        for i, line in enumerate(lines):
+            out.append(
+                f'<text x="{x + 14}" y="{y + 50 + i * 17}" font-size="10.5" class="mono muted">'
+                f"{escape(line)}</text>"
+            )
+
+    def arrow(x1, y1, x2, y2):
+        out.append(
+            f'<line x1="{x1}" y1="{y1}" x2="{x2 - 7}" y2="{y2}" stroke="{FAINT}" stroke-width="2"/>'
+        )
+        out.append(
+            f'<polygon points="{x2},{y2} {x2 - 9},{y2 - 5} {x2 - 9},{y2 + 5}" fill="{FAINT}"/>'
+        )
+
+    box(32, 120, 210, 150, "MCP client", ["Claude / Codex / Hermes", "stdio or HTTP", "one tool per op"], "#3ec7ff")
+    box(292, 120, 220, 150, "Transport", ["stdio (default)", "Streamable HTTP", "127.0.0.1:8765/mcp"], "#b58cff")
+    box(562, 120, 290, 150, "MCP server", ["tool router + catalog", "scope gate (key perms)", "confirm / dry_run gate"], READ)
+    box(902, 120, 266, 150, "DXRP API", ["https://api.dxrp.net/v1", "X-Api-Key + x-tenant", "problem+json + traceId"], WRITE)
+    arrow(242, 195, 292, 195)
+    arrow(512, 195, 562, 195)
+    arrow(852, 195, 902, 195)
+
+    stages = [
+        ("tools/call", "name + arguments", "#3ec7ff"),
+        ("scope gate", "visible() + key perms", READ),
+        ("confirm gate", "write? confirm/dry_run", WRITE),
+        ("rate limit", "10 req / 10 s per key", "#ffb02e"),
+        ("HTTP", "HTTPS only, no redirect", "#b58cff"),
+        ("result", "JSON or typed ToolError", "#4dd0c4"),
+    ]
+    x = 32
+    for i, (title, sub, color) in enumerate(stages):
+        box(x, 350, 170, 92, title, [sub], color)
+        if i < len(stages) - 1:
+            arrow(x + 170, 396, x + 200, 396)
+        x += 200
+
+    notes = [
+        ("Fail closed", "no key -> exit 2; no perms -> no tools"),
+        ("Read-only default", "--allow-writes hides writes until asked"),
+        ("Session-only hidden", "39 ops need a portal cookie"),
+        ("Package data", "wheel ships spec/, no checkout needed"),
+    ]
+    nw = (W - 2 * M - 3 * 16) / 4
+    nx = M
+    for title, sub in notes:
+        out.append(
+            f'<rect x="{nx:.0f}" y="500" width="{nw:.0f}" height="86" rx="10" fill="{BG}" '
+            f'stroke="{FAINT}"/>'
+        )
+        out.append(
+            f'<text x="{nx + 14:.0f}" y="528" font-size="12.5" font-weight="700">{escape(title)}</text>'
+        )
+        out.append(
+            f'<text x="{nx + 14:.0f}" y="550" font-size="10" class="mono muted">{escape(sub)}</text>'
+        )
+        nx += nw + 16
+
+    out += [
+        (
+            f'<text x="{M}" y="{height - 16}" font-size="11" class="faint mono">'
+            f"generated from spec/tools.json · tools/build_diagrams.py</text>"
+        ),
+        "</svg>",
+    ]
+    return "\n".join(out) + "\n"
+
+
+def tool_lifecycle(catalog: dict) -> str:
+    """One call, step by step, with the read/write split."""
+    height = 520
+    out = head(
+        height,
+        "Tool call lifecycle",
+        "From tools/call to a typed result: scope gate, write gate, token bucket, HTTPS, problem+json.",
+    )
+    out += [
+        f'<text x="{M}" y="56" font-size="29" font-weight="800">What happens to one tool call</text>',
+        f'<text x="{M}" y="84" font-size="14" class="muted">Reads skip the confirm gate; writes cannot.</text>',
+        f'<text x="{M}" y="140" font-size="12" class="mono" style="fill:{READ}">READ PATH</text>',
+        f'<text x="{M}" y="300" font-size="12" class="mono" style="fill:{WRITE}">WRITE PATH</text>',
+    ]
+
+    def pill(x, y, w, h, text, color, sub=""):
+        out.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h // 2}" fill="{color}" '
+            f'fill-opacity=".12" stroke="{color}" stroke-opacity=".8"/>'
+        )
+        out.append(
+            f'<text x="{x + w / 2}" y="{y + (22 if sub else 28)}" text-anchor="middle" '
+            f'font-size="11.5" font-weight="700" style="fill:{color}">{escape(text)}</text>'
+        )
+        if sub:
+            out.append(
+                f'<text x="{x + w / 2}" y="{y + 38}" text-anchor="middle" font-size="9" '
+                f'class="mono muted">{escape(sub)}</text>'
+            )
+
+    def arrow(x1, y, x2, color=FAINT):
+        out.append(f'<line x1="{x1}" y1="{y}" x2="{x2 - 7}" y2="{y}" stroke="{color}" stroke-width="2"/>')
+        out.append(f'<polygon points="{x2},{y} {x2 - 9},{y - 5} {x2 - 9},{y + 5}" fill="{color}"/>')
+
+    steps = [
+        ("tools/call", "name, args", "#3ec7ff"),
+        ("catalog + scope", "visible + key perms", READ),
+        ("token bucket", "10 req / 10 s", "#ffb02e"),
+        ("HTTPS", "UA + Origin", "#b58cff"),
+        ("API /v1", "GET / HEAD", READ),
+        ("MCP result", "JSON text", "#4dd0c4"),
+    ]
+    x = M
+    for i, (title, sub, color) in enumerate(steps):
+        pill(x, 170, 166, 56, title, color, sub)
+        if i < len(steps) - 1:
+            arrow(x + 166, 198, x + 192)
+        x += 192
+
+    writes = [
+        ("tools/call", "write tool present", "#3ec7ff"),
+        ("scope gate", "write scope held", READ),
+        ("confirm", "confirm or dry_run", WRITE),
+        ("rate limit", "shares the bucket", "#ffb02e"),
+        ("API /v1", "POST / PUT / PATCH / DELETE", WRITE),
+        ("MCP result", "traceId on error", "#4dd0c4"),
+    ]
+    x = M
+    for i, (title, sub, color) in enumerate(writes):
+        pill(x, 330, 166, 56, title, color, sub)
+        if i < len(writes) - 1:
+            arrow(x + 166, 358, x + 192)
+        x += 192
+
+    out += [
+        f'<rect x="{M}" y="420" width="{W - 2 * M}" height="54" rx="10" fill="{BG}" stroke="{FAINT}"/>',
+        (f'<text x="{M + 16}" y="443" font-size="11.5" class="mono" style="fill:{DIM}">'
+        f"no key -> exit 2 · no tenantPermissions -> no tools · write without confirm -> ToolError · "
+        f"dry_run -> request preview</text>"),
+        (f'<text x="{M + 16}" y="462" font-size="10.5" class="mono" style="fill:{FAINT}">'
+        f"retry only idempotent GET on 429 · redirects refused · API key never leaves api.dxrp.net</text>"),
+        f'<text x="{M}" y="{height - 16}" font-size="11" class="faint mono">generated · tools/build_diagrams.py</text>',
+        "</svg>",
+    ]
+    return "\n".join(out) + "\n"
+
+
+def protocol_matrix(catalog: dict) -> str:
+    """Revisions x features table."""
+    height = 470
+    revisions = ["2026-07-28", "2025-11-25", "2025-06-18", "2024-11-05"]
+    features = [
+        ("server/discover", ["yes", "no", "no", "no"]),
+        ("initialize handshake", ["no", "yes", "yes", "yes"]),
+        ("stateless requests", ["yes", "no", "no", "no"]),
+        ("tools/list + tools/call", ["yes", "yes", "yes", "yes"]),
+        ("resources + prompts", ["yes", "yes", "yes", "yes"]),
+        ("logging capability", ["removed", "yes", "yes", "yes"]),
+        ("serverInfo.version", ["yes", "yes", "yes", "yes"]),
+    ]
+    out = head(
+        height,
+        "Protocol revision matrix",
+        "dxrp-mcp answers 2026-07-28 and the older initialize handshake revisions.",
+    )
+    out += [
+        f'<text x="{M}" y="56" font-size="29" font-weight="800">Protocol matrix</text>',
+        f'<text x="{M}" y="84" font-size="14" class="muted">One server, capability-detected per request.</text>',
+    ]
+    col_x = [430, 610, 790, 970]
+    for i, rev in enumerate(revisions):
+        out.append(
+            f'<text x="{col_x[i]}" y="130" font-size="11" class="mono" style="fill:{INK}">{rev}</text>'
+        )
+    for r, (feature, values) in enumerate(features):
+        y = 160 + r * 36
+        out.append(
+            f'<text x="{M}" y="{y}" font-size="11" class="mono" style="fill:{DIM}">{escape(feature)}</text>'
+        )
+        out.append(f'<line x1="{M}" y1="{y + 12}" x2="{W - M}" y2="{y + 12}" stroke="{FAINT}" stroke-width=".6"/>')
+        for i, value in enumerate(values):
+            color = READ if value == "yes" else (WRITE if value == "removed" else FAINT)
+            out.append(
+                f'<text x="{col_x[i]}" y="{y}" font-size="11" class="mono" style="fill:{color}">{value}</text>'
+            )
+    out += [
+        (f'<text x="{M}" y="{height - 44}" font-size="11" class="mono" style="fill:{DIM}">'
+        f"verified with the official SDK client: initialize -> 2025-11-25, discover() -> 2026-07-28</text>"),
+        f'<text x="{M}" y="{height - 18}" font-size="11" class="faint mono">generated · tools/build_diagrams.py</text>',
+        "</svg>",
+    ]
+    return "\n".join(out) + "\n"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -277,6 +492,9 @@ def main() -> int:
     outputs = {
         ASSETS / "endpoint-map.svg": endpoint_map(catalog),
         ASSETS / "endpoint-index.svg": endpoint_index(catalog),
+        ASSETS / "architecture.svg": architecture(catalog),
+        ASSETS / "tool-lifecycle.svg": tool_lifecycle(catalog),
+        ASSETS / "protocol-matrix.svg": protocol_matrix(catalog),
     }
     if args.check:
         stale = [str(p.relative_to(ROOT)) for p, text in outputs.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
