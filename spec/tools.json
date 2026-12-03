@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-03T03:55:24+00:00",
+  "generated_at": "2026-12-03T20:50:50+00:00",
   "source_bundle": "https://dxrp.net/main-52U42TYN.js",
   "naming": "one tool per API operation: dxrp_<tag>_<operation>",
   "totals": {
     "tools": 333,
-    "read": 151,
-    "write": 182,
+    "read": 154,
+    "write": 179,
     "verified": 74,
     "session_only": 39,
     "groups": 10
@@ -24,8 +24,10 @@
           "tag": "platformAudit",
           "access": "read",
           "scope": "audit.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -36,8 +38,10 @@
           "tag": "cache",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -48,8 +52,10 @@
           "tag": "cache",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -60,8 +66,10 @@
           "tag": "cache",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -72,8 +80,10 @@
           "tag": "cache",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -84,8 +94,10 @@
           "tag": "cache",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -96,8 +108,10 @@
           "tag": "cache",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -108,8 +122,10 @@
           "tag": "changelogAdministration",
           "access": "read",
           "scope": "announcements.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -120,8 +136,10 @@
           "tag": "changelogAdministration",
           "access": "write",
           "scope": "announcements.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -132,8 +150,10 @@
           "tag": "changelogAdministration",
           "access": "read",
           "scope": "announcements.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -144,8 +164,10 @@
           "tag": "changelogAdministration",
           "access": "read",
           "scope": "announcements.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -156,8 +178,10 @@
           "tag": "changelogAdministration",
           "access": "write",
           "scope": "announcements.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -168,8 +192,10 @@
           "tag": "changelogAdministration",
           "access": "write",
           "scope": "announcements.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -180,8 +206,10 @@
           "tag": "changelogAdministration",
           "access": "write",
           "scope": "announcements.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -192,8 +220,10 @@
           "tag": "accountsAdministration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -204,8 +234,10 @@
           "tag": "accountsAdministration",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -216,8 +248,10 @@
           "tag": "accountsAdministration",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -228,8 +262,10 @@
           "tag": "accountsAdministration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -240,8 +276,10 @@
           "tag": "accountsAdministration",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -252,8 +290,10 @@
           "tag": "accountsAdministration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -264,8 +304,10 @@
           "tag": "accountsAdministration",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -276,8 +318,10 @@
           "tag": "accountsAdministration",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -288,8 +332,10 @@
           "tag": "accountsAdministration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -300,8 +346,10 @@
           "tag": "accountsAdministration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -312,8 +360,10 @@
           "tag": "accountsAdministration",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -324,8 +374,10 @@
           "tag": "accountsAdministration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -336,8 +388,10 @@
           "tag": "accountsAdministration",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -348,8 +402,10 @@
           "tag": "accountsAdministration",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -360,8 +416,10 @@
           "tag": "administration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -372,8 +430,10 @@
           "tag": "featureFlagsAdministration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -384,8 +444,10 @@
           "tag": "featureFlagsAdministration",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -396,8 +458,10 @@
           "tag": "administration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -408,8 +472,10 @@
           "tag": "administration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -420,8 +486,10 @@
           "tag": "administration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -432,8 +500,10 @@
           "tag": "administration",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -444,8 +514,10 @@
           "tag": "administration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -456,8 +528,10 @@
           "tag": "storageAdministration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -468,8 +542,10 @@
           "tag": "storageAdministration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -480,8 +556,10 @@
           "tag": "storageAdministration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -492,8 +570,10 @@
           "tag": "administration",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -504,8 +584,10 @@
           "tag": "administration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -516,8 +598,10 @@
           "tag": "apiBansAdministration",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -528,8 +612,10 @@
           "tag": "apiBansAdministration",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -540,8 +626,10 @@
           "tag": "apiBansAdministration",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -552,8 +640,10 @@
           "tag": "apiKeys",
           "access": "write",
           "scope": "apikeys.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -564,8 +654,10 @@
           "tag": "apiKeys",
           "access": "read",
           "scope": "apikeys.manage",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -576,8 +668,10 @@
           "tag": "apiKeys",
           "access": "write",
           "scope": "apikeys.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -588,8 +682,10 @@
           "tag": "apiKeys",
           "access": "write",
           "scope": "apikeys.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -600,8 +696,10 @@
           "tag": "config",
           "access": "read",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -612,8 +710,10 @@
           "tag": "config",
           "access": "read",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -624,8 +724,10 @@
           "tag": "coreTenants",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -636,8 +738,10 @@
           "tag": "coreTenants",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -648,8 +752,10 @@
           "tag": "coreTenants",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -660,8 +766,10 @@
           "tag": "coreTenants",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -672,8 +780,10 @@
           "tag": "coreTenants",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -684,8 +794,10 @@
           "tag": "coreTenants",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -696,8 +808,10 @@
           "tag": "identity",
           "access": "read",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -708,8 +822,10 @@
           "tag": "identity",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -720,8 +836,10 @@
           "tag": "identity",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -732,8 +850,10 @@
           "tag": "identity",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -744,8 +864,10 @@
           "tag": "identity",
           "access": "read",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -756,8 +878,10 @@
           "tag": "notifications",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -768,8 +892,10 @@
           "tag": "notifications",
           "access": "read",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -780,8 +906,10 @@
           "tag": "notifications",
           "access": "read",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -792,8 +920,10 @@
           "tag": "notifications",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -804,8 +934,10 @@
           "tag": "apiKeysPlatform",
           "access": "read",
           "scope": "apikeys.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -816,8 +948,10 @@
           "tag": "apiKeysPlatform",
           "access": "write",
           "scope": "apikeys.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -828,8 +962,10 @@
           "tag": "apiKeysPlatform",
           "access": "write",
           "scope": "apikeys.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -840,8 +976,10 @@
           "tag": "apiKeysPlatform",
           "access": "read",
           "scope": "apikeys.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -852,8 +990,10 @@
           "tag": "notificationsPlatform",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -864,8 +1004,10 @@
           "tag": "tenantsPlatform",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -876,8 +1018,10 @@
           "tag": "tenantsPlatform",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -888,8 +1032,10 @@
           "tag": "tenantsPlatform",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -900,8 +1046,10 @@
           "tag": "tenantsPlatform",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -912,8 +1060,10 @@
           "tag": "tenantsPlatform",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -924,8 +1074,10 @@
           "tag": "tenantsPlatform",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -936,8 +1088,10 @@
           "tag": "tenantsPlatform",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -948,8 +1102,10 @@
           "tag": "settings",
           "access": "read",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -960,8 +1116,10 @@
           "tag": "settings",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -972,8 +1130,10 @@
           "tag": "settings",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -984,8 +1144,10 @@
           "tag": "settings",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -996,8 +1158,10 @@
           "tag": "tenants",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1008,8 +1172,10 @@
           "tag": "tenants",
           "access": "write",
           "scope": "network.settings.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         }
       ],
@@ -1031,8 +1197,10 @@
           "tag": "addons",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -1043,8 +1211,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1055,8 +1225,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1067,8 +1239,10 @@
           "tag": "addons",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -1079,8 +1253,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1091,8 +1267,10 @@
           "tag": "addons",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -1103,8 +1281,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1115,8 +1295,10 @@
           "tag": "addons",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -1127,8 +1309,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1139,8 +1323,10 @@
           "tag": "addons",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 404,
+          "probe_state": "not_found",
           "session_only": false
         },
         {
@@ -1151,8 +1337,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1163,8 +1351,10 @@
           "tag": "addons",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -1175,8 +1365,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1187,8 +1379,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1199,8 +1393,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1211,8 +1407,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1223,8 +1421,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1235,8 +1435,10 @@
           "tag": "addons",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -1247,8 +1449,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1259,8 +1463,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1271,8 +1477,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1283,8 +1491,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1295,8 +1505,10 @@
           "tag": "addons",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1307,8 +1519,10 @@
           "tag": "feedback",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1319,8 +1533,10 @@
           "tag": "mediaWeb",
           "access": "read",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -1331,8 +1547,10 @@
           "tag": "mediaWeb",
           "access": "read",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 404,
+          "probe_state": "not_found",
           "session_only": false
         },
         {
@@ -1343,8 +1561,10 @@
           "tag": "mediaWeb",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1355,8 +1575,10 @@
           "tag": "mediaWeb",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1367,8 +1589,10 @@
           "tag": "mediaWeb",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1379,8 +1603,10 @@
           "tag": "mediaWeb",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1391,8 +1617,10 @@
           "tag": "addonReviewsPlatform",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -1403,8 +1631,10 @@
           "tag": "addonReviewsPlatform",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1415,8 +1645,10 @@
           "tag": "mediaPlatform",
           "access": "read",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -1427,8 +1659,10 @@
           "tag": "mediaPlatform",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1439,8 +1673,10 @@
           "tag": "mediaPlatform",
           "access": "read",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 404,
+          "probe_state": "not_found",
           "session_only": false
         },
         {
@@ -1451,8 +1687,10 @@
           "tag": "mediaPlatform",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1463,8 +1701,10 @@
           "tag": "mediaPlatform",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1475,8 +1715,10 @@
           "tag": "assets",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -1487,8 +1729,10 @@
           "tag": "assets",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1499,8 +1743,10 @@
           "tag": "assets",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1511,8 +1757,10 @@
           "tag": "assets",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1523,8 +1771,10 @@
           "tag": "assets",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -1535,8 +1785,10 @@
           "tag": "assets",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1547,8 +1799,10 @@
           "tag": "assets",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1559,8 +1813,10 @@
           "tag": "assetRevisions",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -1571,8 +1827,10 @@
           "tag": "assetRevisions",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1583,8 +1841,10 @@
           "tag": "assetRevisions",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1595,8 +1855,10 @@
           "tag": "assetRevisions",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1607,8 +1869,10 @@
           "tag": "assetRevisions",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1619,8 +1883,10 @@
           "tag": "assetRevisions",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1631,8 +1897,10 @@
           "tag": "assets",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -1643,8 +1911,10 @@
           "tag": "blobs",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1655,8 +1925,10 @@
           "tag": "blobs",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1667,8 +1939,10 @@
           "tag": "games",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -1679,8 +1953,10 @@
           "tag": "games",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1691,8 +1967,10 @@
           "tag": "games",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1703,8 +1981,10 @@
           "tag": "games",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -1715,8 +1995,10 @@
           "tag": "games",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1727,8 +2009,10 @@
           "tag": "gameDependencies",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -1739,8 +2023,10 @@
           "tag": "gameDependencies",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1751,8 +2037,10 @@
           "tag": "gameDependencies",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1763,8 +2051,10 @@
           "tag": "gameDependencies",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1775,8 +2065,10 @@
           "tag": "gameDependencies",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1787,8 +2079,10 @@
           "tag": "games",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1799,8 +2093,10 @@
           "tag": "games",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1811,8 +2107,10 @@
           "tag": "games",
           "access": "write",
           "scope": "addons.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1823,8 +2121,10 @@
           "tag": "games",
           "access": "read",
           "scope": "addons.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         }
       ],
@@ -1846,8 +2146,10 @@
           "tag": "billingAdministration",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -1858,8 +2160,10 @@
           "tag": "billingAdministration",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1870,8 +2174,10 @@
           "tag": "billingAdministration",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1882,8 +2188,10 @@
           "tag": "billingAdministration",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -1894,8 +2202,10 @@
           "tag": "billingAdministration",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1906,8 +2216,10 @@
           "tag": "billingAdministration",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1918,8 +2230,10 @@
           "tag": "billingAdministration",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1930,8 +2244,10 @@
           "tag": "entitlementsAdministration",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 401,
+          "probe_state": "session_only",
           "session_only": true
         },
         {
@@ -1942,8 +2258,10 @@
           "tag": "entitlementsAdministration",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1954,8 +2272,10 @@
           "tag": "entitlementsAdministration",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1966,8 +2286,10 @@
           "tag": "billing",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1978,8 +2300,10 @@
           "tag": "billing",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -1990,8 +2314,10 @@
           "tag": "billing",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 400,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2002,8 +2328,10 @@
           "tag": "billing",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2014,8 +2342,10 @@
           "tag": "billing",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2026,8 +2356,10 @@
           "tag": "coupons",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2038,8 +2370,10 @@
           "tag": "coupons",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2050,8 +2384,10 @@
           "tag": "coupons",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2062,8 +2398,10 @@
           "tag": "coupons",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2074,8 +2412,10 @@
           "tag": "entitlements",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2086,8 +2426,10 @@
           "tag": "monetization",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2098,8 +2440,10 @@
           "tag": "monetization",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2110,8 +2454,10 @@
           "tag": "payout",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 400,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2122,8 +2468,10 @@
           "tag": "payout",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 400,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2134,8 +2482,10 @@
           "tag": "payout",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 400,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2146,8 +2496,10 @@
           "tag": "payout",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2158,8 +2510,10 @@
           "tag": "billingPlatform",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2170,8 +2524,10 @@
           "tag": "billingPlatform",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -2182,8 +2538,10 @@
           "tag": "billingPlatform",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2194,8 +2552,10 @@
           "tag": "billingPlatform",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2206,8 +2566,10 @@
           "tag": "billingPlatform",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -2218,8 +2580,10 @@
           "tag": "billingPlatform",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2230,8 +2594,10 @@
           "tag": "billingPlatform",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2242,8 +2608,10 @@
           "tag": "billingPlatform",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2254,8 +2622,10 @@
           "tag": "entitlementsPlatform",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -2266,8 +2636,10 @@
           "tag": "entitlementsPlatform",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2278,8 +2650,10 @@
           "tag": "entitlementsPlatform",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2290,8 +2664,10 @@
           "tag": "products",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2302,8 +2678,10 @@
           "tag": "products",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2314,8 +2692,10 @@
           "tag": "products",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2326,8 +2706,10 @@
           "tag": "products",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2338,8 +2720,10 @@
           "tag": "products",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2350,8 +2734,10 @@
           "tag": "products",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2362,8 +2748,10 @@
           "tag": "products",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2374,8 +2762,10 @@
           "tag": "store",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2386,8 +2776,10 @@
           "tag": "store",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2398,8 +2790,10 @@
           "tag": "store",
           "access": "read",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 404,
+          "probe_state": "not_found",
           "session_only": false
         },
         {
@@ -2410,8 +2804,10 @@
           "tag": "store",
           "access": "write",
           "scope": "store.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         }
       ],
@@ -2433,8 +2829,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2445,8 +2843,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2457,8 +2857,10 @@
           "tag": "publicChangelog",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2469,8 +2871,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 400,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2481,8 +2885,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -2493,8 +2899,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2505,8 +2913,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2517,8 +2927,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2529,8 +2941,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 404,
+          "probe_state": "not_found",
           "session_only": false
         },
         {
@@ -2541,8 +2955,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 404,
+          "probe_state": "not_found",
           "session_only": false
         },
         {
@@ -2553,8 +2969,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 404,
+          "probe_state": "not_found",
           "session_only": false
         },
         {
@@ -2565,8 +2983,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2577,8 +2997,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2589,8 +3011,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 404,
+          "probe_state": "not_found",
           "session_only": false
         },
         {
@@ -2601,8 +3025,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2613,8 +3039,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2625,8 +3053,10 @@
           "tag": "publicAssets",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2637,8 +3067,10 @@
           "tag": "publicAssets",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2649,8 +3081,10 @@
           "tag": "publicAssets",
           "access": "write",
           "scope": "",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2661,8 +3095,10 @@
           "tag": "publicAssets",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2673,8 +3109,10 @@
           "tag": "publicAssets",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2685,8 +3123,10 @@
           "tag": "publicGames",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2697,8 +3137,10 @@
           "tag": "publicGames",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2709,8 +3151,10 @@
           "tag": "publicGames",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2721,8 +3165,10 @@
           "tag": "publicGames",
           "access": "write",
           "scope": "",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2733,8 +3179,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 404,
+          "probe_state": "not_found",
           "session_only": false
         },
         {
@@ -2745,8 +3193,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2757,8 +3207,10 @@
           "tag": "public",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2769,8 +3221,10 @@
           "tag": "publicChangelog",
           "access": "read",
           "scope": "",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         }
       ],
@@ -2792,8 +3246,10 @@
           "tag": "backups",
           "access": "read",
           "scope": "servers.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2804,8 +3260,10 @@
           "tag": "backups",
           "access": "write",
           "scope": "backups.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2816,8 +3274,10 @@
           "tag": "backups",
           "access": "write",
           "scope": "backups.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2828,8 +3288,10 @@
           "tag": "backups",
           "access": "write",
           "scope": "backups.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2840,8 +3302,10 @@
           "tag": "backups",
           "access": "read",
           "scope": "servers.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2852,8 +3316,10 @@
           "tag": "backups",
           "access": "write",
           "scope": "backups.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2864,8 +3330,10 @@
           "tag": "dashboard",
           "access": "write",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2876,8 +3344,10 @@
           "tag": "dashboard",
           "access": "read",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 500,
+          "probe_state": "server_error",
           "session_only": false
         },
         {
@@ -2888,8 +3358,10 @@
           "tag": "dashboard",
           "access": "read",
           "scope": "portal.access",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2900,8 +3372,10 @@
           "tag": "servers",
           "access": "read",
           "scope": "servers.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2912,8 +3386,10 @@
           "tag": "servers",
           "access": "write",
           "scope": "servers.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2924,8 +3400,10 @@
           "tag": "servers",
           "access": "write",
           "scope": "servers.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2936,8 +3414,10 @@
           "tag": "servers",
           "access": "read",
           "scope": "servers.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -2948,8 +3428,10 @@
           "tag": "servers",
           "access": "write",
           "scope": "servers.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2960,8 +3442,10 @@
           "tag": "servers",
           "access": "write",
           "scope": "servers.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2972,8 +3456,10 @@
           "tag": "servers",
           "access": "write",
           "scope": "servers.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2984,8 +3470,10 @@
           "tag": "servers",
           "access": "write",
           "scope": "servers.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -2995,9 +3483,11 @@
           "path": "/v1/servers/{id}/snapshot",
           "tag": "servers",
           "access": "write",
-          "scope": "servers.edit",
+          "scope": "snapshots.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3008,8 +3498,10 @@
           "tag": "servers",
           "access": "read",
           "scope": "servers.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3019,9 +3511,11 @@
           "path": "/v1/servers/{id}/snapshot",
           "tag": "servers",
           "access": "write",
-          "scope": "servers.edit",
+          "scope": "snapshots.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3032,8 +3526,10 @@
           "tag": "servers",
           "access": "read",
           "scope": "servers.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3044,8 +3540,10 @@
           "tag": "servers",
           "access": "read",
           "scope": "servers.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         }
       ],
@@ -3067,8 +3565,10 @@
           "tag": "gameModes",
           "access": "read",
           "scope": "gamemodes.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3079,8 +3579,10 @@
           "tag": "gameModes",
           "access": "write",
           "scope": "gamemodes.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3089,10 +3591,12 @@
           "verb": "POST",
           "path": "/v1/gamemodes/addon-upgrade-preview",
           "tag": "gameModes",
-          "access": "write",
-          "scope": "gamemodes.edit",
+          "access": "read",
+          "scope": "gamemodes.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3103,8 +3607,10 @@
           "tag": "gameModes",
           "access": "write",
           "scope": "gamemodes.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3115,8 +3621,10 @@
           "tag": "gameModes",
           "access": "read",
           "scope": "gamemodes.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3127,8 +3635,10 @@
           "tag": "gameModes",
           "access": "write",
           "scope": "gamemodes.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3139,8 +3649,10 @@
           "tag": "gameModes",
           "access": "write",
           "scope": "gamemodes.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3151,8 +3663,10 @@
           "tag": "maps",
           "access": "read",
           "scope": "maps.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3163,8 +3677,10 @@
           "tag": "maps",
           "access": "write",
           "scope": "maps.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3175,8 +3691,10 @@
           "tag": "maps",
           "access": "write",
           "scope": "maps.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3187,8 +3705,10 @@
           "tag": "maps",
           "access": "read",
           "scope": "maps.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 404,
+          "probe_state": "not_found",
           "session_only": false
         },
         {
@@ -3199,8 +3719,10 @@
           "tag": "maps",
           "access": "write",
           "scope": "maps.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3211,8 +3733,10 @@
           "tag": "maps",
           "access": "read",
           "scope": "maps.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 404,
+          "probe_state": "not_found",
           "session_only": false
         },
         {
@@ -3223,8 +3747,10 @@
           "tag": "maps",
           "access": "write",
           "scope": "maps.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3235,8 +3761,10 @@
           "tag": "maps",
           "access": "read",
           "scope": "maps.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 404,
+          "probe_state": "not_found",
           "session_only": false
         },
         {
@@ -3247,8 +3775,10 @@
           "tag": "rulesets",
           "access": "read",
           "scope": "rulesets.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3259,8 +3789,10 @@
           "tag": "rulesets",
           "access": "write",
           "scope": "rulesets.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3271,8 +3803,10 @@
           "tag": "rulesets",
           "access": "write",
           "scope": "rulesets.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3283,8 +3817,10 @@
           "tag": "rulesets",
           "access": "read",
           "scope": "rulesets.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3295,13 +3831,15 @@
           "tag": "rulesets",
           "access": "write",
           "scope": "rulesets.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         }
       ],
-      "read": 8,
-      "write": 12,
+      "read": 9,
+      "write": 11,
       "verified": 5,
       "session_only": 0
     },
@@ -3311,75 +3849,87 @@
       "blurb": "Sanctions, pardons, staff ranks and audit logs",
       "tools": [
         {
-          "name": "dxrp_logs_get_entity_logs",
+          "name": "dxrp_logs_get_entity_logs2",
           "operation_id": "logsV1_GetEntityLogs2",
           "verb": "GET",
           "path": "/v1/audit/entity-actions",
           "tag": "logs",
           "access": "read",
           "scope": "audit.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
-          "name": "dxrp_logs_get_all_logs",
+          "name": "dxrp_logs_get_all_logs2",
           "operation_id": "logsV1_GetAllLogs2",
           "verb": "GET",
           "path": "/v1/audit/events",
           "tag": "logs",
           "access": "read",
           "scope": "audit.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
-          "name": "dxrp_logs_get_server_logs",
+          "name": "dxrp_logs_get_server_logs2",
           "operation_id": "logsV1_GetServerLogs2",
           "verb": "GET",
           "path": "/v1/audit/server-logs",
           "tag": "logs",
           "access": "read",
           "scope": "audit.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
-          "name": "dxrp_logs_get_logs_entity_logs",
+          "name": "dxrp_logs_get_entity_logs",
           "operation_id": "logsV1_GetEntityLogs",
           "verb": "GET",
           "path": "/v1/logs/entity-logs",
           "tag": "logs",
           "access": "read",
           "scope": "audit.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
-          "name": "dxrp_logs_get_logs_events",
+          "name": "dxrp_logs_get_all_logs",
           "operation_id": "logsV1_GetAllLogs",
           "verb": "GET",
           "path": "/v1/logs/events",
           "tag": "logs",
           "access": "read",
           "scope": "audit.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
-          "name": "dxrp_logs_get_logs_server_logs",
+          "name": "dxrp_logs_get_server_logs",
           "operation_id": "logsV1_GetServerLogs",
           "verb": "GET",
           "path": "/v1/logs/server-logs",
           "tag": "logs",
           "access": "read",
           "scope": "audit.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3390,8 +3940,10 @@
           "tag": "sanctionsPlatform",
           "access": "read",
           "scope": "sanctions.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -3402,8 +3954,10 @@
           "tag": "ranks",
           "access": "read",
           "scope": "ranks.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3414,8 +3968,10 @@
           "tag": "ranks",
           "access": "write",
           "scope": "ranks.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3425,9 +3981,11 @@
           "path": "/v1/ranks/assign/{playerId}",
           "tag": "ranks",
           "access": "write",
-          "scope": "ranks.edit",
+          "scope": "ranks.assign",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3438,8 +3996,10 @@
           "tag": "ranks",
           "access": "read",
           "scope": "ranks.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3450,8 +4010,10 @@
           "tag": "ranks",
           "access": "write",
           "scope": "ranks.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3462,8 +4024,10 @@
           "tag": "ranks",
           "access": "read",
           "scope": "ranks.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3474,8 +4038,10 @@
           "tag": "ranks",
           "access": "write",
           "scope": "ranks.edit",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3486,8 +4052,10 @@
           "tag": "sanctions",
           "access": "read",
           "scope": "sanctions.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3498,8 +4066,10 @@
           "tag": "sanctions",
           "access": "write",
           "scope": "sanctions.issue",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3510,8 +4080,10 @@
           "tag": "sanctions",
           "access": "write",
           "scope": "sanctions.pardon",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3522,8 +4094,10 @@
           "tag": "sanctions",
           "access": "write",
           "scope": "sanctions.pardon",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3534,8 +4108,10 @@
           "tag": "sanctions",
           "access": "write",
           "scope": "sanctions.issue",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         }
       ],
@@ -3557,8 +4133,10 @@
           "tag": "inventories",
           "access": "write",
           "scope": "items.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3567,10 +4145,12 @@
           "verb": "POST",
           "path": "/v1/inventories/bulk/preview",
           "tag": "inventories",
-          "access": "write",
-          "scope": "items.manage",
+          "access": "read",
+          "scope": "items.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3581,8 +4161,10 @@
           "tag": "inventories",
           "access": "read",
           "scope": "items.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3593,8 +4175,10 @@
           "tag": "inventories",
           "access": "write",
           "scope": "items.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3605,8 +4189,10 @@
           "tag": "inventories",
           "access": "write",
           "scope": "items.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3617,8 +4203,10 @@
           "tag": "items",
           "access": "read",
           "scope": "items.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3629,8 +4217,10 @@
           "tag": "items",
           "access": "write",
           "scope": "items.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3641,8 +4231,10 @@
           "tag": "items",
           "access": "read",
           "scope": "items.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3653,8 +4245,10 @@
           "tag": "items",
           "access": "read",
           "scope": "items.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3665,8 +4259,10 @@
           "tag": "items",
           "access": "write",
           "scope": "items.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3677,8 +4273,10 @@
           "tag": "items",
           "access": "read",
           "scope": "items.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3689,8 +4287,10 @@
           "tag": "items",
           "access": "write",
           "scope": "items.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3701,8 +4301,10 @@
           "tag": "items",
           "access": "write",
           "scope": "items.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3713,8 +4315,10 @@
           "tag": "items",
           "access": "read",
           "scope": "items.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3725,8 +4329,10 @@
           "tag": "items",
           "access": "write",
           "scope": "items.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3737,8 +4343,10 @@
           "tag": "items",
           "access": "read",
           "scope": "items.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3749,13 +4357,15 @@
           "tag": "packages",
           "access": "write",
           "scope": "items.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         }
       ],
-      "read": 7,
-      "write": 10,
+      "read": 8,
+      "write": 9,
       "verified": 7,
       "session_only": 0
     },
@@ -3772,8 +4382,10 @@
           "tag": "factions",
           "access": "read",
           "scope": "factions.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3783,9 +4395,11 @@
           "path": "/v1/factions/cleanup",
           "tag": "factions",
           "access": "write",
-          "scope": "factions.view",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3796,8 +4410,10 @@
           "tag": "factions",
           "access": "read",
           "scope": "factions.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3808,8 +4424,10 @@
           "tag": "factions",
           "access": "read",
           "scope": "factions.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3820,8 +4438,10 @@
           "tag": "factions",
           "access": "read",
           "scope": "factions.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -3832,8 +4452,10 @@
           "tag": "factions",
           "access": "read",
           "scope": "factions.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 404,
+          "probe_state": "not_found",
           "session_only": false
         },
         {
@@ -3843,9 +4465,11 @@
           "path": "/v1/factions/{id}",
           "tag": "factions",
           "access": "write",
-          "scope": "factions.view",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3855,9 +4479,11 @@
           "path": "/v1/factions/{id}/banner/remove",
           "tag": "factions",
           "access": "write",
-          "scope": "factions.view",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3867,9 +4493,11 @@
           "path": "/v1/factions/{id}/disband",
           "tag": "factions",
           "access": "write",
-          "scope": "factions.view",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3879,9 +4507,11 @@
           "path": "/v1/factions/{id}/experience",
           "tag": "factions",
           "access": "write",
-          "scope": "factions.view",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3891,9 +4521,11 @@
           "path": "/v1/factions/{id}/leader",
           "tag": "factions",
           "access": "write",
-          "scope": "factions.view",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3903,9 +4535,11 @@
           "path": "/v1/factions/{id}/members/{playerId}/kick",
           "tag": "factions",
           "access": "write",
-          "scope": "factions.view",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3915,9 +4549,11 @@
           "path": "/v1/factions/{id}/members/{playerId}/role",
           "tag": "factions",
           "access": "write",
-          "scope": "factions.view",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3927,9 +4563,11 @@
           "path": "/v1/factions/{id}/treasury",
           "tag": "factions",
           "access": "write",
-          "scope": "factions.view",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -3939,9 +4577,11 @@
           "path": "/v1/factions/{id}/upgrades",
           "tag": "factions",
           "access": "write",
-          "scope": "factions.view",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         }
       ],
@@ -3963,8 +4603,10 @@
           "tag": "playersPlatform",
           "access": "read",
           "scope": "players.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -3975,8 +4617,10 @@
           "tag": "playersPlatform",
           "access": "read",
           "scope": "players.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -3987,8 +4631,10 @@
           "tag": "playersPlatform",
           "access": "read",
           "scope": "players.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": 403,
+          "probe_state": "denied",
           "session_only": false
         },
         {
@@ -3998,9 +4644,11 @@
           "path": "/v1/platform/players/{steamId}/global-ban",
           "tag": "playersPlatform",
           "access": "write",
-          "scope": "players.view",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -4010,9 +4658,11 @@
           "path": "/v1/platform/players/{steamId}/global-ban/{sanctionId}",
           "tag": "playersPlatform",
           "access": "write",
-          "scope": "players.view",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -4023,8 +4673,10 @@
           "tag": "players",
           "access": "read",
           "scope": "players.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -4034,9 +4686,11 @@
           "path": "/v1/players/alt",
           "tag": "players",
           "access": "read",
-          "scope": "players.view",
+          "scope": "player.alts.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -4046,9 +4700,11 @@
           "path": "/v1/players/{id}",
           "tag": "players",
           "access": "read",
-          "scope": "players.view",
+          "scope": "player.view",
+          "scope_verified": true,
           "verified": true,
           "observed_status": 200,
+          "probe_state": "verified",
           "session_only": false
         },
         {
@@ -4057,10 +4713,12 @@
           "verb": "POST",
           "path": "/v1/players/{id}/age",
           "tag": "players",
-          "access": "write",
-          "scope": "player.notes.manage",
+          "access": "read",
+          "scope": "players.view",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -4070,9 +4728,11 @@
           "path": "/v1/players/{id}/balance",
           "tag": "players",
           "access": "write",
-          "scope": "player.notes.manage",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -4082,9 +4742,11 @@
           "path": "/v1/players/{id}/level",
           "tag": "players",
           "access": "write",
-          "scope": "player.notes.manage",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -4095,8 +4757,10 @@
           "tag": "players",
           "access": "write",
           "scope": "player.notes.manage",
+          "scope_verified": true,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         },
         {
@@ -4106,14 +4770,16 @@
           "path": "/v1/players/{id}/rpname",
           "tag": "players",
           "access": "write",
-          "scope": "player.notes.manage",
+          "scope": null,
+          "scope_verified": false,
           "verified": false,
           "observed_status": null,
+          "probe_state": "unprobed",
           "session_only": false
         }
       ],
-      "read": 6,
-      "write": 7,
+      "read": 7,
+      "write": 6,
       "verified": 3,
       "session_only": 0
     }

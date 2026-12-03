@@ -114,15 +114,7 @@ cannot drift from the contract:
 python tools/build_catalog.py     # spec/tools.json + docs/tools/index.html
 ```
 
-| Group | Tools | Read / write |
-|---|---|---|
-| Network and platform | 83 | 39 / 44 |
-| Addons and media | 67 | 21 / 46 |
-| Money | 48 | 18 / 30 |
-| Public surface | 29 | 27 / 2 |
-| Servers | 22 | 9 / 13 |
-| World content | 20 | 8 / 12 |
-| Moderation | 19 | 11 / 8 |
-| Items | 17 | 7 / 10 |
-| Factions | 15 | 5 / 10 |
-| Players | 13 | 6 / 7 |
+Counts, read/write splits and live-verification state live in the generated page:
+[`docs/tools/index.html`](docs/tools/index.html). It is rebuilt from
+`spec/tools.json`, so the numbers cannot drift; this README intentionally does
+not repeat them.

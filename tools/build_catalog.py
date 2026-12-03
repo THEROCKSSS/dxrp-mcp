@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -89,11 +90,12 @@ GROUPS: dict[str, tuple[str, str, str]] = {
     "publicGames": ("public", "Public surface", "Unauthenticated reads: servers, leaderboards, MOTD"),
 }
 
-# tag -> (read scope, write scope). Best-effort from the public scope list; a
-# per-operation map replaces this once the MCP server enforces scopes itself.
-TAG_SCOPE: dict[str, tuple[str, str]] = {
-    "players": ("players.view", "player.notes.manage"),
-    "playersPlatform": ("players.view", "players.view"),
+# tag -> (read scope, write scope). A `None` write scope means the public scope
+# table does not name one for that tag: the tool is emitted with `scope: null`
+# and `scope_verified: false`, and the server hides it unless explicitly allowed.
+TAG_SCOPE: dict[str, tuple[str, str | None]] = {
+    "players": ("players.view", None),
+    "playersPlatform": ("players.view", None),
     "sanctions": ("sanctions.view", "sanctions.issue"),
     "sanctionsPlatform": ("sanctions.view", "sanctions.issue"),
     "ranks": ("ranks.view", "ranks.edit"),
@@ -112,7 +114,7 @@ TAG_SCOPE: dict[str, tuple[str, str]] = {
     "entitlements": ("store.manage", "store.manage"),
     "entitlementsPlatform": ("store.manage", "store.manage"),
     "entitlementsAdministration": ("store.manage", "store.manage"),
-    "factions": ("factions.view", "factions.view"),
+    "factions": ("factions.view", None),
     "maps": ("maps.view", "maps.edit"),
     "gameModes": ("gamemodes.view", "gamemodes.edit"),
     "rulesets": ("rulesets.view", "rulesets.edit"),
@@ -155,6 +157,28 @@ TAG_SCOPE: dict[str, tuple[str, str]] = {
 
 READ_ONLY = {"GET"}
 
+if set(GROUPS) != set(TAG_SCOPE):
+    raise SystemExit(
+        "GROUPS and TAG_SCOPE disagree: "
+        f"groups-only {sorted(set(GROUPS) - set(TAG_SCOPE))}, "
+        f"scopes-only {sorted(set(TAG_SCOPE) - set(GROUPS))}"
+    )
+
+
+# Non-GET operations that only read or preview; they do not mutate state and do
+# not need the write confirmation.
+ACCESS_OVERRIDES: dict[str, str] = {
+    "playersV1_GetAccountAge": "read",
+    "inventoriesV1_BulkPreview": "read",
+    "gameModesV1_PreviewAddonUpgrade": "read",
+}
+
+
+def snake(name: str) -> str:
+    s = re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
+    s = re.sub(r"[^a-z0-9_]", "_", s)
+    return re.sub(r"_+", "_", s).strip("_")
+
 
 def path_name(tag: str, verb: str, path: str) -> str:
     """Fallback name when two operations share a method name: use the path."""
@@ -181,13 +205,49 @@ def tool_name(tag: str, operation_id: str) -> tuple[str, str]:
     base = re.sub(r"_?\d+$", "", snake)
     return f"dxrp_{tag.lower()}_{base}", f"dxrp_{tag.lower()}_{snake}"
 
-# Per-operation scope overrides, where one tag's write scope is not one value.
-OP_SCOPE = {
-    "sanction_player": "sanctions.issue",
-    "update_flags": "sanctions.issue",
-    "pardon": "sanctions.pardon",
-    "expire": "sanctions.pardon",
+# Per-operation scope overrides, keyed by operation id. These are the cases the
+# public scope table names explicitly; everything else inherits the tag pair.
+OP_SCOPE: dict[str, str] = {
+    "playersV1_Get": "player.view",
+    "playersV1_GetPlayersWithAlts": "player.alts.view",
+    "playersV1_SetNotes": "player.notes.manage",
+    "sanctionsV1_SanctionPlayer": "sanctions.issue",
+    "sanctionsV1_UpdateFlags": "sanctions.issue",
+    "sanctionsV1_Pardon": "sanctions.pardon",
+    "sanctionsV1_Expire": "sanctions.pardon",
+    "ranksV1_SetRanks": "ranks.assign",
+    "serversV1_ClearSnapshot": "snapshots.manage",
+    "serversV1_UploadSnapshot": "snapshots.manage",
 }
+
+
+def probe_state(status: int | None) -> str:
+    """Four probe outcomes, not two. A 403/404/500 was still probed."""
+    return {
+        200: "verified",
+        401: "session_only",
+        403: "denied",
+        404: "not_found",
+        500: "server_error",
+    }.get(status, "unprobed")
+
+
+def _generated_at(payload: dict) -> str:
+    """Stable timestamp: honour SOURCE_DATE_EPOCH, else keep the old value when
+    only the timestamp would change."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch:
+        return datetime.fromtimestamp(int(epoch), timezone.utc).isoformat(timespec="seconds")
+    if OUT_JSON.exists():
+        try:
+            old = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+            old_cmp = {k: v for k, v in old.items() if k != "generated_at"}
+            new_cmp = {k: v for k, v in payload.items() if k != "generated_at"}
+            if old_cmp == new_cmp and old.get("generated_at"):
+                return old["generated_at"]
+        except (ValueError, OSError):
+            pass
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def build() -> dict:
@@ -201,7 +261,9 @@ def build() -> dict:
 
     groups: dict[str, dict] = {}
     used_names: set[str] = set()
-    for op in inv["operations"]:
+    # Sorted by operation id so a collision suffix is reproducible regardless of
+    # the order the inventory happens to list the operations in.
+    for op in sorted(inv["operations"], key=lambda o: o["operation_id"]):
         slug, name, blurb = GROUPS[op["tag"]]
         read_scope, write_scope = TAG_SCOPE[op["tag"]]
         probe = probe_by_op.get(op["operation_id"], {})
@@ -219,18 +281,19 @@ def build() -> dict:
                 "session_only": 0,
             },
         )
-        is_read = op["verb"] in READ_ONLY
+        is_read = op["verb"] in READ_ONLY or ACCESS_OVERRIDES.get(op["operation_id"]) == "read"
         name, _fallback = tool_name(op["tag"], op["operation_id"])
         if name in used_names:
-            name = path_name(op["tag"], op["verb"], op["path"])
+            # Deterministic fallback: the NSwag digit stays in the name.
+            name = f"dxrp_{op['tag'].lower()}_{snake(op['operation_id'].split('V1_')[-1])}"
         n = 2
         while name in used_names:
-            name = path_name(op["tag"], op["verb"], op["path"]) + f"_{n}"
+            base = f"dxrp_{op['tag'].lower()}_{snake(op['operation_id'].split('V1_')[-1])}"
+            name = f"{base}_{n}"
             n += 1
         used_names.add(name)
-        op_suffix = op["operation_id"].split("V1_")[-1]
-        op_suffix = re.sub(r"(?<!^)(?=[A-Z])", "_", op_suffix).lower()
-        op_suffix = re.sub(r"_?\d+$", "", op_suffix)
+        scope = OP_SCOPE.get(op["operation_id"], read_scope if is_read else write_scope)
+        state = probe_state(status)
         tool = {
             "name": name,
             "operation_id": op["operation_id"],
@@ -238,10 +301,12 @@ def build() -> dict:
             "path": op["path"],
             "tag": op["tag"],
             "access": "read" if is_read else "write",
-            "scope": read_scope if is_read else OP_SCOPE.get(op_suffix, write_scope),
-            "verified": status == 200,
+            "scope": scope,
+            "scope_verified": scope is not None,
+            "verified": state == "verified",
             "observed_status": status,
-            "session_only": status == 401,
+            "probe_state": state,
+            "session_only": state == "session_only",
         }
         g["tools"].append(tool)
         g["read" if is_read else "write"] += 1
@@ -249,6 +314,12 @@ def build() -> dict:
             g["verified"] += 1
         if tool["session_only"]:
             g["session_only"] += 1
+
+    if len(used_names) != len(inv["operations"]):
+        raise SystemExit(
+            f"tool name collision: {len(used_names)} unique names for "
+            f"{len(inv['operations'])} operations"
+        )
 
     for g in groups.values():
         g["tools"].sort(key=lambda t: (t["path"], t["verb"]))
@@ -265,13 +336,15 @@ def build() -> dict:
         "session_only": sum(g["session_only"] for g in ordered),
         "groups": len(ordered),
     }
-    return {
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    payload = {
+        "generated_at": "",
         "source_bundle": inv["source"]["bundle"],
         "naming": "one tool per API operation: dxrp_<tag>_<operation>",
         "totals": totals,
         "groups": ordered,
     }
+    payload["generated_at"] = _generated_at(payload)
+    return payload
 
 
 # ---------------------------------------------------------------- html
@@ -354,11 +427,12 @@ PAGE = """<!doctype html>
   table {{ width: 100%; border-collapse: collapse; margin: 0 0 22px; }}
   th, td {{ text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); font-size: 13.5px; vertical-align: top; }}
   th {{ color: var(--ink-faint); font-weight: 500; }}
-  td.name {{ color: var(--ink); }}
+  td.name {{ color: var(--ink); overflow-wrap: anywhere; }}
   td.path {{ color: var(--ink-dim); }}
   .v {{ color: var(--read); }}
   .u {{ color: var(--ink-faint); }}
   .s {{ color: var(--accent); }}
+  .d {{ color: var(--write); }}
   .method {{ color: var(--ink-dim); }}
   .empty {{ padding: 22px 4px; color: var(--ink-faint); }}
   footer {{ margin-top: 40px; color: var(--ink-faint); font-size: 12.5px; }}
@@ -409,7 +483,11 @@ PAGE = """<!doctype html>
   <footer>
     Bucket definitions: <code>read</code> = GET, <code>write</code> = POST/PUT/PATCH/DELETE.
     <code>verified live</code> = a probe answered <code>200</code> with a real key;
-    <code>session</code> = the operation needs a portal session cookie, not an API key.
+    <code>session only</code> = needs a portal session cookie, not an API key;
+    <code>probed · denied/404/500</code> = the probe ran and the API answered that way;
+    <code>not probed</code> = no probe was recorded.
+    <code>scope null</code> = the public scope table does not name one; the MCP server
+    hides that tool unless <code>--allow-unverified-scopes</code> is set.
     Counts and rows are generated by <code>tools/build_catalog.py</code>; edit the mapping there,
     never this page.
   </footer>
@@ -418,7 +496,6 @@ PAGE = """<!doctype html>
   const q = document.getElementById('q');
   const hint = document.getElementById('hint');
   const groups = [...document.querySelectorAll('.group')];
-  const rows = [...document.querySelectorAll('tbody tr')];
   function apply() {{
     const term = q.value.trim().toLowerCase();
     let shown = 0;
@@ -431,7 +508,7 @@ PAGE = """<!doctype html>
       }});
       const anyGroupHit = !term || visible > 0 || g.querySelector('summary').textContent.toLowerCase().includes(term);
       g.style.display = anyGroupHit ? '' : 'none';
-      if (term) g.open = visible > 0;
+      if (term) g.open = visible > 0; else g.open = false;
       shown += visible;
     }});
     hint.textContent = term ? shown + ' matching tools' : '';
@@ -452,12 +529,15 @@ def render(catalog: dict) -> str:
         r_pct = (g["read"] / total * 100) if total else 0
         rows = []
         for t in g["tools"]:
-            if t["verified"]:
-                state = '<span class="v">verified</span>'
-            elif t["session_only"]:
-                state = '<span class="s">session only</span>'
-            else:
-                state = '<span class="u">not probed</span>'
+            label = {
+                "verified": ("v", "verified"),
+                "session_only": ("s", "session only"),
+                "denied": ("d", "probed · denied"),
+                "not_found": ("d", "probed · 404"),
+                "server_error": ("d", "probed · 500"),
+                "unprobed": ("u", "not probed"),
+            }.get(t.get("probe_state", "unprobed"), ("u", "not probed"))
+            state = f'<span class="{label[0]}">{label[1]}</span>'
             rows.append(
                 "<tr>"
                 f'<td class="name">{html.escape(t["name"])}</td>'
