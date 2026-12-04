@@ -1,5 +1,7 @@
 # DXRP MCP server
 
+<!-- mcp-name: io.github.therocksss/dxrp-mcp -->
+
 <p align="center">
   <img src="./assets/banner.svg" alt="DXRP MCP — every API operation, one tool: 333 tools, 10 groups, 154 read, 179 write, 74 verified live." width="100%">
 </p>
