@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Tests
+        run: uv run pytest
+      - name: Generated files are current
+        run: |
+          uv run python tools/gen_client.py --check
+          uv run python tools/build_svgs.py --check
+          uv run python tools/build_diagrams.py --check
+          uv run python tools/build_map.py --check
+          uv run python tools/build_official_coverage.py --check
+          uv run python tools/sync_package_data.py --check
+          uv run python tools/check_links.py
+          uv run python tools/check_docs.py
+      - name: Build wheel and smoke it
+        run: |
+          uv build
+          uvx --from dist/dxrp_mcp-*.whl dxrp-mcp --list-tools > /tmp/tools.json
+          python -c "import json; d=json.load(open('/tmp/tools.json')); assert d['version'] and d['count'] > 0"

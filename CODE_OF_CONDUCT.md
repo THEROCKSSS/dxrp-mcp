@@ -54,10 +54,10 @@ individual is officially representing the project in public spaces.
 ## Enforcement
 
 Report abusive, harassing, or otherwise unacceptable behaviour privately to the
-maintainer (Owen, via the Forgejo account that owns the repository). Do not open a
-public issue containing personal information. All complaints will be reviewed and
-investigated promptly and fairly. Maintainers are obligated to respect the privacy
-and security of the reporter.
+maintainer (Owen, via the repository profile or the GitHub account `THEROCKSSS`).
+Do not open a public issue containing personal information. All complaints will be
+reviewed and investigated promptly and fairly. Maintainers are obligated to respect
+the privacy and security of the reporter.
 
 ## Enforcement guidelines
 
