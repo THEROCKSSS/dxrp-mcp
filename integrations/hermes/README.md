@@ -17,7 +17,7 @@ resolves on PATH.
 uv tool install dxrp-mcp==1.0.1
 
 hermes plugins install \
-  "ssh://git@192.168.0.190:2222/agentsoul/dxrp-mcp.git/integrations/hermes"
+  "ssh://git@your-forgejo-host/agentsoul/dxrp-mcp.git/integrations/hermes"
 hermes plugins enable dxrp-mcp
 ```
 

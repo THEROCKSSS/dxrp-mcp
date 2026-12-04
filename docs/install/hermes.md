@@ -14,6 +14,10 @@ uv tool install dxrp-mcp==1.0.1
 dxrp-mcp
 ```
 
+For the portable plugin package, trust metadata and a verified subagent trace, see
+[`../plugin/index.html`](../plugin/index.html) and
+[`../../integrations/hermes/README.md`](../../integrations/hermes/README.md).
+
 Provide `DXRP_API_KEY` and `DXRP_TENANT` in the server's environment. Keep it
 read-only unless the task needs writes; then add `--allow-writes` and confirm each
 write explicitly.

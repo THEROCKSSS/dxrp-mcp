@@ -38,7 +38,7 @@ can be built with `uv build` and used via
 `uvx --from dist/dxrp_mcp-1.0.1-py3-none-any.whl dxrp-mcp --list-tools`.
 Client-specific instructions: [`docs/install/`](docs/install/README.md).
 Hermes users can install the portable package with
-`hermes plugins install "ssh://git@192.168.0.190:2222/agentsoul/dxrp-mcp.git/integrations/hermes"`.
+`hermes plugins install "ssh://git@your-forgejo-host/agentsoul/dxrp-mcp.git/integrations/hermes"`.
 The plugin package, its validation output and a live subagent call are documented at
 [`docs/plugin/index.html`](docs/plugin/index.html).
 

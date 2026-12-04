@@ -12,7 +12,7 @@
     --panel-2: #252117;
     --ink: #efe8db;
     --muted: #b4a892;
-    --faint: #817666;
+    --faint: #8d8172;
     --rule: #342e24;
     --accent: #d9a441;
     --read: #8ab47a;
@@ -142,7 +142,7 @@
   <div class="stats">
     <div class="stat"><div class="num">333</div><div class="label">API operations</div><div class="note">catalogued, grouped</div></div>
     <div class="stat"><div class="num">10</div><div class="label">tool groups</div><div class="note">players, servers, items…</div></div>
-    <div class="stat"><div class="num">31</div><div class="label">tools exposed</div><div class="note">this profile’s surface</div></div>
+    <div class="stat"><div class="num">31</div><div class="label">tools exposed</div><div class="note">of 333 · this profile</div></div>
     <div class="stat"><div class="num">6</div><div class="label">live servers returned</div><div class="note">by the subagent run</div></div>
   </div>
 
@@ -172,13 +172,13 @@ No errors, no truncation.</span></pre>
       <aside class="spec">
         <h3>What the agent loaded</h3>
         <table>
-          <tr><th>Package</th><td><code>integrations/hermes</code></td></tr>
-          <tr><th>Format</th><td>Agent Plugins v1</td></tr>
-          <tr><th>Plugin</th><td><code>dxrp-mcp</code> 1.0.1</td></tr>
-          <tr><th>Server</th><td><code>dxrp</code>, stdio</td></tr>
-          <tr><th>Trust</th><td><code>untrusted</code>; writes gated</td></tr>
-          <tr><th>Launch</th><td>installed <code>dxrp-mcp</code>, no fetch</td></tr>
-          <tr><th>Default</th><td>read-only</td></tr>
+          <tr><th scope="row">Package</th><td><code>integrations/hermes</code></td></tr>
+          <tr><th scope="row">Format</th><td>Agent Plugins v1</td></tr>
+          <tr><th scope="row">Plugin</th><td><code>dxrp-mcp</code> 1.0.1</td></tr>
+          <tr><th scope="row">Server</th><td><code>dxrp</code>, stdio</td></tr>
+          <tr><th scope="row">Trust</th><td><code>untrusted</code>; writes gated</td></tr>
+          <tr><th scope="row">Launch</th><td>installed <code>dxrp-mcp</code>, no fetch</td></tr>
+          <tr><th scope="row">Default</th><td>read-only</td></tr>
         </table>
       </aside>
     </div>
@@ -210,7 +210,7 @@ No errors, no truncation.</span></pre>
         <pre>uv tool install dxrp-mcp==1.0.1
 
 hermes plugins install \
-  "ssh://git@192.168.0.190:2222/agentsoul/dxrp-mcp.git/integrations/hermes"
+  "ssh://git@your-forgejo-host/agentsoul/dxrp-mcp.git/integrations/hermes"
 hermes plugins enable dxrp-mcp
 hermes plugins show dxrp-mcp</pre>
       </div>
