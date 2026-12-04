@@ -32,17 +32,23 @@ def load() -> tuple[dict, dict]:
 
 
 def surfaces(tools: list[dict]) -> tuple[list[dict], list[dict]]:
-    """Public (empty scope) and unverified (no scope) operations."""
+    """Empty-scope (likely public) and unverified (no scope) operations."""
     public = [tool for tool in tools if tool["scope"] == ""]
     unverified = [tool for tool in tools if tool["scope"] is None]
     return public, unverified
 
 
 def repo_error_codes() -> list[str]:
-    """Status codes documented in the tables of errors.md."""
+    """Status codes documented in the status and mutation tables of errors.md."""
     codes: set[str] = set()
+    in_status_section = False
     for line in ERRORS.read_text(encoding="utf-8").splitlines():
-        if line.startswith("|"):
+        if line.startswith("## "):
+            in_status_section = line.strip() in (
+                "## Status codes",
+                "## Error shapes by endpoint class",
+            )
+        elif in_status_section and line.startswith("|"):
             codes.update(re.findall(r"`(\d{3})`", line))
     return sorted(codes)
 
@@ -64,7 +70,11 @@ def build_coverage(catalog: dict, official: dict) -> str:
     tag_pages = [p for p in (ROOT / "docs/api/endpoints").glob("*.md") if p.name != "README.md"]
     unused = [scope for scope in scope_names if counts.get(scope, 0) == 0]
     public_examples = ", ".join(f"`{tool['verb']} {tool['path']}`" for tool in public[:5])
+    if len(public) > 5:
+        public_examples += " …"
     unverified_examples = ", ".join(f"`{tool['name']}`" for tool in unverified[:5])
+    if len(unverified) > 5:
+        unverified_examples += " …"
 
     lines: list[str] = []
     add = lines.append
@@ -85,7 +95,8 @@ def build_coverage(catalog: dict, official: dict) -> str:
         " creation, the two headers, the rate limit, the scope list and the basic status codes. It then"
         f' says outright: **"{official["explicit_gap"]}"** Its only endpoint example,'
         f" `{official['documented_examples'][0]['method']} {official['documented_examples'][0]['path']}`,"
-        " uses the wrong base path — the live route is `GET /v1/players`."
+        f" uses the wrong base path — the live route is"
+        f" `{example['method']} {example['path'].replace('/api/v1', '/v1')}`."
     )
     add("")
     add(
@@ -96,12 +107,18 @@ def build_coverage(catalog: dict, official: dict) -> str:
     )
     if unused:
         add("")
-        add(
-            "The exception is "
-            + ", ".join(f"`{scope}`" for scope in unused)
-            + ", which appears on the official page but matches no operation in the extracted portal"
-            " bundle (see [Scope parity](#scope-parity))."
-        )
+        if len(unused) == 1:
+            add(
+                f"The exception is `{unused[0]}`, which appears on the official page but matches no"
+                " operation in the extracted portal bundle (see [Scope parity](#scope-parity))."
+            )
+        else:
+            add(
+                "The exceptions are "
+                + ", ".join(f"`{scope}`" for scope in unused)
+                + ", which appear on the official page but match no operation in the extracted"
+                " portal bundle (see [Scope parity](#scope-parity))."
+            )
 
     add("")
     add("## What the official page covers")
@@ -147,9 +164,12 @@ def build_coverage(catalog: dict, official: dict) -> str:
             "Response schemas and observed statuses in the OpenAPI document.",
         ),
         (
-            "Public, unauthenticated surface",
+            "Empty-scope surface",
             "Says every request must be authenticated.",
-            f"{len(public)} operations have an empty scope: {public_examples}.",
+            (
+                f"{len(public)} operations have an empty scope: {public_examples}. Empty scope is not"
+                " proof of keyless access; verify with a keyless read before publishing."
+            ),
         ),
         (
             "Portal-session-only operations",
@@ -204,7 +224,7 @@ def build_coverage(catalog: dict, official: dict) -> str:
     add(
         f"| Endpoint examples | {len(official['documented_examples'])} | {totals['tools']} operations |"
     )
-    add("| Paths | 1 (wrong base path) | " + str(paths) + " |")
+    add(f"| Paths | {len(official['documented_examples'])} documented (wrong base path) | {paths} |")
     add(f"| Tags / groups | 0 | {tags} tags, {len(catalog['groups'])} MCP groups |")
     add(f"| Request/response schemas | 0 | OpenAPI 3.1 for {totals['tools']} operations |")
     add(
@@ -218,7 +238,7 @@ def build_coverage(catalog: dict, official: dict) -> str:
     add(
         f"| Language examples | {len(official['languages'])} | every endpoint page, in one language each |"
     )
-    add(f"| Public operations | not mentioned | {len(public)} |")
+    add(f"| Empty-scope operations | not mentioned | {len(public)} |")
     add(f"| Session-only operations | not mentioned | {totals['session_only']} |")
     add(f"| Live-verified operations | not mentioned | {totals['verified']} |")
     add(f"| Generated endpoint pages | 0 | {len(tag_pages)} tag pages |")
@@ -229,7 +249,7 @@ def build_coverage(catalog: dict, official: dict) -> str:
     add(
         "Every scope used by this catalog appears in the official scope table — no invented scopes."
         f" {len(scope_names) - len(unused)} of {len(scope_names)} published scopes gate at least one"
-        " operation. The one exception is marked **unused**."
+        " operation. Unused scopes are marked **unused**."
     )
     add("")
     add("| Scope | Official description | Tools | Status |")
@@ -251,13 +271,14 @@ def build_coverage(catalog: dict, official: dict) -> str:
     add(
         f"1. **Base path.** All {len(official['languages'])} examples use"
         f" `https://api.dxrp.net{example['path']}`. The live route is"
-        " `https://api.dxrp.net/v1/players`; `/api/v1/players` answers"
+        f" `https://api.dxrp.net{example['path'].replace('/api/v1', '/v1')}`;"
+        f" `{example['path']}` answers"
         ' `404 {"detail":"No such endpoint."}`. Replace `/api/v1/` with `/v1/` everywhere.'
     )
     add(
-        "2. **\"All requests must be authenticated\" is too broad.** The catalog has"
-        f" {len(public)} public operations with an empty scope. Split the docs into public requests"
-        " (no key) and keyed requests (both headers)."
+        "2. **\"All requests must be authenticated\" may be too broad.** The catalog has"
+        f" {len(public)} operations with an empty scope. Verify whether those accept keyless"
+        " requests, then split the docs into keyed, keyless and portal-session surfaces."
     )
     add(
         "3. **Tenant discovery.** The devtools recipe works, but it is brittle. `GET /v1/identity/me`"
@@ -362,7 +383,7 @@ def build_update(catalog: dict, official: dict) -> str:
         "+ GET /v1/players HTTP/1.1",
         "```",
         "",
-        "The same replacement applies to all five snippets:",
+        f"The same replacement applies to all {len(official['languages'])} snippets:",
         "",
         "```diff",
         "- https://api.dxrp.net/api/v1/players",
@@ -372,15 +393,15 @@ def build_update(catalog: dict, official: dict) -> str:
         "### 2. Correct the authentication claim",
         "",
         (
-            "The opening sentence says every request must be authenticated. That is not true for the "
-            "public surface: this catalog records "
-            f"{public} operations with an empty scope. Replace it with a three-way split."
+            "The opening sentence says every request must be authenticated. That may be too broad:"
+            f" the catalog records {public} operations with an empty scope. Verify whether those"
+            " accept keyless requests, then replace it with a three-way split."
         ),
         "",
         "```markdown",
-        "Most requests need two headers: `X-Api-Key` and `X-Tenant`. Public operations (for",
-        "example `GET /v1/public/announcements`) need no key. Portal-session operations cannot be",
-        "called with an API key at all; use the portal.",
+        "Most requests need two headers: `X-Api-Key` and `X-Tenant`. Operations with an empty",
+        "scope in the portal bundle may accept keyless requests; verify before publishing. Portal-",
+        "session operations cannot be called with an API key at all; use the portal.",
         "```",
         "",
         "### 3. Replace the devtools tenant recipe with an API call",

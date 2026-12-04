@@ -16,7 +16,7 @@
       "name": "Authentication",
       "covers": "`X-Api-Key` and `X-Tenant` headers; tenant discovery through the browser Network tab.",
       "status": "Partly correct",
-      "fill": "`authentication.md` gives the identity endpoint and explains public requests."
+      "fill": "`authentication.md` gives the identity endpoint and explains empty-scope operations."
     },
     {
       "name": "Rate limiting",

@@ -19,7 +19,7 @@ The page uses `/api/v1/players` in the authentication block and in every languag
 + GET /v1/players HTTP/1.1
 ```
 
-The same replacement applies to all five snippets:
+The same replacement applies to all 5 snippets:
 
 ```diff
 - https://api.dxrp.net/api/v1/players
@@ -28,12 +28,12 @@ The same replacement applies to all five snippets:
 
 ### 2. Correct the authentication claim
 
-The opening sentence says every request must be authenticated. That is not true for the public surface: this catalog records 29 operations with an empty scope. Replace it with a three-way split.
+The opening sentence says every request must be authenticated. That may be too broad: the catalog records 29 operations with an empty scope. Verify whether those accept keyless requests, then replace it with a three-way split.
 
 ```markdown
-Most requests need two headers: `X-Api-Key` and `X-Tenant`. Public operations (for
-example `GET /v1/public/announcements`) need no key. Portal-session operations cannot be
-called with an API key at all; use the portal.
+Most requests need two headers: `X-Api-Key` and `X-Tenant`. Operations with an empty
+scope in the portal bundle may accept keyless requests; verify before publishing. Portal-
+session operations cannot be called with an API key at all; use the portal.
 ```
 
 ### 3. Replace the devtools tenant recipe with an API call

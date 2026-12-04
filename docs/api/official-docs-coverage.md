@@ -18,7 +18,7 @@ The exception is `players.view_incognito`, which appears on the official page bu
 | Section | What it says | Verdict | Where this repo fills it |
 |---|---|---|---|
 | **Creating an API key** | Portal path, description/expiry/scopes fields, one-time display, revoke and revoke-all. | Accurate | Repeated in `authentication.md` with the same one-time-display warning. |
-| **Authentication** | `X-Api-Key` and `X-Tenant` headers; tenant discovery through the browser Network tab. | Partly correct | `authentication.md` gives the identity endpoint and explains public requests. |
+| **Authentication** | `X-Api-Key` and `X-Tenant` headers; tenant discovery through the browser Network tab. | Partly correct | `authentication.md` gives the identity endpoint and explains empty-scope operations. |
 | **Rate limiting** | 10 requests per 10 seconds per key; `429` with `Retry-After`. | Accurate | `errors.md` and the server's shared `RateLimiter` implement the same budget. |
 | **Permissions** | Wildcard plus the named scopes below, one-line descriptions, no endpoint mapping. | Names correct, mapping absent | `scopes.md` maps each scope to operations; this report counts tools per scope. |
 | **Endpoints** | Says the full endpoint schema is not documented yet and suggests using browser devtools. | Gap | `spec/openapi.yaml`, 59 tag pages under `endpoints/`, and the searchable tool map. |
@@ -33,11 +33,11 @@ The exception is `players.view_incognito`, which appears on the official page bu
 | **Method and path per operation** | Not published. | `263` paths across `59` tags, also in [endpoints/](endpoints/README.md) and the searchable [tool map](../map/index.html). |
 | **Request bodies, path/query parameters** | Not published. | OpenAPI 3.1 schemas generated from the portal bundle. |
 | **Response models and per-operation status codes** | Not published. | Response schemas and observed statuses in the OpenAPI document. |
-| **Public, unauthenticated surface** | Says every request must be authenticated. | 29 operations have an empty scope: `GET /v1/public/announcements`, `GET /v1/public/balances/top`, `GET /v1/public/changelog`, `GET /v1/public/checkout`, `GET /v1/public/gamemode/default`. |
+| **Empty-scope surface** | Says every request must be authenticated. | 29 operations have an empty scope: `GET /v1/public/announcements`, `GET /v1/public/balances/top`, `GET /v1/public/changelog`, `GET /v1/public/checkout`, `GET /v1/public/gamemode/default` …. Empty scope is not proof of keyless access; verify with a keyless read before publishing. |
 | **Portal-session-only operations** | Not mentioned; an API key cannot reach them. | 39 operations marked `session_only`, hidden behind `--include-session-only`. |
 | **Scope-to-operation mapping** | Scope descriptions only, no endpoints attached. | [scopes.md](scopes.md) plus the count table below. |
 | **Write safety** | Not mentioned. | Writes are hidden unless `--allow-writes`; each needs `confirm=true` or `dry_run=true`. |
-| **Unverified write scopes** | No way to tell which scopes are authoritative. | 15 write operations have no scope in the bundle: `dxrp_factions_cleanup`, `dxrp_factions_update`, `dxrp_factions_remove_banner`, `dxrp_factions_disband`, `dxrp_factions_grant_experience`; `--allow-unverified-scopes` is required. |
+| **Unverified write scopes** | No way to tell which scopes are authoritative. | 15 write operations have no scope in the bundle: `dxrp_factions_cleanup`, `dxrp_factions_update`, `dxrp_factions_remove_banner`, `dxrp_factions_disband`, `dxrp_factions_grant_experience` …; `--allow-unverified-scopes` is required. |
 | **Error envelope** | Bare status codes only. | [errors.md](errors.md): RFC 7807 `problem+json`, `traceId`, 204/409, Cloudflare 1010. |
 | **Language examples** | 5 snippets for one endpoint. | Every endpoint page carries a correct `/v1` example. |
 | **Provenance and verification** | None. | [provenance.md](provenance.md): bundle URL, extraction date, probe state per operation. |
@@ -47,20 +47,20 @@ The exception is `players.view_incognito`, which appears on the official page bu
 | Measure | Official page | This reference |
 |---|---|---|
 | Endpoint examples | 1 | 333 operations |
-| Paths | 1 (wrong base path) | 263 |
+| Paths | 1 documented (wrong base path) | 263 |
 | Tags / groups | 0 | 59 tags, 10 MCP groups |
 | Request/response schemas | 0 | OpenAPI 3.1 for 333 operations |
 | Scopes | 32 + `*` | 31 used; 1 published but unused |
 | Status codes | 8 | 10 (main and mutation tables) |
 | Language examples | 5 | every endpoint page, in one language each |
-| Public operations | not mentioned | 29 |
+| Empty-scope operations | not mentioned | 29 |
 | Session-only operations | not mentioned | 39 |
 | Live-verified operations | not mentioned | 74 |
 | Generated endpoint pages | 0 | 59 tag pages |
 
 ## Scope parity
 
-Every scope used by this catalog appears in the official scope table — no invented scopes. 31 of 32 published scopes gate at least one operation. The one exception is marked **unused**.
+Every scope used by this catalog appears in the official scope table — no invented scopes. 31 of 32 published scopes gate at least one operation. Unused scopes are marked **unused**.
 
 | Scope | Official description | Tools | Status |
 |---|---|---:|---|
@@ -102,7 +102,7 @@ Every scope used by this catalog appears in the official scope table — no inve
 ## Corrections the official page needs
 
 1. **Base path.** All 5 examples use `https://api.dxrp.net/api/v1/players`. The live route is `https://api.dxrp.net/v1/players`; `/api/v1/players` answers `404 {"detail":"No such endpoint."}`. Replace `/api/v1/` with `/v1/` everywhere.
-2. **"All requests must be authenticated" is too broad.** The catalog has 29 public operations with an empty scope. Split the docs into public requests (no key) and keyed requests (both headers).
+2. **"All requests must be authenticated" may be too broad.** The catalog has 29 operations with an empty scope. Verify whether those accept keyless requests, then split the docs into keyed, keyless and portal-session surfaces.
 3. **Tenant discovery.** The devtools recipe works, but it is brittle. `GET /v1/identity/me` returns `roles` such as `["<tenant>:rank:apikey"]`; the prefix is the tenant. Document that instead, or alongside the devtools method.
 4. **Error envelope.** The table lists status codes only. Real errors are RFC 7807 `application/problem+json` with a `traceId`; add a sample, 204 and 409, and note that an unauthenticated request can 404 before it reaches the route.
 5. **Scope table.** It is a name list, not a permission map. Link each scope to the operations it gates. Clarify `portal.access` (portal session, not API keys) and `players.view_incognito` (0 operations in the bundle).
