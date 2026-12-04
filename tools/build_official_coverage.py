@@ -53,7 +53,7 @@ def repo_error_codes() -> list[str]:
     codes: set[str] = set()
     in_status_section = False
     for line in ERRORS.read_text(encoding="utf-8").splitlines():
-        if line.startswith("##"):
+        if line.startswith("## "):
             in_status_section = line.strip() in (
                 "## Status codes",
                 "## Error shapes by endpoint class",
@@ -79,10 +79,16 @@ def build_coverage(catalog: dict, official: dict) -> str:
     # Same basis as totals["session_only"]: session-only tools are excluded.
     read_only = sum(1 for tool in tools if tool["access"] == "read" and not tool["session_only"])
     repo_codes = repo_error_codes()
-    if named + len(public) + len(unverified) != totals["tools"]:
-        raise ValueError("scope split does not add up to catalog totals")
     if not repo_codes:
         raise ValueError("no status codes found in docs/api/errors.md")
+    if not {"200", "500"} <= set(repo_codes):
+        raise ValueError("status tables are missing core codes")
+    if named + len(public) + len(unverified) != totals["tools"]:
+        raise ValueError("scope split does not add up to catalog totals")
+    if any(tool["access"] != "write" for tool in unverified):
+        raise ValueError("unverified scope bucket contains a non-write operation")
+    if read_only != totals["read"] - totals["session_only"]:
+        raise ValueError("read-only count does not equal read minus session-only")
     tags = len({tool["tag"] for tool in tools})
     paths = len({tool["path"] for tool in tools})
     tag_pages = [p for p in (ROOT / "docs/api/endpoints").glob("*.md") if p.name != "README.md"]
@@ -290,6 +296,8 @@ def build_coverage(catalog: dict, official: dict) -> str:
             status = "**unused**"
         elif key_callable == 0:
             status = "session-only"
+        elif session_counts.get(scope, 0):
+            status = f"{session_counts[scope]} session-only"
         else:
             status = "—"
         add(f"| `{scope}` | {scopes[scope]} | {count} | {key_callable} | {status} |")
@@ -307,8 +315,8 @@ def build_coverage(catalog: dict, official: dict) -> str:
         f"1. **Base path.** All {len(official['languages'])} examples use"
         f" `https://api.dxrp.net{example['path']}`. The live route is"
         f" `https://api.dxrp.net{live_path}`;"
-        f" `{example['path']}` answers"
-        ' `404 {"detail":"No such endpoint."}`. Replace `/api/v1/` with `/v1/` everywhere.'
+        f" `{example['path']}` answers `404 {{\"detail\":\"No such endpoint.\"}}`."
+        f" Replace `{example['wrong_base_prefix']}/v1/` with `/v1/` everywhere."
     )
     add(
         "2. **\"All requests must be authenticated\" may be too broad.** The catalog has"
@@ -412,11 +420,11 @@ def build_update(catalog: dict, official: dict) -> str:
         "",
         "## Blocking fixes",
         "",
-        "### 1. Replace `/api/v1` with `/v1`",
+        f"### 1. Replace `{example['wrong_base_prefix']}/v1` with `/v1`",
         "",
         (
             f"The page uses `{example['path']}` in the authentication block and in every language"
-            " example. The live API serves `/v1`; the `/api/v1` path answers"
+            f" example. The live API serves `/v1`; the `{example['wrong_base_prefix']}/v1` path answers"
             ' `404 {"detail":"No such endpoint."}`.'
         ),
         "",

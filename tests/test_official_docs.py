@@ -51,11 +51,9 @@ def test_official_example_records_the_wrong_base_path() -> None:
 
 def test_live_path_matches_the_documented_example() -> None:
     example = _official()["documented_examples"][0]
-    if example["path"].startswith(example["wrong_base_prefix"] + "/"):
-        expected_live = example["path"][len(example["wrong_base_prefix"]) :]
-    else:
-        expected_live = ""
-    assert expected_live == example["live_path"], (
+    prefix = example["wrong_base_prefix"]
+    assert example["path"].startswith(prefix + "/"), "snapshot changed: wrong_base_prefix mismatch"
+    assert example["path"][len(prefix) :] == example["live_path"], (
         "documented path and live_path disagree"
     )
 

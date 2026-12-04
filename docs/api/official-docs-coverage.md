@@ -64,7 +64,7 @@ Every scope used by this catalog appears in the official scope table — no inve
 
 | Scope | Official description | Tools | Key-callable | Status |
 |---|---|---:|---:|---|
-| `portal.access` | Portal access | 27 | 25 | — |
+| `portal.access` | Portal access | 27 | 25 | 2 session-only |
 | `servers.view` | View servers | 7 | 7 | — |
 | `servers.edit` | Edit servers | 6 | 6 | — |
 | `ranks.view` | View ranks | 3 | 3 | — |
@@ -77,12 +77,12 @@ Every scope used by this catalog appears in the official scope table — no inve
 | `sanctions.view` | View sanctions | 2 | 2 | — |
 | `sanctions.issue` | Issue sanctions | 2 | 2 | — |
 | `sanctions.pardon` | Pardon sanctions | 2 | 2 | — |
-| `audit.view` | View audit logs | 7 | 6 | — |
-| `network.settings.edit` | Edit network settings | 55 | 32 | — |
-| `announcements.edit` | Edit announcements | 7 | 4 | — |
+| `audit.view` | View audit logs | 7 | 6 | 1 session-only |
+| `network.settings.edit` | Edit network settings | 55 | 32 | 23 session-only |
+| `announcements.edit` | Edit announcements | 7 | 4 | 3 session-only |
 | `items.view` | View items | 8 | 8 | — |
 | `items.manage` | Manage items | 9 | 9 | — |
-| `addons.view` | View addons | 17 | 10 | — |
+| `addons.view` | View addons | 17 | 10 | 7 session-only |
 | `addons.edit` | Edit addons | 38 | 38 | — |
 | `gamemodes.view` | View game modes | 3 | 3 | — |
 | `gamemodes.edit` | Edit game modes | 4 | 4 | — |
@@ -93,7 +93,7 @@ Every scope used by this catalog appears in the official scope table — no inve
 | `player.alts.view` | View player alts | 1 | 1 | — |
 | `player.notes.manage` | Manage player notes | 1 | 1 | — |
 | `ranks.assign` | Assign ranks | 1 | 1 | — |
-| `store.manage` | Manage store | 48 | 45 | — |
+| `store.manage` | Manage store | 48 | 45 | 3 session-only |
 | `backups.manage` | Manage backups | 4 | 4 | — |
 | `apikeys.manage` | Manage API keys | 8 | 8 | — |
 
