@@ -1,6 +1,6 @@
 # Hermes plugin package
 
-This directory is a portable **Agent Plugins v1** package for the lab Forgejo. External users can install the CLI from PyPI; the plugin path below needs the Forgejo host. Hermes installs it as a
+This directory is a portable **Agent Plugins v1** package for the public GitHub mirror and the lab Forgejo. The plugin path below uses the GitHub shorthand. Hermes installs it as a
 plugin, reads `mcp.json`, and launches the `dxrp-mcp` stdio server.
 
 | File | Purpose |
@@ -17,10 +17,7 @@ resolves on PATH.
 uv tool install dxrp-mcp==1.0.1
 # uv tool installs into ~/.local/bin; make sure Hermes sees it
 export PATH="$HOME/.local/bin:$PATH"
-export FORGEJO_HOST=your-forgejo-host
-
-hermes plugins install \
-  "ssh://git@${FORGEJO_HOST}/agentsoul/dxrp-mcp.git/integrations/hermes"
+hermes plugins install THEROCKSSS/dxrp-mcp/integrations/hermes --ref 0278cdea425cd0b672364053c1f31af766d178ec  # v1.0.1
 hermes plugins enable dxrp-mcp
 ```
 

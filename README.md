@@ -48,18 +48,17 @@ by default). Set `DXRP_API_KEY` and `DXRP_TENANT` to call the API. A local wheel
 can be built with `uv build` and used via
 `uvx --from dist/dxrp_mcp-1.0.1-py3-none-any.whl dxrp-mcp --list-tools`.
 Client-specific instructions: [`docs/install/`](docs/install/README.md).
-Hermes users on the lab Forgejo can install the portable package:
+Hermes users can install the portable package from the public GitHub mirror:
 
 ```bash
 uv tool install dxrp-mcp==1.0.1
 # uv tool installs into ~/.local/bin; make sure the PATH Hermes sees includes it
 export PATH="$HOME/.local/bin:$PATH"
-export FORGEJO_HOST=your-forgejo-host
-hermes plugins install "ssh://git@${FORGEJO_HOST}/agentsoul/dxrp-mcp.git/integrations/hermes"
+hermes plugins install THEROCKSSS/dxrp-mcp/integrations/hermes --ref 0278cdea425cd0b672364053c1f31af766d178ec  # v1.0.1
 hermes plugins enable dxrp-mcp
 ```
 
-The plugin package, its validation output and a live subagent call are documented at
+The plugin is pinned to the commit tagged `v1.0.1`, so it matches the CLI version installed above. The package, its validation output and a live subagent call are documented at
 [`docs/plugin/index.html`](docs/plugin/index.html).
 
 ## Why the docs exist at all
