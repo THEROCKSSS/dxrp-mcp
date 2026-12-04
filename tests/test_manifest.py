@@ -21,7 +21,12 @@ def test_name_is_reverse_dns():
     # rejected lowercase namespace cannot slip through.
     assert re.fullmatch(r"io\.github\.[A-Za-z0-9-]+/[a-z0-9][a-z0-9._-]*", MANIFEST["name"])
     assert MANIFEST["name"] == "io.github.THEROCKSSS/dxrp-mcp"
-    assert MANIFEST["name"].count("/") == 1
+
+
+def test_readme_marker_matches_manifest():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    marker = re.search(r"<!--\s*mcp-name:\s*(\S+)\s*-->", readme)
+    assert marker and marker.group(1) == MANIFEST["name"]
 
 
 def test_version_tracks_the_package():

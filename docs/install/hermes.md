@@ -56,10 +56,10 @@ executes a package at launch, so the PyPI name cannot be squatted between instal
 and use. Install the CLI first:
 
 ```bash
-# from PyPI
-uv tool install dxrp-mcp==1.0.1
-# or from the local wheel
+# from the local wheel
 uv tool install dist/dxrp_mcp-1.0.1-py3-none-any.whl
+# once 1.0.1 is on PyPI
+uv tool install dxrp-mcp==1.0.1
 ```
 
 If `uv tool`'s bin directory is not on the Hermes PATH, override the server entry
