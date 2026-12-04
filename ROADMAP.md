@@ -1,101 +1,98 @@
 # Roadmap
 
-Six phases. Each one is usable on its own; nothing later is required to get
-value from what came before.
+The MCP server is released and in active development. The next two major versions
+are planned here so contributors can see where the project is going; they are not
+tagged until their features exist.
 
-## Phase 0 — API reference (done)
+## v1.0 — shipped
 
-- [x] Extract every operation from the portal's generated client
-  (`tools/extract_from_portal.py`) — 333 operations, 263 paths, 321 DTOs
-- [x] Probe the live API and record response shapes (`tools/probe_api.py`)
-- [x] Generate `spec/openapi.yaml` and `docs/api/endpoints/*.md`
-- [x] Document auth, tenancy, scopes, errors and the Cloudflare gotcha
-- [x] Write the MCP server and Discord bot designs
+- [x] Every extracted DXRP operation is one MCP tool: 333 operations, 10 groups.
+- [x] Read-only by default; writes opt-in with `--allow-writes` and `confirm=true`.
+- [x] stdio and Streamable HTTP; MCP protocol 2026-07-28 and the older handshake.
+- [x] PyPI package, MCP Registry entry, portable Hermes plugin, generated SVG maps.
+- [x] Self-hosted CI: tests, generated-file checks, wheel build, install-and-smoke.
 
-Outstanding in this phase:
+The public entry points are [PyPI](https://pypi.org/project/dxrp-mcp/), the
+[MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.THEROCKSSS/dxrp-mcp),
+and this repository.
 
-- [ ] Probe the operations that need an id the current tenant does not have
-  (maps, backups, media, polysta, some admin routes) — marked `unprobed` in the
-  endpoint pages
-- [ ] Recover field *types* for DTOs whose types the JS bundle erases — the
-  probe records them from live values, the rest read `unknown`
-- [ ] Add a CI job that regenerates the inventory weekly and fails when the
-  bundle hash changes, so a portal release opens a PR instead of rotting the docs
+## v2.0 — Admin Discord bot (planned, not started)
 
-## Phase 1 — typed client + MCP server (implemented)
+**This is a separate project, not part of the MCP release. No bot code ships in
+this repository yet.** The goal is to let operators run a DXRP network from
+Discord without opening the dashboard or joining the game server.
 
-- [x] `src/dxrp_client` — generated from `spec/inventory.json`: one function per
-  operation, token-bucket rate limiter, jittered retry, typed errors
-- [x] `src/dxrp_mcp` — stdio server exposing all 333 operations as tools
-- [x] Scope-aware tool exposure from `GET /v1/identity/me`
-- [x] Resources: `dxrp://catalog`, `dxrp://players/online`, `dxrp://servers`
-- [x] Prompts: `who_is_online`, `investigate_player`
-- [x] Contract tests against `spec/probes.json`; live smoke test behind `DXRP_LIVE=1`
+### Operator identity and ranks
 
-Still open from the original design:
+- Map Discord roles to DXRP staff roles and ranks.
+- Gate destructive commands by a configurable operator role, not by Discord
+  permissions alone.
+- Optional role sync for staff onboarding and offboarding.
+- Every command records who ran it, the DXRP response, and the API `traceId`.
 
-- [ ] `dxrp://openapi` resource (the whole contract without tool calls)
-- [ ] `dxrp://server/{id}/status` resource template
-- [ ] `moderation_report` prompt
-- [ ] Per-class response cache (players 30 s, servers 15 s, ranks/maps 5 min)
+### Player / team ID linking
 
-**Done when:** an agent answers "what players are on?" with a real roster, and a
-tool the key cannot use never appears in the tool list. Both hold with
-`DXRP_LIVE=1` and a real key.
+- `/link steamid 7656119…` — paste a SteamID64.
+- `/link profile https://steamcommunity.com/profiles/…` — paste a Steam profile URL.
+- `/link @user 7656119…` — staff links another member (audited).
+- **Link with Steam** button — Steam OpenID flow, then confirm the returned ID.
+- Auto-detect a SteamID or profile URL in a ticket message and offer a one-click
+  confirmation; never silently bind an identity.
+- Store `discord_user_id → steam_id` per tenant and show the linked player in
+  tickets, sanctions, balance and audit views.
 
-## Phase 2 — moderation tools (write path implemented)
+The current API exposes player, sanction, balance and server operations but no
+ticket or team endpoint; the bot owns the Discord/Steam mapping and ticket store.
 
-- [x] Write path with `confirm` gating and a dry-run mode
-- [x] Sanctions, player notes, balance, level and rank operations exposed as
-  generated tools (one per API operation, not curated per action)
-- [ ] Every write returns the API `traceId` and writes an append-only local
-  audit line — `traceId` is surfaced on errors; the local audit line is not built
+### Moderation and economy
 
-**Done when:** a moderation action can be performed by an agent and traced back
-to one API response.
+The API already has the operations; the bot will wrap them in Discord-native
+confirmation flows rather than exposing raw API calls:
 
-## Phase 3 — Discord bot (optional side project)
+- `dxrp_playersplatform_global_ban` and `dxrp_playersplatform_remove_global_ban`
+- `dxrp_sanctions_sanction_player`, `dxrp_sanctions_pardon`, `dxrp_sanctions_expire`
+- `dxrp_players_set_balance`, `dxrp_factions_adjust_balance`, `dxrp_public_get_top_balances`
+- Server restart, broadcast and online roster commands
+- Two-step confirm buttons, modals for reasons/durations, and an append-only audit tail
 
-**Optional.** The MCP server is the primary product. The bot is a convenience
-front-end for people who live in Discord; nothing here is required to use the
-MCP tools.
+### Tickets and Discord features
 
-- [ ] `/online`, `/server`, `/player`, `/leaderboard`
-- [ ] Operator panel: restart, broadcast
-- [ ] Sanctions builder + audit tail
-- [ ] Balance/level/rank writes with the two-step confirmation
+- Ticket threads/channels with linked Steam ID, player summary and transcript.
+- Buttons, select menus and modals for common operator actions.
+- Mod log channel, scheduled broadcasts, role menus and join/leave notices.
+- Permission checks against the bot's operator map before any write.
 
-Design: [docs/plan/discord-bot.md](docs/plan/discord-bot.md). Tracked separately
-and not part of the v1.0.0 MCP release.
+### v2 release slices
 
-## Phase 4 — operations surface (generic tools available)
+| Slice | Scope |
+|---|---|
+| v2.0 | Link identity, operator roles, `/online`, `/player`, `/server`, read-only player cards |
+| v2.1 | Sanctions: ban/global ban/pardon/expire, audit tail |
+| v2.2 | Economy: balance, grant/deduct, faction treasury, leaderboard |
+| v2.3 | Tickets, Steam-ID context, role sync, scheduled announcements |
 
-- [x] Server, gamemode and world operations exposed as generated tools
-- [ ] Scheduled broadcast/restart windows
-- [ ] Alerting: sanction spikes, server down, staff-action digest
+Detailed plan: [`docs/roadmap/v2-admin-discord.md`](docs/roadmap/v2-admin-discord.md).
 
-## Phase 5 — release readiness (current)
+## v3.0 — Network operations (planned)
 
-- [x] Package the client and server (`pyproject.toml` build backend, entry point,
-  package data) so `uvx` / `pipx` can run it without a checkout
-- [x] Move the server onto the official MCP SDK and support the current protocol
-  revision alongside the older handshake clients
-- [x] stdio plus Streamable HTTP transport
-- [x] Read-only default; writes opt-in behind `--allow-writes` plus `confirm`
-- [x] Toolset scoping and a measured listing budget (the full catalog is 301 KB)
-- [x] Hide `session_only` operations from an API-key server
-- [x] `dxrp-mcp doctor` for identity, tenant and scope diagnosis
-- [ ] CI: tests, generated-file checks, wheel build, install-and-smoke
-- [x] `AGENTS.md` + generated `CLAUDE.md`, architecture and client install docs
-- [x] Generated SVG diagrams, including a map of all 333 endpoints grouped by tool
-  category
-- [ ] `v1.0.0` tag, release assets, PyPI package, MCP Registry listing
+- Scheduled restart/broadcast windows and maintenance notices.
+- Alerting for sanction spikes, server outages and staff-action digests.
+- Multi-server and multi-tenant operator views with explicit tenant boundaries.
+- Approval workflows for high-impact actions.
+- Optional dashboard bridge for teams that want both Discord and a web surface.
 
-**Done when:** a stranger installs the server from PyPI, connects it to a client,
-and gets a live roster with only a DXRP key and tenant set.
+Detailed plan: [`docs/roadmap/v3-network-operations.md`](docs/roadmap/v3-network-operations.md).
+
+## How releases happen
+
+- v1.x is the MCP server: patch releases for fixes, no breaking tool renames.
+- v2.x is the admin Discord bot, released in the slices above.
+- v3.x is the operations layer.
+- A version is tagged only when its slice is implemented, tested, documented and
+  reviewed. The roadmap is a plan, not a promise that a feature ships on a date.
 
 ## Deliberately out of scope
 
-- Backup **restore** and API-key management as agent tools — portal-only.
+- Backup restore and API-key management as agent tools — portal-only.
 - Cross-tenant administration. One key, one tenant.
-- Anything that writes without a human-confirmable confirmation step.
+- Any write without a human-confirmable confirmation step.

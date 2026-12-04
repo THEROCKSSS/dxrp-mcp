@@ -10,6 +10,9 @@
 | [`plan/discord-bot.md`](plan/discord-bot.md) | human | Optional Discord bot design (not part of 1.0) |
 | [`tools/index.html`](tools/index.html) | human | Browsable tool catalog |
 | [`plugin/index.html`](plugin/index.html) | human | Hermes plugin package, validation and live subagent trace |
+| [`roadmap/index.html`](roadmap/index.html) | human | Visual v1 → v3 roadmap |
+| [`roadmap/v2-admin-discord.md`](roadmap/v2-admin-discord.md) | human | Planned admin Discord bot, Steam-ID linking and operator features |
+| [`roadmap/v3-network-operations.md`](roadmap/v3-network-operations.md) | human | Planned scheduled operations, alerting and approvals |
 | [`map/index.html`](map/index.html) | human | Searchable, filterable map of all 333 tools |
 | [`install/README.md`](install/README.md) | human | Install in a generic client, Claude Desktop, Codex, Hermes |
 | [`install/vscode.md`](install/vscode.md) | human | VS Code `mcp.json` with secret inputs |

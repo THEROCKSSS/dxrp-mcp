@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DXRP MCP roadmap: v1 to v3</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --paper: #15130f;
+    --panel: #1d1a14;
+    --ink: #efe8db;
+    --muted: #b4a892;
+    --faint: #8d8172;
+    --rule: #342e24;
+    --accent: #d9a441;
+    --green: #8ab47a;
+    --blue: #8aa9c8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 28px 76px; }
+  .masthead { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+  .brand { font-family: Georgia, serif; font-size: 18px; }
+  .stamp { color: var(--faint); font-size: 12.5px; }
+  h1 { margin: 36px 0 0; font-family: Georgia, serif; font-weight: 500; font-size: clamp(38px, 6vw, 62px); line-height: 1.04; letter-spacing: -0.025em; max-width: 900px; }
+  .lede { margin: 20px 0 0; max-width: 66ch; color: var(--muted); font-size: 17px; }
+  .lede strong { color: var(--ink); font-weight: 500; }
+  .versions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 34px; }
+  .version { background: var(--panel); padding: 22px 20px; }
+  .version .v { font-family: Georgia, serif; font-size: 30px; line-height: 1; color: var(--accent); }
+  .version .status { margin-top: 8px; color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .version h2 { margin: 12px 0 6px; font-family: Georgia, serif; font-size: 21px; font-weight: 500; }
+  .version p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .version.shipped .v { color: var(--green); }
+  .version.planned .v { color: var(--blue); }
+  section { margin-top: 52px; }
+  .section-head { border-bottom: 1px solid var(--rule); padding-bottom: 10px; display: flex; justify-content: space-between; gap: 24px; align-items: baseline; }
+  h2 { margin: 0; font-family: Georgia, serif; font-size: 28px; font-weight: 500; }
+  .aside { color: var(--faint); font-size: 12.5px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--rule); padding: 18px; }
+  .card h3 { margin: 0 0 7px; font-family: Georgia, serif; font-size: 18px; font-weight: 500; }
+  .card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .card ul { margin: 9px 0 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+  .card li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 13.5px; }
+  th { color: var(--faint); font-weight: 500; }
+  td { color: var(--muted); }
+  td strong { color: var(--ink); font-weight: 500; }
+  .callout { margin-top: 18px; border: 1px solid var(--rule); background: var(--panel); padding: 18px 20px; color: var(--muted); font-size: 13.5px; }
+  .callout strong { color: var(--ink); font-weight: 500; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 16px; font-size: 13.5px; }
+  footer { margin-top: 60px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--faint); font-size: 12.5px; display: flex; justify-content: space-between; gap: 24px; }
+  @media (max-width: 760px) {
+    .wrap { padding: 26px 18px 60px; }
+    .masthead { display: block; }
+    .stamp { margin-top: 6px; }
+    h1 { margin-top: 26px; }
+    .versions, .grid { grid-template-columns: 1fr; }
+    .section-head { display: block; }
+    .aside { margin-top: 6px; }
+    table { display: block; overflow-x: auto; }
+    footer { display: block; }
+    footer span { display: block; margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">DXRP MCP / Roadmap</div>
+    <div class="stamp">v1 shipped · v2 and v3 planned</div>
+  </header>
+
+  <h1>From a tool catalog to network operations.</h1>
+  <p class="lede">v1 puts every DXRP operation in an agent's hands. v2 puts the operator's daily work in Discord. v3 makes the network run on schedules, alerts and approvals. <strong>Only v1 is released; v2/v3 are plans, not promises.</strong></p>
+
+  <div class="versions">
+    <div class="version shipped">
+      <div class="v">v1.0</div>
+      <div class="status">Shipped</div>
+      <h2>MCP server</h2>
+      <p>333 operations as one tool each, read-only default, PyPI, MCP Registry, Hermes plugin.</p>
+    </div>
+    <div class="version planned">
+      <div class="v">v2.0</div>
+      <div class="status">Planned · not started</div>
+      <h2>Admin Discord bot</h2>
+      <p>Operator ranks, Steam-ID linking, sanctions, economy, tickets and native Discord flows.</p>
+    </div>
+    <div class="version planned">
+      <div class="v">v3.0</div>
+      <div class="status">Planned</div>
+      <h2>Network operations</h2>
+      <p>Scheduled maintenance, alerting, approvals and multi-server operator views.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2>Admin Discord bot: the operator surface</h2>
+      <div class="aside">v2 · SEPARATE REPOSITORY</div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Roles and ranks</h3>
+        <p>Map Discord roles to DXRP staff ranks and action permissions. Gate destructive commands by an operator map, not by Discord permissions alone.</p>
+      </div>
+      <div class="card">
+        <h3>Steam / team ID linking</h3>
+        <p>Link a Discord member to a SteamID64 so tickets, sanctions and balances have context. Multiple entry methods, explicit confirmation, audited changes.</p>
+      </div>
+      <div class="card">
+        <h3>Sanctions</h3>
+        <p>Ban, global ban, pardon and expire from Discord with reason/duration modals, confirm buttons and a traceable audit tail.</p>
+      </div>
+      <div class="card">
+        <h3>Economy</h3>
+        <p>Balance lookup, grant/deduct, faction treasury and top balances, using the API's existing money operations.</p>
+      </div>
+      <div class="card">
+        <h3>Tickets</h3>
+        <p>Threads with linked Steam ID, player summary, transcript and close/archive controls. Staff see who they are helping without leaving Discord.</p>
+      </div>
+      <div class="card">
+        <h3>Discord-native</h3>
+        <p>Slash commands, buttons, select menus, modals, mod logs, scheduled broadcasts, role menus and join/leave notices.</p>
+      </div>
+    </div>
+    <div class="callout"><strong>Why v2 is separate:</strong> the MCP server is the API layer. The bot is a convenience front-end in its own repository; the two share the client and contract, not a release train. No bot code ships in v1.</div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Steam ID linking methods</h2>
+      <div class="aside">ONE MEMBER → ONE VERIFIED IDENTITY</div>
+    </div>
+    <table>
+      <thead><tr><th>Method</th><th>Who</th><th>Behaviour</th></tr></thead>
+      <tbody>
+        <tr><td><strong>/link steamid</strong></td><td>Member</td><td>Validate a SteamID64, check the player through the API, confirm, save.</td></tr>
+        <tr><td><strong>/link profile</strong></td><td>Member</td><td>Parse a Steam community profile URL, resolve it, confirm the resulting ID.</td></tr>
+        <tr><td><strong>/link @user</strong></td><td>Staff</td><td>Link another member; record the operator and reason.</td></tr>
+        <tr><td><strong>Link with Steam</strong></td><td>Member</td><td>Steam OpenID button; show the returned identity before saving.</td></tr>
+        <tr><td><strong>Ticket detection</strong></td><td>Staff + member</td><td>Detect an ID or profile URL in a ticket message; offer one-click confirmation. Never bind silently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Release slices</h2>
+      <div class="aside">A VERSION SHIPS WHEN ITS SLICE WORKS</div>
+    </div>
+    <table>
+      <thead><tr><th>Version</th><th>Scope</th></tr></thead>
+      <tbody>
+        <tr><td><strong>v2.0</strong></td><td>Identity linking, operator roles, read commands and player cards.</td></tr>
+        <tr><td><strong>v2.1</strong></td><td>Sanctions and global bans with the audit tail.</td></tr>
+        <tr><td><strong>v2.2</strong></td><td>Economy, faction treasury and leaderboard.</td></tr>
+        <tr><td><strong>v2.3</strong></td><td>Tickets, Steam-ID context, role sync and scheduled announcements.</td></tr>
+        <tr><td><strong>v3.0</strong></td><td>Scheduled maintenance, alerts and approval workflows.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>What is real today</h2>
+      <div class="aside">NO ROADMAP ITEM IS A RELEASE</div>
+    </div>
+    <div class="callout">v1.0.1 is live on PyPI and the MCP Registry. The Hermes plugin is installed and a subagent has called a live DXRP tool. The admin bot and network operations are <strong>planned work</strong>; they will be tagged only when implemented, tested and documented.</div>
+    <p class="links">
+      <a href="https://pypi.org/project/dxrp-mcp/">PyPI</a>
+      <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.THEROCKSSS/dxrp-mcp">MCP Registry</a>
+      <a href="../plugin/index.html">Plugin evidence</a>
+      <a href="v2-admin-discord.md">v2 plan</a>
+      <a href="v3-network-operations.md">v3 plan</a>
+      <a href="https://github.com/THEROCKSSS/dxrp-mcp">GitHub</a>
+    </p>
+  </section>
+
+  <footer>
+    <span>DXRP MCP roadmap · v1 shipped, v2/v3 planned.</span>
+    <span>Maintained with the repository; no dates promised.</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -35,8 +35,11 @@ Each has a `--check` form; CI runs all of them.
 - Keep the PR scoped; generated-file churn belongs with the generator change.
 - A PR needs a review verdict on its current head SHA and Owen's explicit go before
   merge. Do not self-merge.
-- Forgejo is canonical. GitHub is read-only reference unless Owen approves a
-  specific publish action.
+- Forgejo is canonical. The public mirror is
+  <https://github.com/THEROCKSSS/dxrp-mcp>; open issues and pull requests there
+  for public contributions, or on the lab Forgejo for internal work.
+- Before a release, all generated `--check` commands, ruff, pytest and the wheel
+  smoke must pass.
 
 ## Tests
 
@@ -56,12 +59,24 @@ Each has a `--check` form; CI runs all of them.
   write `#ff8a1f`, monospace labels. Extend `tools/build_diagrams.py`.
 - No prose in generated files, no secrets in any file.
 
+## Good contributions
+
+- Fix or extend the generated API reference and coverage report.
+- Improve the MCP tool descriptions, prompts and client install docs.
+- Add offline contract tests; live read-only tests are opt-in.
+- Pick a roadmap slice from [`ROADMAP.md`](ROADMAP.md); v2 is the admin Discord
+  bot, a separate project, so discuss scope before opening bot code here.
+- Report a wrong endpoint, a stale probe result or a missing operation with the
+  exact `operation_id`.
+
 ## Release
 
 1. All `--check` commands clean; `ruff` and `pytest` green.
 2. `uv build`; clean-venv install and `dxrp-mcp --list-tools`.
 3. Bump `src/dxrp_mcp/_version.py`; update `CHANGELOG.md`, `server.json` and the
-   pinned `1.0.0` wheel/uvx references in `README.md` and `docs/install/*` (or
-   replace them with a `X.Y.Z` placeholder when docs are regenerated).
-4. Tag `vX.Y.Z`; attach wheel, sdist and `SHA256SUMS`.
-5. PyPI and the MCP Registry are Owen's gate.
+   pinned wheel/uvx references in `README.md` and `docs/install/*`.
+4. Tag `vX.Y.Z`; attach wheel, sdist and `SHA256SUMS` to the Forgejo release.
+5. Mirror the commit and tag to GitHub; create the GitHub release with the same
+   assets and a short upgrade note.
+6. PyPI and the MCP Registry publication requires Owen's approval; publish PyPI
+   first, then the registry, because the registry verifies the PyPI README.

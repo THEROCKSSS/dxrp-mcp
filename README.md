@@ -10,6 +10,12 @@ An MCP server that lets an AI agent drive the DXRP network API — read players,
 servers, ranks, factions, sanctions, items, maps and audit logs, and (with the
 right scopes) act on them.
 
+> **v1.0.1 is live and still in development.** The next major release is the
+> [v2 admin Discord bot](docs/roadmap/v2-admin-discord.md): operator ranks,
+> Steam-ID linking, sanctions, economy and tickets. v2 and v3 are planned, not
+> shipped. See the [visual roadmap](docs/roadmap/index.html) and
+> [CONTRIBUTING.md](CONTRIBUTING.md).
+
 This repository is built in three layers, in this order:
 
 | Layer | What it is | Where |
@@ -22,8 +28,8 @@ The API reference comes first because everything else consumes it: the MCP
 tools, the optional Discord bot, and any future admin tooling all read the same
 generated contract.
 
-The MCP server is the primary product. The Discord bot is an optional side
-project that reuses the same client — you do not need it to use the MCP tools.
+The MCP server is the primary product. The planned v2 admin Discord bot is a
+separate project that reuses the same client — no bot code lives here yet.
 
 ## Install
 
