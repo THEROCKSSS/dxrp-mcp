@@ -32,6 +32,7 @@ FAINT = "#30363d"
 ACCENT = "#58a6ff"
 
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+TILE_INSET = 3
 
 
 def head(width: int, height: int, title: str) -> list[str]:
@@ -213,7 +214,7 @@ def tools_chart(catalog: dict) -> str:
     for index, group in enumerate(groups):
         rect = rects[group["slug"]]
         rx, ry, rw, rh = rect
-        x, y, w, h = rx + 3, ry + 3, rw - 6, rh - 6
+        x, y, w, h = rx + TILE_INSET, ry + TILE_INSET, rw - 2 * TILE_INSET, rh - 2 * TILE_INSET
         if w < 36 or h < 30:
             raise ValueError(f"tile too small for {group['slug']}: {w:.1f}x{h:.1f}")
         slug = group["slug"]
@@ -256,8 +257,9 @@ def tools_chart(catalog: dict) -> str:
         if h >= 56 and w >= 110:
             for line, name in enumerate(shown):
                 text = name if len(name) <= max_chars else name[: max_chars - 1] + "…"
+                y_text = y + h - 12 - (len(shown) - 1 - line) * 14
                 out.append(
-                    f'<text x="{x + 13:.1f}" y="{y + h - 12 - line * 14:.1f}" '
+                    f'<text x="{x + 13:.1f}" y="{y_text:.1f}" '
                     f'font-size="9.5" class="mono" style="fill:{color}" opacity=".85">{escape(text)}</text>'
                 )
         out.append("</g>")

@@ -24,8 +24,12 @@ def test_treemap_area_is_monotone_with_tool_count() -> None:
     groups = _groups()
     rects = _row_layout(groups, 30, 112, 900, 356)
     assert len(rects) == 10
-    areas = [rects[group["slug"]][2] * rects[group["slug"]][3] for group in groups]
-    assert areas == sorted(areas, reverse=True), "bigger tile must mean more tools"
+    inset = _build_svgs.TILE_INSET
+    areas = [
+        (rects[group["slug"]][2] - 2 * inset) * (rects[group["slug"]][3] - 2 * inset)
+        for group in groups
+    ]
+    assert areas == sorted(areas, reverse=True), "bigger drawn tile must mean more tools"
 
 
 def test_treemap_tiles_stay_inside_the_canvas_and_do_not_overlap() -> None:
