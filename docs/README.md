@@ -9,6 +9,7 @@
 | [`plan/mcp-server.md`](plan/mcp-server.md) | human | Original MCP server design |
 | [`plan/discord-bot.md`](plan/discord-bot.md) | human | Optional Discord bot design (not part of 1.0) |
 | [`tools/index.html`](tools/index.html) | human | Browsable tool catalog |
+| [`plugin/index.html`](plugin/index.html) | human | Hermes plugin package, validation and live subagent trace |
 | [`map/index.html`](map/index.html) | human | Searchable, filterable map of all 333 tools |
 | [`install/README.md`](install/README.md) | human | Install in a generic client, Claude Desktop, Codex, Hermes |
 | [`install/vscode.md`](install/vscode.md) | human | VS Code `mcp.json` with secret inputs |

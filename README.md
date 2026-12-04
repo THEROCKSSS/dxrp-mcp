@@ -39,7 +39,9 @@ is on PyPI, the equivalent command is
 `uvx --from dxrp-mcp==1.0.1 dxrp-mcp --list-tools`.
 Client-specific instructions: [`docs/install/`](docs/install/README.md).
 Hermes users can install the portable package with
-`hermes plugins install agentsoul/dxrp-mcp/integrations/hermes`.
+`hermes plugins install "ssh://git@192.168.0.190:2222/agentsoul/dxrp-mcp.git/integrations/hermes"`.
+The plugin package, its validation output and a live subagent call are documented at
+[`docs/plugin/index.html`](docs/plugin/index.html).
 
 ## Why the docs exist at all
 

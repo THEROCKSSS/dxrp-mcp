@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dxrp-mcp as a Hermes plugin</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --paper: #15130f;
+    --panel: #1d1a14;
+    --panel-2: #252117;
+    --ink: #efe8db;
+    --muted: #b4a892;
+    --faint: #817666;
+    --rule: #342e24;
+    --accent: #d9a441;
+    --read: #8ab47a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  code, pre { font-family: "Cascadia Code", Consolas, "SFMono-Regular", monospace; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 28px 80px; }
+  .masthead {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--rule);
+  }
+  .brand { font-family: Georgia, "Times New Roman", serif; font-size: 18px; letter-spacing: 0.01em; }
+  .stamp { color: var(--faint); font-size: 12.5px; }
+  h1 {
+    margin: 38px 0 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    max-width: 850px;
+  }
+  .lede { margin: 22px 0 0; max-width: 64ch; color: var(--muted); font-size: 17px; }
+  .lede strong { color: var(--ink); font-weight: 500; }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px; background: var(--rule); margin: 38px 0 0; border-block: 1px solid var(--rule);
+  }
+  .stat { background: var(--paper); padding: 20px 18px 18px 0; }
+  .stat + .stat { padding-left: 18px; }
+  .stat .num { font-family: Georgia, serif; font-size: 36px; line-height: 1; color: var(--accent); }
+  .stat .label { margin-top: 7px; color: var(--muted); font-size: 13px; }
+  .stat .note { margin-top: 2px; color: var(--faint); font-size: 12px; background: none; border: 0; padding: 0; }
+  section { margin-top: 54px; }
+  h2 {
+    margin: 0 0 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: -0.012em;
+  }
+  .kicker { color: var(--faint); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+  .section-head h2 { margin: 0; }
+  .section-head .aside { color: var(--faint); font-size: 12.5px; text-align: right; }
+  .split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 28px; align-items: start; }
+  .trace, .spec, .install-card, .note {
+    background: var(--panel); border: 1px solid var(--rule);
+  }
+  .trace { padding: 22px; }
+  .trace .kicker { margin-bottom: 8px; }
+  .trace p { margin: 0 0 14px; color: var(--muted); }
+  pre {
+    margin: 0; padding: 16px; overflow-x: auto;
+    background: #100e0b; border: 1px solid var(--rule);
+    color: #e7ddcc; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap;
+  }
+  .prompt { color: var(--accent); }
+  .answer { color: var(--ink); }
+  .spec { padding: 22px; }
+  .spec h3 { margin: 0 0 10px; font-family: Georgia, serif; font-size: 20px; font-weight: 500; }
+  .spec table { width: 100%; border-collapse: collapse; }
+  .spec th, .spec td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 13px; }
+  .spec th { color: var(--faint); font-weight: 500; width: 38%; }
+  .spec td { color: var(--muted); }
+  .spec tr:last-child th, .spec tr:last-child td { border-bottom: 0; }
+  .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin-top: 22px; border: 1px solid var(--rule); }
+  .node { padding: 18px 14px; min-height: 116px; background: var(--panel); position: relative; }
+  .node + .node { border-left: 1px solid var(--rule); }
+  .node .n { color: var(--faint); font-size: 12px; }
+  .node .t { margin-top: 8px; font-family: Georgia, serif; font-size: 18px; line-height: 1.2; }
+  .node .d { margin-top: 7px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+  .node:not(:last-child)::after {
+    content: "→"; position: absolute; right: -10px; top: 46%; z-index: 2;
+    background: var(--paper); color: var(--accent); font-size: 14px; padding: 2px 3px;
+  }
+  .install-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: 28px; align-items: start; }
+  .install-card { padding: 22px; }
+  .install-card h3 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 20px; font-weight: 500; }
+  .install-card p { color: var(--muted); margin: 0 0 14px; }
+  .note { padding: 22px; }
+  .note h3 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 20px; font-weight: 500; }
+  .note p { margin: 0 0 10px; color: var(--muted); }
+  .note p:last-child { margin-bottom: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; font-size: 13.5px; }
+  .check { color: var(--read); }
+  footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--faint); font-size: 12.5px; display: flex; justify-content: space-between; gap: 24px; }
+  @media (max-width: 760px) {
+    .wrap { padding: 26px 18px 60px; }
+    .masthead { align-items: flex-start; }
+    h1 { margin-top: 26px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat { padding: 16px 14px 16px 0; }
+    .stat + .stat { padding-left: 0; }
+    .stat:nth-child(even) { padding-left: 14px; }
+    .split, .install-grid { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .node { min-height: 0; }
+    .node + .node { border-left: 0; border-top: 1px solid var(--rule); }
+    .node:not(:last-child)::after { content: "↓"; right: 14px; top: auto; bottom: -10px; }
+    .section-head { display: block; }
+    .section-head .aside { margin-top: 6px; text-align: left; }
+    footer { display: block; }
+    footer span { display: block; margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">DXRP MCP / Hermes plugin</div>
+    <div class="stamp">verified 2026-12-04 · profile <code>familiar</code></div>
+  </header>
+
+  <h1>One plugin. The whole DXRP API, callable by an agent.</h1>
+  <p class="lede">The MCP server ships as a portable Hermes plugin: <strong>plugin.json</strong> declares the package, <strong>mcp.json</strong> launches the stdio server, and every operation in the catalog becomes an agent tool. Read-only by default.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">333</div><div class="label">API operations</div><div class="note">catalogued, grouped</div></div>
+    <div class="stat"><div class="num">10</div><div class="label">tool groups</div><div class="note">players, servers, items…</div></div>
+    <div class="stat"><div class="num">31</div><div class="label">tools exposed</div><div class="note">this profile’s surface</div></div>
+    <div class="stat"><div class="num">6</div><div class="label">live servers returned</div><div class="note">by the subagent run</div></div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2>The subagent run</h2>
+      <div class="aside">LIVE TRACE · one-shot Hermes agent</div>
+    </div>
+    <div class="split">
+      <article class="trace">
+        <div class="kicker">Prompt</div>
+        <p>A fresh Hermes agent loaded the enabled plugin and was asked to call one tool without using the terminal or reading files.</p>
+        <pre><span class="prompt">hermes -z "Call the enabled dxrp plugin's \
+mcp__dxrp__dxrp_public_get_servers tool with no arguments. \
+Do not use terminal or read files. Report the JSON result faithfully: \
+how many servers, and the first three server names if present."</span>
+
+<span class="answer">Call succeeded — mcp__dxrp__dxrp_public_get_servers returned 6 servers:
+
+  1. DXRP | Official EN | 64p            (Official, playerCount 6)
+  2. ✨CosmicRP Dev "Open Playground" Server  (CosmicRP DXRP Server, 0)
+  3. ⭐ LifePunch.co | 70p                (LifePunch, 0)
+
+All have gameMode "Vanilla"; only the first reports players (6).
+No errors, no truncation.</span></pre>
+      </article>
+      <aside class="spec">
+        <h3>What the agent loaded</h3>
+        <table>
+          <tr><th>Package</th><td><code>integrations/hermes</code></td></tr>
+          <tr><th>Format</th><td>Agent Plugins v1</td></tr>
+          <tr><th>Plugin</th><td><code>dxrp-mcp</code> 1.0.1</td></tr>
+          <tr><th>Server</th><td><code>dxrp</code>, stdio</td></tr>
+          <tr><th>Trust</th><td><code>untrusted</code>; writes gated</td></tr>
+          <tr><th>Launch</th><td>installed <code>dxrp-mcp</code>, no fetch</td></tr>
+          <tr><th>Default</th><td>read-only</td></tr>
+        </table>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>How the plugin is wired</h2>
+      <div class="aside">ONE PACKAGE · TWO MANIFESTS</div>
+    </div>
+    <div class="flow">
+      <div class="node"><div class="n">Agent</div><div class="t">Hermes</div><div class="d">Calls a namespaced MCP tool.</div></div>
+      <div class="node"><div class="n">Plugin loader</div><div class="t">plugin.json</div><div class="d">Identity, version, trust.</div></div>
+      <div class="node"><div class="n">Server config</div><div class="t">mcp.json</div><div class="d">Forwards the API key and tenant.</div></div>
+      <div class="node"><div class="n">Child process</div><div class="t">dxrp-mcp</div><div class="d">stdio, 2026-07-28 protocol.</div></div>
+      <div class="node"><div class="n">API</div><div class="t">api.dxrp.net/v1</div><div class="d">Key + tenant, 10 req/10 s.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Install it</h2>
+      <div class="aside">SSH INSTALL · PROFILE <code>familiar</code></div>
+    </div>
+    <div class="install-grid">
+      <div class="install-card">
+        <h3>From the repository</h3>
+        <p>The installer clones the repo, selects the <code>integrations/hermes</code> subdirectory, validates it, and copies only the package into the profile.</p>
+        <pre>uv tool install dxrp-mcp==1.0.1
+
+hermes plugins install \
+  "ssh://git@192.168.0.190:2222/agentsoul/dxrp-mcp.git/integrations/hermes"
+hermes plugins enable dxrp-mcp
+hermes plugins show dxrp-mcp</pre>
+      </div>
+      <div class="note">
+        <h3>Validation</h3>
+        <p><span class="check">✓</span> portable manifest parses as Agent Plugins v1</p>
+        <p><span class="check">✓</span> server trust <code>dxrp</code> is <code>untrusted</code></p>
+        <p><span class="check">✓</span> security scan safe · portable, no Python</p>
+        <p><span class="check">✓</span> live subagent call answered with six servers</p>
+        <p>Install is opt-in and stays disabled until <code>hermes plugins enable dxrp-mcp</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Safety, plainly</h2>
+      <div class="aside">READ-ONLY BY DEFAULT</div>
+    </div>
+    <div class="note">
+      <p>Writes are hidden unless the server starts with <code>--allow-writes</code>, and each write still requires <code>confirm=true</code> (or <code>dry_run=true</code>). The plugin’s <code>untrusted</code> trust makes Hermes ask before any write-capable call.</p>
+      <p>Credentials stay in the profile environment. The package forwards <code>DXRP_API_KEY</code> and <code>DXRP_TENANT</code>; neither is written to the repository, a commit, or this page.</p>
+      <p class="links">
+        <a href="../../README.md">Repository README</a>
+        <a href="../../integrations/hermes/README.md">Plugin package</a>
+        <a href="../tools/index.html">Tool catalog</a>
+        <a href="../map/index.html">Endpoint map</a>
+        <a href="https://pypi.org/project/dxrp-mcp/">PyPI</a>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <span>dxrp-mcp · built from the DXRP portal bundle, checked against the live API.</span>
+    <span>Page generated from repository evidence · no live credentials embedded.</span>
+  </footer>
+</div>
+</body>
+</html>
