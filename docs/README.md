@@ -16,6 +16,6 @@
 | [`../ARCHITECTURE.md`](../ARCHITECTURE.md) | agent | Layers, request path, protocol, packaging |
 | [`../SECURITY.md`](../SECURITY.md) | human | Threat model and reporting |
 | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | agent | Setup, generated files, PR rules |
-| `../AGENTS.md` | agent | Repository map and invariants (pending approval, not yet in the repo) |
+| [`../AGENTS.md`](../AGENTS.md) | agent | Repository map and invariants (canonical) |
 | [`../CHANGELOG.md`](../CHANGELOG.md) | human | Release history |
 | [`../server.json`](../server.json) | machine | MCP Registry manifest (current version) |
