@@ -1,9 +1,7 @@
 ---
 name: Bug report
 about: Report a wrong result, crash or stale generated artifact
-title: ""
 labels: bug
-assignees: ""
 ---
 
 ## What happened

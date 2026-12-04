@@ -11,9 +11,13 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: ci-${{ github.ref }}
+      cancel-in-progress: true
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
-      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
       - name: Install
@@ -36,21 +40,9 @@ jobs:
       - name: Build wheel and smoke it
         run: |
           rm -rf dist
-          uv build
-          uvx --from dist/dxrp_mcp-*.whl dxrp-mcp --list-tools > /tmp/tools.json
-          uv run python - <<'PY'
-          import json
-
-          catalog = json.load(open("spec/tools.json"))
-          expected = sum(
-              1
-              for group in catalog["groups"]
-              for tool in group["tools"]
-              if tool["access"] == "read" and not tool["session_only"]
-          )
-          actual = json.load(open("/tmp/tools.json"))
-          assert actual["version"]
-          assert actual["count"] == expected, (
-              f"wheel exposes {actual['count']} tools, catalog says {expected}"
-          )
-          PY
+          uv build --wheel
+          test "$(ls dist/*.whl | wc -l)" -eq 1
+          wheel="$(ls dist/*.whl)"
+          uv pip install --python .venv/bin/python "$wheel"
+          .venv/bin/dxrp-mcp --list-tools > /tmp/tools.json
+          uv run python -c "import json,runpy; c=json.load(open('spec/tools.json')); e={t['name'] for g in c['groups'] for t in g['tools'] if t['access']=='read' and not t['session_only']}; a=json.load(open('/tmp/tools.json')); w={t['name'] for t in a['tools']}; assert w==e, ('missing', sorted(e-w), 'extra', sorted(w-e)); v=runpy.run_path('src/dxrp_mcp/_version.py')['__version__']; assert a['version']==v, ('version', a['version'], v); print('wheel tools', len(w), 'version', v)"

@@ -1,9 +1,7 @@
 ---
 name: Feature request
 about: Suggest an operation, workflow or documentation improvement
-title: ""
 labels: enhancement
-assignees: ""
 ---
 
 ## Problem
