@@ -17,7 +17,7 @@ Most MCP clients take a JSON block with a command, arguments and environment.
 }
 ```
 
-Once `1.0.1` is on PyPI, install from it; until then use the local wheel:
+Install from PyPI, or use the local wheel:
 
 ```json
 {

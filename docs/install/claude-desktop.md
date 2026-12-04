@@ -20,8 +20,8 @@ Edit the Claude Desktop config file:
 }
 ```
 
-Once `1.0.1` is on PyPI, the first config works. Until then, use the wheel path
-and an absolute `cwd`:
+The first config works from PyPI. The wheel path remains as an offline fallback
+and needs an absolute `cwd`:
 
 ```json
 {

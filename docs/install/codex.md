@@ -9,7 +9,7 @@ args = ["--from", "dxrp-mcp==1.0.1", "dxrp-mcp"]
 env = { DXRP_API_KEY = "your-key", DXRP_TENANT = "your-tenant-uuid" }
 ```
 
-Once `1.0.1` is on PyPI, install from it; until then point at the wheel:
+Install from PyPI, or point at the wheel:
 
 ```toml
 [mcp_servers.dxrp]
