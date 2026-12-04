@@ -1,0 +1,20 @@
+## What changed
+
+<!-- One paragraph. Link the issue if there is one. -->
+
+## Verification
+
+- [ ] `uv run pytest`
+- [ ] `uv run ruff check .`
+- [ ] generated `--check` commands (if generated files changed)
+- [ ] wheel smoke (if packaging changed)
+
+## Safety
+
+- [ ] No API key, tenant UUID, player record or webhook URL in the diff or logs
+- [ ] No write endpoint probed against production without authorization
+- [ ] Existing tool names and read-only defaults preserved (or the change is called out)
+
+## Notes for the reviewer
+
+<!-- Known limitations, follow-ups, or a roadmap slice this belongs to. -->
