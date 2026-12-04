@@ -37,4 +37,4 @@ jobs:
         run: |
           uv build
           uvx --from dist/dxrp_mcp-*.whl dxrp-mcp --list-tools > /tmp/tools.json
-          python -c "import json; d=json.load(open('/tmp/tools.json')); assert d['version'] and d['count'] > 0"
+          uv run python -c "import json; d=json.load(open('/tmp/tools.json')); assert d['version'] and d['count'] == 115"
