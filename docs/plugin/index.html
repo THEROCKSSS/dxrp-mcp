@@ -208,6 +208,8 @@ No errors, no truncation.</span></pre>
         <h3>From the repository</h3>
         <p>The installer clones the repo, selects the <code>integrations/hermes</code> subdirectory, validates it, and copies only the package into the profile.</p>
         <pre>uv tool install dxrp-mcp==1.0.1
+# uv tool installs into ~/.local/bin; make sure Hermes sees it
+export PATH="$HOME/.local/bin:$PATH"
 export FORGEJO_HOST=your-forgejo-host
 
 hermes plugins install \

@@ -43,18 +43,29 @@ def test_install_docs_pin_current_version():
         ROOT / "README.md",
         ROOT / "docs/plugin/index.html",
         ROOT / "integrations/hermes/README.md",
-        *sorted((ROOT / "docs/install").glob("*.md")),
+        *sorted((ROOT / "docs/install").rglob("*.md")),
+    ]
+    patterns = [
+        r"dxrp[-_]mcp(?:==|-)(\d+\.\d+\.\d+)",
+        r"pypi\.org/project/dxrp-mcp/(\d+\.\d+\.\d+)",
+        r"<code>dxrp-mcp</code>\s*(\d+\.\d+\.\d+)",
     ]
     for path in paths:
         text = path.read_text(encoding="utf-8")
-        patterns = [
-            r"dxrp[-_]mcp(?:==|-)(\d+\.\d+\.\d+)",
-            r"pypi\.org/project/dxrp-mcp/(\d+\.\d+\.\d+)",
-            r"<code>dxrp-mcp</code>\s*(\d+\.\d+\.\d+)",
-        ]
-        matches = [version for pattern in patterns for version in re.findall(pattern, text)]
-        assert matches, f"no pinned dxrp-mcp version in {path.relative_to(ROOT)}"
-        assert all(version == __version__ for version in matches), path.relative_to(ROOT)
+        stale = []
+        for pattern in patterns:
+            for match in re.finditer(pattern, text):
+                if match.group(1) != __version__:
+                    line = text[: match.start()].count("\n") + 1
+                    stale.append(f"{path.relative_to(ROOT)}:{line} pins {match.group(1)}")
+        assert not stale, "; ".join(stale)
+    # The documented commands must name the current release, not just any pin.
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert f"uvx --from dxrp-mcp=={__version__}" in readme
+    plugin_docs = (ROOT / "docs/plugin/index.html").read_text(encoding="utf-8")
+    plugin_readme = (ROOT / "integrations/hermes/README.md").read_text(encoding="utf-8")
+    assert f"uv tool install dxrp-mcp=={__version__}" in plugin_docs
+    assert f"uv tool install dxrp-mcp=={__version__}" in plugin_readme
 
 
 def test_package_is_pypi_stdio_with_required_env():

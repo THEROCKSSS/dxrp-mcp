@@ -15,6 +15,8 @@ resolves on PATH.
 
 ```bash
 uv tool install dxrp-mcp==1.0.1
+# uv tool installs into ~/.local/bin; make sure Hermes sees it
+export PATH="$HOME/.local/bin:$PATH"
 export FORGEJO_HOST=your-forgejo-host
 
 hermes plugins install \
