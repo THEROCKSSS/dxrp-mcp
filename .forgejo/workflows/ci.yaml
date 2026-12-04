@@ -13,7 +13,7 @@ jobs:
 
       - name: Install uv (pinned)
         run: |
-          python3 -m pip install --user "uv==0.12.1"
+          python3 -m pip install --user --break-system-packages "uv==0.12.1"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Sync (locked)
