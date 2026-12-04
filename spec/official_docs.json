@@ -38,7 +38,8 @@
     },
     {
       "name": "Error reference",
-      "covers": "Eight status codes (200, 201, 400, 401, 403, 404, 429, 500).",
+      "covers": "Status codes for common successes and failures.",
+      "covers_from": "error_codes",
       "status": "Incomplete",
       "fill": "`errors.md` documents problem+json, `traceId`, 204/409, and Cloudflare 1010."
     },
@@ -88,6 +89,8 @@
     {
       "method": "GET",
       "path": "/api/v1/players",
+      "live_path": "/v1/players",
+      "path_is_wrong": true,
       "note": "The official page uses this path in all five language examples. The live API serves `/v1/players`; `/api/v1/players` answers 404."
     }
   ],

@@ -58,13 +58,20 @@ def build_coverage(catalog: dict, official: dict) -> str:
     counts = Counter(tool["scope"] if tool["scope"] is not None else "" for tool in tools)
     scopes = official["scopes"]
     example = official["documented_examples"][0]
+    live_path = example["live_path"]
+    if example["path"].replace("/api/v1", "/v1") != live_path:
+        raise ValueError("documented example path and live_path disagree")
     scope_names = list(scopes)
     named = sum(counts.get(scope, 0) for scope in scope_names)
     totals = catalog["totals"]
     public, unverified = surfaces(tools)
+    # Same basis as totals["session_only"]: session-only tools are excluded.
     read_only = sum(1 for tool in tools if tool["access"] == "read" and not tool["session_only"])
     repo_codes = repo_error_codes()
-    assert named + len(public) + len(unverified) == totals["tools"]
+    if named + len(public) + len(unverified) != totals["tools"]:
+        raise ValueError("scope split does not add up to catalog totals")
+    if not repo_codes:
+        raise ValueError("no status codes found in docs/api/errors.md")
     tags = len({tool["tag"] for tool in tools})
     paths = len({tool["path"] for tool in tools})
     tag_pages = [p for p in (ROOT / "docs/api/endpoints").glob("*.md") if p.name != "README.md"]
@@ -96,7 +103,7 @@ def build_coverage(catalog: dict, official: dict) -> str:
         f' says outright: **"{official["explicit_gap"]}"** Its only endpoint example,'
         f" `{official['documented_examples'][0]['method']} {official['documented_examples'][0]['path']}`,"
         f" uses the wrong base path — the live route is"
-        f" `{example['method']} {example['path'].replace('/api/v1', '/v1')}`."
+        f" `{example['method']} {live_path}`."
     )
     add("")
     add(
@@ -126,8 +133,12 @@ def build_coverage(catalog: dict, official: dict) -> str:
     add("| Section | What it says | Verdict | Where this repo fills it |")
     add("|---|---|---|---|")
     for section in official["sections"]:
+        covers = section["covers"]
+        if section.get("covers_from") == "error_codes":
+            codes = ", ".join(str(code) for code in official["error_codes"])
+            covers = f"{len(official['error_codes'])} status codes ({codes})."
         add(
-            f"| **{section['name']}** | {section['covers']} | {section['status']} |"
+            f"| **{section['name']}** | {covers} | {section['status']} |"
             f" {section['fill']} |"
         )
 
@@ -224,7 +235,10 @@ def build_coverage(catalog: dict, official: dict) -> str:
     add(
         f"| Endpoint examples | {len(official['documented_examples'])} | {totals['tools']} operations |"
     )
-    add(f"| Paths | {len(official['documented_examples'])} documented (wrong base path) | {paths} |")
+    add(
+        f"| Paths | {len(official['documented_examples'])} documented"
+        f" ({'wrong base path' if example.get('path_is_wrong') else 'path'}) | {paths} |"
+    )
     add(f"| Tags / groups | 0 | {tags} tags, {len(catalog['groups'])} MCP groups |")
     add(f"| Request/response schemas | 0 | OpenAPI 3.1 for {totals['tools']} operations |")
     add(
@@ -271,7 +285,7 @@ def build_coverage(catalog: dict, official: dict) -> str:
     add(
         f"1. **Base path.** All {len(official['languages'])} examples use"
         f" `https://api.dxrp.net{example['path']}`. The live route is"
-        f" `https://api.dxrp.net{example['path'].replace('/api/v1', '/v1')}`;"
+        f" `https://api.dxrp.net{live_path}`;"
         f" `{example['path']}` answers"
         ' `404 {"detail":"No such endpoint."}`. Replace `/api/v1/` with `/v1/` everywhere.'
     )
@@ -351,6 +365,9 @@ def build_update(catalog: dict, official: dict) -> str:
     public = len(public_tools)
     unverified = len(unverified_tools)
     example = official["documented_examples"][0]
+    live_path = example["live_path"]
+    if example["path"].replace("/api/v1", "/v1") != live_path:
+        raise ValueError("documented example path and live_path disagree")
     lines = [
         "# Proposed update to the official API documentation",
         "",

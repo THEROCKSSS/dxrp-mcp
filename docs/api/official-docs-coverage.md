@@ -22,7 +22,7 @@ The exception is `players.view_incognito`, which appears on the official page bu
 | **Rate limiting** | 10 requests per 10 seconds per key; `429` with `Retry-After`. | Accurate | `errors.md` and the server's shared `RateLimiter` implement the same budget. |
 | **Permissions** | Wildcard plus the named scopes below, one-line descriptions, no endpoint mapping. | Names correct, mapping absent | `scopes.md` maps each scope to operations; this report counts tools per scope. |
 | **Endpoints** | Says the full endpoint schema is not documented yet and suggests using browser devtools. | Gap | `spec/openapi.yaml`, 59 tag pages under `endpoints/`, and the searchable tool map. |
-| **Error reference** | Eight status codes (200, 201, 400, 401, 403, 404, 429, 500). | Incomplete | `errors.md` documents problem+json, `traceId`, 204/409, and Cloudflare 1010. |
+| **Error reference** | 8 status codes (200, 201, 400, 401, 403, 404, 429, 500). | Incomplete | `errors.md` documents problem+json, `traceId`, 204/409, and Cloudflare 1010. |
 | **Examples** | One list-players call in cURL, Node, Python, .NET and PHP. | Wrong base path | Every endpoint page carries a correct `/v1` example; this report records the 404. |
 
 ## What is missing
