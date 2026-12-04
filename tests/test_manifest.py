@@ -31,7 +31,9 @@ def test_readme_marker_matches_manifest():
 
 def test_version_tracks_the_package():
     assert MANIFEST["version"] == __version__
-    assert MANIFEST["packages"][0]["version"] == __version__
+    assert all(package["version"] == __version__ for package in MANIFEST["packages"])
+    plugin = json.loads((ROOT / "integrations/hermes/plugin.json").read_text(encoding="utf-8"))
+    assert plugin["version"] == __version__
 
 
 def test_package_is_pypi_stdio_with_required_env():
