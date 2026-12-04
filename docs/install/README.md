@@ -11,7 +11,7 @@ Never put either value in a repository, screenshot or issue.
 
 ## Command
 
-Until the PyPI release exists, build the wheel and point `uvx` at it:
+Install from PyPI, or build the wheel and point `uvx` at it:
 
 ```bash
 uv build

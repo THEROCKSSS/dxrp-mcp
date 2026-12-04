@@ -17,7 +17,7 @@ Most MCP clients take a JSON block with a command, arguments and environment.
 }
 ```
 
-Until the PyPI release exists:
+Install from PyPI, or use the local wheel:
 
 ```json
 {
