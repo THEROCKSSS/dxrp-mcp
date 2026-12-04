@@ -1,6 +1,6 @@
 # DXRP MCP server
 
-<!-- mcp-name: io.github.therocksss/dxrp-mcp -->
+<!-- mcp-name: io.github.THEROCKSSS/dxrp-mcp -->
 
 <p align="center">
   <img src="./assets/banner.svg" alt="DXRP MCP — every API operation, one tool: 333 tools, 10 groups, 154 read, 179 write, 74 verified live." width="100%">
@@ -28,15 +28,15 @@ project that reuses the same client — you do not need it to use the MCP tools.
 ## Install
 
 ```bash
-uv build
-uvx --from dist/dxrp_mcp-1.0.0-py3-none-any.whl dxrp-mcp --list-tools
+uvx --from dxrp-mcp==1.0.1 dxrp-mcp --list-tools
 ```
 
 `--list-tools` needs no credentials and prints the read-only catalog (115 tools;
 the catalog holds 154 read operations, and the other 39 are session-only and hidden
-by default). Set `DXRP_API_KEY` and `DXRP_TENANT` to call the API. The PyPI name
-`dxrp-mcp` is reserved for the release; until it is published, use the wheel path
-above. Client-specific instructions: [`docs/install/`](docs/install/README.md).
+by default). Set `DXRP_API_KEY` and `DXRP_TENANT` to call the API. The PyPI
+package is `dxrp-mcp`; a local wheel can be built with `uv build` and used via
+`uvx --from dist/dxrp_mcp-1.0.1-py3-none-any.whl dxrp-mcp --list-tools`.
+Client-specific instructions: [`docs/install/`](docs/install/README.md).
 Hermes users can install the portable package with
 `hermes plugins install agentsoul/dxrp-mcp/integrations/hermes`.
 
@@ -126,7 +126,7 @@ Documentation layer: generated and live-verified. Tool catalog: 333 tools across
 10 groups, published as [`docs/tools/index.html`](docs/tools/index.html). Typed
 client and MCP server: implemented in `src/`, exercised by `tests/`. Packaging,
 protocol 2026-07-28, stdio + Streamable HTTP and the wheel are implemented and
-verified. CI is green on the self-hosted VM100 runner. The project is MIT licensed; remaining: PyPI / MCP Registry publication and release assets for `v1.0.0`. See
+verified. CI is green on the self-hosted VM100 runner. The project is MIT licensed; PyPI `1.0.1` is published; the MCP Registry listing is the remaining release step. See
 
 [`ROADMAP.md`](ROADMAP.md), [`AGENTS.md`](AGENTS.md),
 [`ARCHITECTURE.md`](ARCHITECTURE.md), [`SECURITY.md`](SECURITY.md) and

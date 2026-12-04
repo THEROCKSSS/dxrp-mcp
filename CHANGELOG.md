@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
 semantic versioning.
 
+## [1.0.1] - 2026-12-04
+
+### Fixed
+
+- MCP Registry namespace now uses the GitHub account's exact casing:
+  `io.github.THEROCKSSS/dxrp-mcp`.
+- PyPI package README carries the matching
+  `mcp-name: io.github.THEROCKSSS/dxrp-mcp` marker, so the registry can verify
+  package ownership.
+
+### Changed
+
+- Version bumped from `1.0.0` to `1.0.1`; install examples pin `1.0.1`.
+
 ## [1.0.0] - 2026-12-04
 
 First public release.
