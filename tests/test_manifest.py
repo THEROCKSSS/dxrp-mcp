@@ -46,7 +46,13 @@ def test_install_docs_pin_current_version():
         *sorted((ROOT / "docs/install").glob("*.md")),
     ]
     for path in paths:
-        matches = re.findall(r"dxrp[-_]mcp(?:==|-)(\d+\.\d+\.\d+)", path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
+        patterns = [
+            r"dxrp[-_]mcp(?:==|-)(\d+\.\d+\.\d+)",
+            r"pypi\.org/project/dxrp-mcp/(\d+\.\d+\.\d+)",
+            r"<code>dxrp-mcp</code>\s*(\d+\.\d+\.\d+)",
+        ]
+        matches = [version for pattern in patterns for version in re.findall(pattern, text)]
         assert matches, f"no pinned dxrp-mcp version in {path.relative_to(ROOT)}"
         assert all(version == __version__ for version in matches), path.relative_to(ROOT)
 

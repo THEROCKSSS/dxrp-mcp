@@ -15,9 +15,10 @@ resolves on PATH.
 
 ```bash
 uv tool install dxrp-mcp==1.0.1
+export FORGEJO_HOST=your-forgejo-host
 
 hermes plugins install \
-  "ssh://git@your-forgejo-host/agentsoul/dxrp-mcp.git/integrations/hermes"
+  "ssh://git@${FORGEJO_HOST}/agentsoul/dxrp-mcp.git/integrations/hermes"
 hermes plugins enable dxrp-mcp
 ```
 

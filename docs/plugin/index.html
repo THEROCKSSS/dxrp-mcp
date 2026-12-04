@@ -137,7 +137,7 @@
   </header>
 
   <h1>One plugin. The whole DXRP API, callable by an agent.</h1>
-  <p class="lede">The MCP server ships as a portable Hermes plugin: <strong>plugin.json</strong> declares the package, <strong>mcp.json</strong> launches the stdio server, and every operation in the catalog becomes an agent tool. Read-only by default.</p>
+  <p class="lede">The MCP server ships as a portable Hermes plugin: <strong>plugin.json</strong> declares the package, <strong>mcp.json</strong> launches the stdio server, and every operation in the catalog becomes an agent tool. Read-only by default. The 333 figure is the full catalog; the 31 below is the read-only surface this profile exposes.</p>
 
   <div class="stats">
     <div class="stat"><div class="num">333</div><div class="label">API operations</div><div class="note">catalogued, grouped</div></div>
@@ -208,9 +208,10 @@ No errors, no truncation.</span></pre>
         <h3>From the repository</h3>
         <p>The installer clones the repo, selects the <code>integrations/hermes</code> subdirectory, validates it, and copies only the package into the profile.</p>
         <pre>uv tool install dxrp-mcp==1.0.1
+export FORGEJO_HOST=your-forgejo-host
 
 hermes plugins install \
-  "ssh://git@your-forgejo-host/agentsoul/dxrp-mcp.git/integrations/hermes"
+  "ssh://git@${FORGEJO_HOST}/agentsoul/dxrp-mcp.git/integrations/hermes"
 hermes plugins enable dxrp-mcp
 hermes plugins show dxrp-mcp</pre>
       </div>
@@ -218,7 +219,7 @@ hermes plugins show dxrp-mcp</pre>
         <h3>Validation</h3>
         <p><span class="check">✓</span> portable manifest parses as Agent Plugins v1</p>
         <p><span class="check">✓</span> server trust <code>dxrp</code> is <code>untrusted</code></p>
-        <p><span class="check">✓</span> security scan safe · portable, no Python</p>
+        <p><span class="check">✓</span> security scan safe · portable manifest, CLI on PATH</p>
         <p><span class="check">✓</span> live subagent call answered with six servers</p>
         <p>Install is opt-in and stays disabled until <code>hermes plugins enable dxrp-mcp</code>.</p>
       </div>
@@ -231,7 +232,7 @@ hermes plugins show dxrp-mcp</pre>
       <div class="aside">READ-ONLY BY DEFAULT</div>
     </div>
     <div class="note">
-      <p>Writes are hidden unless the server starts with <code>--allow-writes</code>, and each write still requires <code>confirm=true</code> (or <code>dry_run=true</code>). The plugin’s <code>untrusted</code> trust makes Hermes ask before any write-capable call.</p>
+      <p>The manifest is Python-free, but the runtime prerequisite is the installed <code>dxrp-mcp</code> CLI on PATH. Writes are hidden unless the server starts with <code>--allow-writes</code>, and each write still requires <code>confirm=true</code> (or <code>dry_run=true</code>). The plugin’s <code>untrusted</code> trust makes Hermes ask before any write-capable call.</p>
       <p>Credentials stay in the profile environment. The package forwards <code>DXRP_API_KEY</code> and <code>DXRP_TENANT</code>; neither is written to the repository, a commit, or this page.</p>
       <p class="links">
         <a href="../../README.md">Repository README</a>
@@ -246,7 +247,7 @@ hermes plugins show dxrp-mcp</pre>
 
   <footer>
     <span>dxrp-mcp · built from the DXRP portal bundle, checked against the live API.</span>
-    <span>Page generated from repository evidence · no live credentials embedded.</span>
+    <span>Page maintained alongside the repository evidence · no live credentials embedded.</span>
   </footer>
 </div>
 </body>
