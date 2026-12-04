@@ -17,8 +17,10 @@ MANIFEST = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
 
 def test_name_is_reverse_dns():
     # The registry preserves GitHub account casing in the namespace only; the
-    # server-name segment is lowercase.
-    assert re.fullmatch(r"io\.github\.[A-Za-z0-9][A-Za-z0-9.-]*/[a-z0-9][a-z0-9._-]*", MANIFEST["name"])
+    # server-name segment is lowercase. Pin the exact name so a revert to the
+    # rejected lowercase namespace cannot slip through.
+    assert re.fullmatch(r"io\.github\.[A-Za-z0-9-]+/[a-z0-9][a-z0-9._-]*", MANIFEST["name"])
+    assert MANIFEST["name"] == "io.github.THEROCKSSS/dxrp-mcp"
     assert MANIFEST["name"].count("/") == 1
 
 

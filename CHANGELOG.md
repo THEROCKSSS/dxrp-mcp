@@ -72,3 +72,8 @@ First public release.
 ## [0.1.0]
 
 - Initial generated client, tool catalog, OpenAPI document and stdio MCP server.
+
+[1.0.1]: http://192.168.0.190:3000/agentsoul/dxrp-mcp/compare/v1.0.0...v1.0.1
+[1.0.0]: http://192.168.0.190:3000/agentsoul/dxrp-mcp/releases/tag/v1.0.0
+[0.2.0]: http://192.168.0.190:3000/agentsoul/dxrp-mcp/compare/v0.1.0...v0.2.0
+[0.1.0]: http://192.168.0.190:3000/agentsoul/dxrp-mcp/releases/tag/v0.1.0
