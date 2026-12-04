@@ -47,8 +47,8 @@ def test_install_docs_pin_current_version():
     ]
     patterns = [
         r"dxrp[-_]mcp\s*(?:==|>=|<=|~=|-)\s*(\d+\.\d+\.\d+(?:[a-zA-Z][a-zA-Z0-9]*\d*)?(?:\.[a-zA-Z0-9]+)*)",
-        r"pypi\.org/project/dxrp-mcp/(\d+\.\d+\.\d+)",
-        r"<code>dxrp-mcp</code>\s*(\d+\.\d+\.\d+)",
+        r"pypi\.org/project/dxrp-mcp/(\d+\.\d+\.\d+(?:[a-zA-Z][a-zA-Z0-9]*\d*)?(?:\.[a-zA-Z0-9]+)*)",
+        r"<code>dxrp-mcp</code>\s*(\d+\.\d+\.\d+(?:[a-zA-Z][a-zA-Z0-9]*\d*)?(?:\.[a-zA-Z0-9]+)*)",
     ]
     for path in paths:
         text = path.read_text(encoding="utf-8")
