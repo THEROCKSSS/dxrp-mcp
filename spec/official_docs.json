@@ -25,7 +25,7 @@
     },
     {
       "name": "Permissions",
-      "covers": "Wildcard plus 32 named scopes, one-line descriptions, no endpoint mapping.",
+      "covers": "Wildcard plus the named scopes below, one-line descriptions, no endpoint mapping.",
       "status": "Names correct, mapping absent",
       "fill": "`scopes.md` maps each scope to operations; this report counts tools per scope."
     },

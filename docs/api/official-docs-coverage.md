@@ -20,7 +20,7 @@ The exception is `players.view_incognito`, which appears on the official page bu
 | **Creating an API key** | Portal path, description/expiry/scopes fields, one-time display, revoke and revoke-all. | Accurate | Repeated in `authentication.md` with the same one-time-display warning. |
 | **Authentication** | `X-Api-Key` and `X-Tenant` headers; tenant discovery through the browser Network tab. | Partly correct | `authentication.md` gives the identity endpoint and explains public requests. |
 | **Rate limiting** | 10 requests per 10 seconds per key; `429` with `Retry-After`. | Accurate | `errors.md` and the server's shared `RateLimiter` implement the same budget. |
-| **Permissions** | Wildcard plus 32 named scopes, one-line descriptions, no endpoint mapping. | Names correct, mapping absent | `scopes.md` maps each scope to operations; this report counts tools per scope. |
+| **Permissions** | Wildcard plus the named scopes below, one-line descriptions, no endpoint mapping. | Names correct, mapping absent | `scopes.md` maps each scope to operations; this report counts tools per scope. |
 | **Endpoints** | Says the full endpoint schema is not documented yet and suggests using browser devtools. | Gap | `spec/openapi.yaml`, 59 tag pages under `endpoints/`, and the searchable tool map. |
 | **Error reference** | Eight status codes (200, 201, 400, 401, 403, 404, 429, 500). | Incomplete | `errors.md` documents problem+json, `traceId`, 204/409, and Cloudflare 1010. |
 | **Examples** | One list-players call in cURL, Node, Python, .NET and PHP. | Wrong base path | Every endpoint page carries a correct `/v1` example; this report records the 404. |
@@ -35,10 +35,10 @@ The exception is `players.view_incognito`, which appears on the official page bu
 | **Response models and per-operation status codes** | Not published. | Response schemas and observed statuses in the OpenAPI document. |
 | **Public, unauthenticated surface** | Says every request must be authenticated. | 29 operations have an empty scope: `GET /v1/public/announcements`, `GET /v1/public/balances/top`, `GET /v1/public/changelog`, `GET /v1/public/checkout`, `GET /v1/public/gamemode/default`. |
 | **Portal-session-only operations** | Not mentioned; an API key cannot reach them. | 39 operations marked `session_only`, hidden behind `--include-session-only`. |
-| **Scope-to-operation mapping** | 32 scope descriptions, no endpoints attached. | [scopes.md](scopes.md) plus the count table below. |
+| **Scope-to-operation mapping** | Scope descriptions only, no endpoints attached. | [scopes.md](scopes.md) plus the count table below. |
 | **Write safety** | Not mentioned. | Writes are hidden unless `--allow-writes`; each needs `confirm=true` or `dry_run=true`. |
 | **Unverified write scopes** | No way to tell which scopes are authoritative. | 15 write operations have no scope in the bundle: `dxrp_factions_cleanup`, `dxrp_factions_update`, `dxrp_factions_remove_banner`, `dxrp_factions_disband`, `dxrp_factions_grant_experience`; `--allow-unverified-scopes` is required. |
-| **Error envelope** | Eight bare status codes. | [errors.md](errors.md): RFC 7807 `problem+json`, `traceId`, 204/409, Cloudflare 1010. |
+| **Error envelope** | Bare status codes only. | [errors.md](errors.md): RFC 7807 `problem+json`, `traceId`, 204/409, Cloudflare 1010. |
 | **Language examples** | 5 snippets for one endpoint. | Every endpoint page carries a correct `/v1` example. |
 | **Provenance and verification** | None. | [provenance.md](provenance.md): bundle URL, extraction date, probe state per operation. |
 

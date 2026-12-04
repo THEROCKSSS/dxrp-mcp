@@ -137,7 +137,7 @@ def build_coverage(catalog: dict, official: dict) -> str:
         ),
         (
             "Scope-to-operation mapping",
-            "32 scope descriptions, no endpoints attached.",
+            "Scope descriptions only, no endpoints attached.",
             "[scopes.md](scopes.md) plus the count table below.",
         ),
         (
@@ -155,7 +155,7 @@ def build_coverage(catalog: dict, official: dict) -> str:
         ),
         (
             "Error envelope",
-            "Eight bare status codes.",
+            "Bare status codes only.",
             "[errors.md](errors.md): RFC 7807 `problem+json`, `traceId`, 204/409, Cloudflare 1010.",
         ),
         (
