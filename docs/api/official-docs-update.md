@@ -12,7 +12,7 @@ approve any upstream change before it is published.
 
 ### 1. Replace `/api/v1` with `/v1`
 
-The page uses `/api/v1/players` in the authentication block and in every language example. The live API serves `/v1`; the `/api/v1` path answers `404 {"detail":"No such endpoint."}`.
+The page uses `/api/v1/players` in the authentication block and in every language example. The live API serves `/v1`; the `/api/v1` path answers `404 {"detail":"No such endpoint."}` in our live checks.
 
 ```diff
 - GET /api/v1/players HTTP/1.1
@@ -39,7 +39,7 @@ session operations cannot be called with an API key at all; use the portal.
 ### 3. Replace the devtools tenant recipe with an API call
 
 The browser Network tab works, but it is brittle and leaks the tenant into screenshots.
-`GET /v1/identity/me` is the authoritative source:
+In our live checks, `GET /v1/identity/me` is the authoritative source:
 
 ```bash
 curl https://api.dxrp.net/v1/identity/me \

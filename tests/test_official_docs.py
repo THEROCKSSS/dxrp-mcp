@@ -60,7 +60,7 @@ def test_live_path_matches_the_documented_example() -> None:
 
 def test_unknown_argument_is_rejected() -> None:
     result = subprocess.run(
-        [sys.executable, "tools/build_official_coverage.py", "--chek"],
+        [sys.executable, "tools/build_official_coverage.py", "--bogus"],
         cwd=ROOT,
         capture_output=True,
         text=True,

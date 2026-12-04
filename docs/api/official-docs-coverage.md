@@ -97,13 +97,15 @@ Every scope used by this catalog appears in the official scope table — no inve
 | `backups.manage` | Manage backups | 4 | 4 | — |
 | `apikeys.manage` | Manage API keys | 8 | 8 | — |
 
+Key-callable = not session-only. Empty-scope operations are counted separately above.
+
 289 operations carry one of these named scopes; 29 use the public empty scope; 15 have no scope in the bundle. Total: **333**.
 
 ## Corrections the official page needs
 
-1. **Base path.** All 5 examples use `https://api.dxrp.net/api/v1/players`. The live route is `https://api.dxrp.net/v1/players`; `/api/v1/players` answers `404 {"detail":"No such endpoint."}`. Replace `/api/v1/` with `/v1/` everywhere.
+1. **Base path.** All 5 examples use `https://api.dxrp.net/api/v1/players`. The live route is `https://api.dxrp.net/v1/players`; `/api/v1/players` answers `404 {"detail":"No such endpoint."}` in live checks. Replace `/api/v1/` with `/v1/` everywhere.
 2. **"All requests must be authenticated" may be too broad.** The catalog has 29 operations with an empty scope. Verify whether those accept keyless requests, then split the docs into keyed, keyless and portal-session surfaces.
-3. **Tenant discovery.** The devtools recipe works, but it is brittle. `GET /v1/identity/me` returns `roles` such as `["<tenant>:rank:apikey"]`; the prefix is the tenant. Document that instead, or alongside the devtools method.
+3. **Tenant discovery.** The devtools recipe works, but it is brittle. In live checks, `GET /v1/identity/me` returns `roles` such as `["<tenant>:rank:apikey"]`; the prefix is the tenant. Document that instead, or alongside the devtools method.
 4. **Error envelope.** The table lists status codes only. Real errors are RFC 7807 `application/problem+json` with a `traceId`; add a sample, 204 and 409, and note that an unauthenticated request can 404 before it reaches the route.
 5. **Scope table.** It is a name list, not a permission map. Link each scope to the operations it gates. Clarify `portal.access` (27 operations, 2 session-only) and `players.view_incognito` (0 operations in the bundle).
 6. **Split the surfaces.** State that some portal operations are session-only and cannot be called with an API key (39 here), and that public endpoints need no key.
@@ -123,4 +125,4 @@ python tools/build_official_coverage.py          # rewrite both docs
 python tools/build_official_coverage.py --check  # fail on drift
 ```
 
-Update `spec/official_docs.json` when the official page changes, then regenerate. The snapshot records the source URL and capture date; the parity test asserts that no catalog scope is absent from the published list.
+Status codes are read from the tables in `docs/api/errors.md`; editing those tables requires regenerating this report. Update `spec/official_docs.json` when the official page changes, then regenerate.

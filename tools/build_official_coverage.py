@@ -48,9 +48,10 @@ def surfaces(tools: list[dict]) -> tuple[list[dict], list[dict]]:
     return public, unverified
 
 
-def repo_error_codes() -> list[str]:
-    """Status codes documented in the status and mutation tables of errors.md."""
+def repo_error_codes() -> tuple[list[str], set[str]]:
+    """Status codes and the matched section headings in errors.md."""
     codes: set[str] = set()
+    found: set[str] = set()
     in_status_section = False
     for line in ERRORS.read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
@@ -58,14 +59,16 @@ def repo_error_codes() -> list[str]:
                 "## Status codes",
                 "## Error shapes by endpoint class",
             )
+            if in_status_section:
+                found.add(line.strip())
         elif in_status_section and line.startswith("|"):
             codes.update(re.findall(r"`(\d{3})`", line))
-    return sorted(codes)
+    return sorted(codes), found
 
 
 def build_coverage(catalog: dict, official: dict) -> str:
     tools = [tool for group in catalog["groups"] for tool in group["tools"]]
-    counts = Counter(tool["scope"] if tool["scope"] is not None else "" for tool in tools)
+    counts = Counter(tool["scope"] if tool["scope"] is not None else "<no-scope>" for tool in tools)
     session_counts = Counter(tool["scope"] for tool in tools if tool["session_only"])
     scopes = official["scopes"]
     example = official["documented_examples"][0]
@@ -76,19 +79,24 @@ def build_coverage(catalog: dict, official: dict) -> str:
     named = sum(counts.get(scope, 0) for scope in scope_names)
     totals = catalog["totals"]
     public, unverified = surfaces(tools)
-    # Same basis as totals["session_only"]: session-only tools are excluded.
-    read_only = sum(1 for tool in tools if tool["access"] == "read" and not tool["session_only"])
-    repo_codes = repo_error_codes()
-    if not repo_codes:
-        raise ValueError("no status codes found in docs/api/errors.md")
-    if not {"200", "500"} <= set(repo_codes):
-        raise ValueError("status tables are missing core codes")
     if named + len(public) + len(unverified) != totals["tools"]:
         raise ValueError("scope split does not add up to catalog totals")
     if any(tool["access"] != "write" for tool in unverified):
         raise ValueError("unverified scope bucket contains a non-write operation")
-    if read_only != totals["read"] - totals["session_only"]:
-        raise ValueError("read-only count does not equal read minus session-only")
+    repo_codes, repo_sections = repo_error_codes()
+    if not repo_codes:
+        raise ValueError("no status codes found in docs/api/errors.md")
+    required_sections = {"## Status codes", "## Error shapes by endpoint class"}
+    if not required_sections <= repo_sections:
+        raise ValueError(f"missing status tables: {sorted(required_sections - repo_sections)}")
+    reads = sum(1 for tool in tools if tool["access"] == "read")
+    if reads != totals["read"]:
+        raise ValueError("totals.read disagrees with the tool list")
+    session_only = [tool for tool in tools if tool["session_only"]]
+    if any(tool["access"] != "read" for tool in session_only):
+        raise ValueError("session-only operation is a write; totals need updating")
+    # read_only is derived, not read minus 39.
+    read_only = reads - len(session_only)
     tags = len({tool["tag"] for tool in tools})
     paths = len({tool["path"] for tool in tools})
     tag_pages = [p for p in (ROOT / "docs/api/endpoints").glob("*.md") if p.name != "README.md"]
@@ -302,6 +310,8 @@ def build_coverage(catalog: dict, official: dict) -> str:
             status = "—"
         add(f"| `{scope}` | {scopes[scope]} | {count} | {key_callable} | {status} |")
     add("")
+    add("Key-callable = not session-only. Empty-scope operations are counted separately above.")
+    add("")
     add(
         f"{named} operations carry one of these named scopes; {len(public)} use the public empty"
         f" scope; {len(unverified)} have no scope in the bundle."
@@ -315,7 +325,7 @@ def build_coverage(catalog: dict, official: dict) -> str:
         f"1. **Base path.** All {len(official['languages'])} examples use"
         f" `https://api.dxrp.net{example['path']}`. The live route is"
         f" `https://api.dxrp.net{live_path}`;"
-        f" `{example['path']}` answers `404 {{\"detail\":\"No such endpoint.\"}}`."
+        f" `{example['path']}` answers `404 {{\"detail\":\"No such endpoint.\"}}` in live checks."
         f" Replace `{example['wrong_base_prefix']}/v1/` with `/v1/` everywhere."
     )
     add(
@@ -324,9 +334,9 @@ def build_coverage(catalog: dict, official: dict) -> str:
         " requests, then split the docs into keyed, keyless and portal-session surfaces."
     )
     add(
-        "3. **Tenant discovery.** The devtools recipe works, but it is brittle. `GET /v1/identity/me`"
-        " returns `roles` such as `[\"<tenant>:rank:apikey\"]`; the prefix is the tenant. Document that"
-        " instead, or alongside the devtools method."
+        "3. **Tenant discovery.** The devtools recipe works, but it is brittle. In live checks,"
+        " `GET /v1/identity/me` returns `roles` such as `[\"<tenant>:rank:apikey\"]`; the prefix is"
+        " the tenant. Document that instead, or alongside the devtools method."
     )
     add(
         "4. **Error envelope.** The table lists status codes only. Real errors are RFC 7807"
@@ -381,9 +391,9 @@ def build_coverage(catalog: dict, official: dict) -> str:
     add("```")
     add("")
     add(
-        "Update `spec/official_docs.json` when the official page changes, then regenerate. The"
-        " snapshot records the source URL and capture date; the parity test asserts that no catalog"
-        " scope is absent from the published list."
+        "Status codes are read from the tables in `docs/api/errors.md`; editing those tables"
+        " requires regenerating this report. Update `spec/official_docs.json` when the official page"
+        " changes, then regenerate."
     )
     add("")
     return "\n".join(lines)
@@ -391,7 +401,7 @@ def build_coverage(catalog: dict, official: dict) -> str:
 
 def build_update(catalog: dict, official: dict) -> str:
     tools = [tool for group in catalog["groups"] for tool in group["tools"]]
-    counts = Counter(tool["scope"] if tool["scope"] is not None else "" for tool in tools)
+    counts = Counter(tool["scope"] if tool["scope"] is not None else "<no-scope>" for tool in tools)
     session_counts = Counter(tool["scope"] for tool in tools if tool["session_only"])
     totals = catalog["totals"]
     public_tools, unverified_tools = surfaces(tools)
@@ -425,7 +435,7 @@ def build_update(catalog: dict, official: dict) -> str:
         (
             f"The page uses `{example['path']}` in the authentication block and in every language"
             f" example. The live API serves `/v1`; the `{example['wrong_base_prefix']}/v1` path answers"
-            ' `404 {"detail":"No such endpoint."}`.'
+            ' `404 {"detail":"No such endpoint."}` in our live checks.'
         ),
         "",
         "```diff",
@@ -457,7 +467,7 @@ def build_update(catalog: dict, official: dict) -> str:
         "### 3. Replace the devtools tenant recipe with an API call",
         "",
         "The browser Network tab works, but it is brittle and leaks the tenant into screenshots.",
-        "`GET /v1/identity/me` is the authoritative source:",
+        "In our live checks, `GET /v1/identity/me` is the authoritative source:",
         "",
         "```bash",
         'curl https://api.dxrp.net/v1/identity/me \\',
