@@ -17,7 +17,7 @@ resolves on PATH.
 uv tool install dxrp-mcp==1.0.1
 # uv tool installs into ~/.local/bin; make sure Hermes sees it
 export PATH="$HOME/.local/bin:$PATH"
-hermes plugins install THEROCKSSS/dxrp-mcp/integrations/hermes
+hermes plugins install THEROCKSSS/dxrp-mcp/integrations/hermes --ref 0278cdea425cd0b672364053c1f31af766d178ec
 hermes plugins enable dxrp-mcp
 ```
 

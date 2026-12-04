@@ -54,11 +54,11 @@ Hermes users can install the portable package from the public GitHub mirror:
 uv tool install dxrp-mcp==1.0.1
 # uv tool installs into ~/.local/bin; make sure the PATH Hermes sees includes it
 export PATH="$HOME/.local/bin:$PATH"
-hermes plugins install THEROCKSSS/dxrp-mcp/integrations/hermes
+hermes plugins install THEROCKSSS/dxrp-mcp/integrations/hermes --ref 0278cdea425cd0b672364053c1f31af766d178ec
 hermes plugins enable dxrp-mcp
 ```
 
-The plugin package, its validation output and a live subagent call are documented at
+The plugin is pinned to the v1.0.1 tag commit so the plugin and CLI cannot drift. The package, its validation output and a live subagent call are documented at
 [`docs/plugin/index.html`](docs/plugin/index.html).
 
 ## Why the docs exist at all
