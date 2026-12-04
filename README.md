@@ -134,7 +134,7 @@ draft are in [`docs/integrations/dxrp.md`](docs/integrations/dxrp.md).
 ## Tool catalog
 
 <p align="center">
-  <img src="./assets/tools.svg" alt="Tool distribution by group" width="100%">
+  <img src="./assets/tools.svg" alt="Tile map of DXRP API groups as agent tools" width="100%">
 </p>
 
 
