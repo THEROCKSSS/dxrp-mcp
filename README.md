@@ -28,18 +28,28 @@ project that reuses the same client — you do not need it to use the MCP tools.
 ## Install
 
 ```bash
-uv build
-uvx --from dist/dxrp_mcp-1.0.1-py3-none-any.whl dxrp-mcp --list-tools
+uvx --from dxrp-mcp==1.0.1 dxrp-mcp --list-tools
 ```
 
 `--list-tools` needs no credentials and prints the read-only catalog (115 tools;
 the catalog holds 154 read operations, and the other 39 are session-only and hidden
-by default). Set `DXRP_API_KEY` and `DXRP_TENANT` to call the API. Once `1.0.1`
-is on PyPI, the equivalent command is
-`uvx --from dxrp-mcp==1.0.1 dxrp-mcp --list-tools`.
+by default). Set `DXRP_API_KEY` and `DXRP_TENANT` to call the API. A local wheel
+can be built with `uv build` and used via
+`uvx --from dist/dxrp_mcp-1.0.1-py3-none-any.whl dxrp-mcp --list-tools`.
 Client-specific instructions: [`docs/install/`](docs/install/README.md).
-Hermes users can install the portable package with
-`hermes plugins install agentsoul/dxrp-mcp/integrations/hermes`.
+Hermes users on the lab Forgejo can install the portable package:
+
+```bash
+uv tool install dxrp-mcp==1.0.1
+# uv tool installs into ~/.local/bin; make sure the PATH Hermes sees includes it
+export PATH="$HOME/.local/bin:$PATH"
+export FORGEJO_HOST=your-forgejo-host
+hermes plugins install "ssh://git@${FORGEJO_HOST}/agentsoul/dxrp-mcp.git/integrations/hermes"
+hermes plugins enable dxrp-mcp
+```
+
+The plugin package, its validation output and a live subagent call are documented at
+[`docs/plugin/index.html`](docs/plugin/index.html).
 
 ## Why the docs exist at all
 
@@ -127,7 +137,7 @@ Documentation layer: generated and live-verified. Tool catalog: 333 tools across
 10 groups, published as [`docs/tools/index.html`](docs/tools/index.html). Typed
 client and MCP server: implemented in `src/`, exercised by `tests/`. Packaging,
 protocol 2026-07-28, stdio + Streamable HTTP and the wheel are implemented and
-verified. CI is green on the self-hosted VM100 runner. The project is MIT licensed; PyPI `1.0.1` publication is pending; the MCP Registry listing follows. See
+verified. CI is green on the self-hosted VM100 runner. The project is MIT licensed; PyPI `1.0.1` and the MCP Registry entry are live. See
 
 [`ROADMAP.md`](ROADMAP.md), [`AGENTS.md`](AGENTS.md),
 [`ARCHITECTURE.md`](ARCHITECTURE.md), [`SECURITY.md`](SECURITY.md) and

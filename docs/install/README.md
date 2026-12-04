@@ -11,7 +11,7 @@ Never put either value in a repository, screenshot or issue.
 
 ## Command
 
-Once `1.0.1` is on PyPI, install from it; until then build the wheel and point `uvx` at it:
+Install from PyPI, or build the wheel and point `uvx` at it:
 
 From the local wheel:
 
