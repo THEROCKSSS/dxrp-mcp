@@ -18,7 +18,7 @@ Cursor reads `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project):
 }
 ```
 
-From PyPI, replace `args` with
+Once `1.0.1` is on PyPI, replace `args` with
 `["--from", "dxrp-mcp==1.0.1", "dxrp-mcp"]` and drop `cwd`.
 
 Keep the key out of a committed `.cursor/mcp.json`; use a global config or the

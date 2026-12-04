@@ -33,7 +33,7 @@ equivalent). Use the same stdio command as any other client:
 }
 ```
 
-From PyPI, replace `args` with
+Once `1.0.1` is on PyPI, replace `args` with
 `["--from", "dxrp-mcp==1.0.1", "dxrp-mcp"]` and drop `cwd`.
 
 Read-only is the default. Add `"--allow-writes"` to `args` only for a session
