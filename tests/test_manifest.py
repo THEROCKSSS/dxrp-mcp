@@ -46,7 +46,7 @@ def test_install_docs_pin_current_version():
         *sorted((ROOT / "docs/install").rglob("*.md")),
     ]
     patterns = [
-        r"dxrp[-_]mcp(?:==|-)(\d+\.\d+\.\d+)",
+        r"dxrp[-_]mcp\s*(?:==|>=|<=|~=|=>|-)\s*(\d+\.\d+\.\d+(?:[a-zA-Z0-9.]*)?)",
         r"pypi\.org/project/dxrp-mcp/(\d+\.\d+\.\d+)",
         r"<code>dxrp-mcp</code>\s*(\d+\.\d+\.\d+)",
     ]

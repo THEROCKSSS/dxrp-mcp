@@ -1,6 +1,6 @@
 # Hermes plugin package
 
-This directory is a portable **Agent Plugins v1** package. Hermes installs it as a
+This directory is a portable **Agent Plugins v1** package for the lab Forgejo. External users can install the CLI from PyPI; the plugin path below needs the Forgejo host. Hermes installs it as a
 plugin, reads `mcp.json`, and launches the `dxrp-mcp` stdio server.
 
 | File | Purpose |

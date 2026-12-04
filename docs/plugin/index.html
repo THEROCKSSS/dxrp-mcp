@@ -142,19 +142,19 @@
   <div class="stats">
     <div class="stat"><div class="num">333</div><div class="label">API operations</div><div class="note">catalogued, grouped</div></div>
     <div class="stat"><div class="num">10</div><div class="label">tool groups</div><div class="note">players, servers, items…</div></div>
-    <div class="stat"><div class="num">31</div><div class="label">tools exposed</div><div class="note">of 333 · this profile</div></div>
+    <div class="stat"><div class="num">31</div><div class="label">tools exposed</div><div class="note">profile-filtered; not the 115 catalog</div></div>
     <div class="stat"><div class="num">6</div><div class="label">live servers returned</div><div class="note">by the subagent run</div></div>
   </div>
 
   <section id="trace">
     <div class="section-head">
       <h2>The subagent run</h2>
-      <div class="aside">LIVE TRACE · one-shot Hermes agent</div>
+      <div class="aside">LIVE TRACE · excerpt, first 3 of 6</div>
     </div>
     <div class="split">
       <article class="trace">
         <div class="kicker">Prompt</div>
-        <p>A fresh Hermes agent loaded the enabled plugin and was asked to call one tool without using the terminal or reading files.</p>
+        <p>A fresh Hermes agent loaded the enabled plugin and was asked to call one tool without using the terminal or reading files. The server returned six servers; the excerpt below shows the first three.</p>
         <pre><span class="prompt">hermes -z "Call the enabled dxrp plugin's \
 mcp__dxrp__dxrp_public_get_servers tool with no arguments. \
 Do not use terminal or read files. Report the JSON result faithfully: \
@@ -167,7 +167,7 @@ how many servers, and the first three server names if present."</span>
   3. ⭐ LifePunch.co | 70p                (LifePunch, 0)
 
 All have gameMode "Vanilla"; only the first reports players (6).
-No errors, no truncation.</span></pre>
+The agent reported 6 servers; this excerpt shows the first three.</span></pre>
       </article>
       <aside class="spec">
         <h3>What the agent loaded</h3>
@@ -242,7 +242,7 @@ hermes plugins show dxrp-mcp</pre>
         <a href="../tools/index.html">Tool catalog</a>
         <a href="../map/index.html">Endpoint map</a>
         <a href="https://pypi.org/project/dxrp-mcp/1.0.1/">PyPI 1.0.1</a>
-        <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.THEROCKSSS/dxrp-mcp">MCP Registry</a>
+        <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.THEROCKSSS/dxrp-mcp">MCP Registry</a> <span>Registry namespace is the GitHub publisher; the repo is on the lab Forgejo.</span>
       </p>
     </div>
   </section>

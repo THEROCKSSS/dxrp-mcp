@@ -37,7 +37,7 @@ by default). Set `DXRP_API_KEY` and `DXRP_TENANT` to call the API. A local wheel
 can be built with `uv build` and used via
 `uvx --from dist/dxrp_mcp-1.0.1-py3-none-any.whl dxrp-mcp --list-tools`.
 Client-specific instructions: [`docs/install/`](docs/install/README.md).
-Hermes users can install the portable package:
+Hermes users on the lab Forgejo can install the portable package:
 
 ```bash
 uv tool install dxrp-mcp==1.0.1
