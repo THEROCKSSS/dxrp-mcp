@@ -3,6 +3,7 @@
   "source_url": "https://dxrp.net/docs/api/api-documentation",
   "source_markdown": "https://raw.githubusercontent.com/dxura/dxrp/main/docs/api/api-documentation.md",
   "captured": "2026-12-04",
+  "captured_timezone": "UTC",
   "rate_limit": "10 requests per 10 seconds per key",
   "sections": [
     {
