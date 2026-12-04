@@ -4,9 +4,9 @@
     assets/banner.svg   the header card: what this is, and the numbers
     assets/tools.svg    the tool treemap, one proportional tile per group
 
-Same conventions as the profile repo's generated SVGs: dark ground, dot grid,
-monospace labels, one accent rule, and byte-identical output for the same input
-so a diff means the *data* changed.
+Same conventions as the profile repo's generated SVGs: dark ground, rounded tiles,
+monospace labels, and byte-identical output for the same input so a diff means
+the *data* changed.
 
 Usage:
     python tools/build_svgs.py
@@ -30,9 +30,6 @@ INK = "#e6edf3"
 DIM = "#8b949e"
 FAINT = "#30363d"
 ACCENT = "#58a6ff"
-ACCENT_2 = "#d29922"
-READ = "#3fb950"
-WRITE = "#f0883e"
 
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 
@@ -99,13 +96,17 @@ def _row_layout(
     h: float,
 ) -> dict[str, tuple[float, float, float, float]]:
     """Lay groups into the reference's 3 / 3 / 4 tile rows, width by tool count."""
-    row_specs = [(groups[0:3], 160.0), (groups[3:6], 80.0), (groups[6:], 98.0)]
+    if len(groups) != 10:
+        raise ValueError(f"treemap layout expects 10 groups, found {len(groups)}")
+    row_specs = [(groups[0:3], 0.465), (groups[3:6], 0.233), (groups[6:], 0.302)]
     gap = 6.0
+    available_h = h - gap * 2
     rects: dict[str, tuple[float, float, float, float]] = {}
     cursor_y = y
-    for row, row_h in row_specs:
+    for row, ratio in row_specs:
         if not row:
             continue
+        row_h = available_h * ratio
         available = w - gap * (len(row) - 1)
         total = sum(len(group["tools"]) for group in row)
         cursor_x = x
@@ -153,19 +154,24 @@ def tools_chart(catalog: dict) -> str:
         "factions": "Factions",
         "players": "Players",
     }
+    slugs = {group["slug"] for group in groups}
+    if set(colors) != slugs or set(labels) != slugs:
+        raise ValueError("every group needs a color and a label")
     description = (
         "A tile map of the DXRP network API as agent tools: "
-        + ", ".join(f"{group['name']} {len(group['tools'])}" for group in groups)
+        + ", ".join(
+            f"{labels.get(group['slug'], group['name'])} {len(group['tools'])}" for group in groups
+        )
         + f". {totals['tools']} operations: {totals['read']} read, {totals['write']} write, "
         f"{totals['verified']} verified live."
     )
     out = [
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-            f'width="{width}" height="{height}" role="img" aria-labelledby="t d">'
+            f'width="{width}" height="{height}" role="img" aria-labelledby="dxrp-tools-title dxrp-tools-desc">'
         ),
-        f'<title id="t">{totals["tools"]} tools in {len(groups)} toolsets across the DXRP API</title>',
-        f'<desc id="d">{escape(description)}</desc>',
+        f'<title id="dxrp-tools-title">{totals["tools"]} tools in {len(groups)} toolsets across the DXRP API</title>',
+        f'<desc id="dxrp-tools-desc">{escape(description)}</desc>',
         "<defs><style>",
         (
             'text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; '
@@ -174,8 +180,12 @@ def tools_chart(catalog: dict) -> str:
         '.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }',
         ".muted { fill: #8b96ad; }",
         (
-            ".tile { opacity: 0; animation: rise .55s ease forwards; transform-box: fill-box; "
-            "transform-origin: center; }"
+            ".tile { opacity: 1; }"
+        ),
+        (
+            "@media (prefers-reduced-motion: no-preference) { "
+            ".tile { animation: rise .55s ease both; transform-box: fill-box; "
+            "transform-origin: center; } }"
         ),
         "@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }",
         "@media (prefers-reduced-motion: reduce) { .tile { opacity: 1; animation: none; } }",
@@ -187,11 +197,11 @@ def tools_chart(catalog: dict) -> str:
             "Each area is a toolset. Bigger tile, more tools. Every operation is an agent tool.</text>"
         ),
         (
-            f'<text x="930" y="62" text-anchor="end" font-size="44" font-weight="800" '
+            f'<text x="{width - 30}" y="62" text-anchor="end" font-size="44" font-weight="800" '
             f'style="fill:#ff8a1f">{totals["tools"]}</text>'
         ),
         (
-            f'<text x="930" y="84" text-anchor="end" font-size="13" class="muted">'
+            f'<text x="{width - 30}" y="84" text-anchor="end" font-size="13" class="muted">'
             f"tools · {len(groups)} toolsets</text>"
         ),
         (
@@ -238,7 +248,7 @@ def tools_chart(catalog: dict) -> str:
                 f'{group["read"]}r · {group["write"]}w</text>'
             )
         names = [tool["name"].removeprefix("dxrp_") for tool in group["tools"]]
-        max_chars = max(8, int((w - 26) / 5.4))
+        max_chars = max(8, int((w - 26) / 6.0))
         shown = names[:2] if h >= 110 and w >= 150 else names[:1]
         if h >= 66 and w >= 110:
             for line, name in enumerate(shown):
