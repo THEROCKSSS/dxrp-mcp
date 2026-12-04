@@ -67,7 +67,7 @@ confirmation flows rather than exposing raw API calls:
 | Slice | Scope |
 |---|---|
 | v2.0 | Link identity, operator roles, `/online`, `/player`, `/server`, read-only player cards |
-| v2.1 | Sanctions: ban/global ban/pardon/expire, audit tail |
+| v2.1 | Sanctions: ban/global ban/unban/pardon/expire, audit tail |
 | v2.2 | Economy: balance, grant/deduct, faction treasury, leaderboard |
 | v2.3 | Tickets, Steam-ID context, role sync, scheduled announcements |
 
