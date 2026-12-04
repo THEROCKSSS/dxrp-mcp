@@ -8,22 +8,32 @@
 from __future__ import annotations
 
 import hashlib
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
+VERSION_FILE = ROOT / "src" / "dxrp_mcp" / "_version.py"
 TARGET = DIST / "SHA256SUMS"
 
 
+def current_version() -> str:
+    match = re.search(r'__version__\s*=\s*"([^"]+)"', VERSION_FILE.read_text(encoding="utf-8"))
+    if not match:
+        raise SystemExit(f"no __version__ in {VERSION_FILE}")
+    return match.group(1)
+
+
 def artifact_hashes() -> dict[str, str]:
+    version = current_version()
     files = sorted(
         p
         for p in (DIST.iterdir() if DIST.is_dir() else [])
-        if p.is_file() and p.suffix in (".whl", ".gz")
+        if p.is_file() and p.suffix in (".whl", ".gz") and f"-{version}" in p.name
     )
     if not files:
-        raise SystemExit("no wheel or sdist in dist/; run: uv build")
+        raise SystemExit(f"no {version} wheel or sdist in dist/; run: uv build")
     return {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
         for p in files

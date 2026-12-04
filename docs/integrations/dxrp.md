@@ -39,7 +39,7 @@ session and not a game-server plugin.
 ## Review copy for DXRP
 
 1. Build the wheel: `uv build`.
-2. Run `uvx --from dist/dxrp_mcp-0.2.0-py3-none-any.whl dxrp-mcp --list-tools`
+2. Run `uvx --from dist/dxrp_mcp-1.0.0-py3-none-any.whl dxrp-mcp --list-tools`
    with no credentials; confirm the read-only catalog.
 3. Set a key + tenant and run `dxrp-mcp --doctor`; confirm identity and tenant.
 4. Try a read call, e.g. `dxrp_servers_get_all` or `dxrp_ranks_get_all`.

@@ -5,13 +5,13 @@ and run it (or install it):
 
 ```bash
 uv build
-uvx --from dist/dxrp_mcp-0.2.0-py3-none-any.whl dxrp-mcp
+uvx --from dist/dxrp_mcp-1.0.0-py3-none-any.whl dxrp-mcp
 ```
 
 After the PyPI release, install the CLI explicitly and launch it:
 
 ```bash
-uv tool install dxrp-mcp==0.2.0
+uv tool install dxrp-mcp==1.0.0
 dxrp-mcp
 ```
 
@@ -56,8 +56,8 @@ executes a package at launch, so the PyPI name cannot be squatted between instal
 and use. Install the CLI first:
 
 ```bash
-uv tool install dist/dxrp_mcp-0.2.0-py3-none-any.whl
-# after the PyPI release: uv tool install dxrp-mcp==0.2.0
+uv tool install dist/dxrp_mcp-1.0.0-py3-none-any.whl
+# after the PyPI release: uv tool install dxrp-mcp==1.0.0
 ```
 
 If `uv tool`'s bin directory is not on the Hermes PATH, override the server entry
@@ -67,7 +67,7 @@ in `config.yaml` with the wheel command:
 mcp_servers:
   dxrp:
     command: uvx
-    args: ["--from", "dist/dxrp_mcp-0.2.0-py3-none-any.whl", "dxrp-mcp"]
+    args: ["--from", "dist/dxrp_mcp-1.0.0-py3-none-any.whl", "dxrp-mcp"]
     cwd: C:/path/to/dxrp-mcp
 ```
 

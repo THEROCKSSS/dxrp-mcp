@@ -27,7 +27,7 @@ project that reuses the same client — you do not need it to use the MCP tools.
 
 ```bash
 uv build
-uvx --from dist/dxrp_mcp-0.2.0-py3-none-any.whl dxrp-mcp --list-tools
+uvx --from dist/dxrp_mcp-1.0.0-py3-none-any.whl dxrp-mcp --list-tools
 ```
 
 `--list-tools` needs no credentials and prints the read-only catalog (115 tools;
@@ -124,8 +124,8 @@ Documentation layer: generated and live-verified. Tool catalog: 333 tools across
 10 groups, published as [`docs/tools/index.html`](docs/tools/index.html). Typed
 client and MCP server: implemented in `src/`, exercised by `tests/`. Packaging,
 protocol 2026-07-28, stdio + Streamable HTTP and the wheel are implemented and
-verified. CI is committed but its runner is offline. Remaining: public release
-(PyPI / MCP Registry, Owen's gate) and the `v1.0.0` tag. See
+verified. CI is green on the self-hosted VM100 runner. The project is MIT licensed; remaining: PyPI / MCP Registry publication and release assets for `v1.0.0`. See
+
 [`ROADMAP.md`](ROADMAP.md), [`AGENTS.md`](AGENTS.md),
 [`ARCHITECTURE.md`](ARCHITECTURE.md), [`SECURITY.md`](SECURITY.md) and
 [`CONTRIBUTING.md`](CONTRIBUTING.md). The DXRP recognition pack and outreach
