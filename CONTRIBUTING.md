@@ -61,7 +61,7 @@ Each has a `--check` form; CI runs all of them.
 1. All `--check` commands clean; `ruff` and `pytest` green.
 2. `uv build`; clean-venv install and `dxrp-mcp --list-tools`.
 3. Bump `src/dxrp_mcp/_version.py`; update `CHANGELOG.md`, `server.json` and the
-   pinned `0.2.0` wheel/uvx references in `README.md` and `docs/install/*` (or
+   pinned `1.0.0` wheel/uvx references in `README.md` and `docs/install/*` (or
    replace them with a `X.Y.Z` placeholder when docs are regenerated).
 4. Tag `vX.Y.Z`; attach wheel, sdist and `SHA256SUMS`.
 5. PyPI and the MCP Registry are Owen's gate.

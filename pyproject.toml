@@ -8,6 +8,8 @@ dynamic = ["version"]
 description = "MCP server and typed client for the DXRP network API"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["mcp>=2.3,<3"]
 classifiers = [
     "Programming Language :: Python :: 3",

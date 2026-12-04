@@ -15,13 +15,13 @@ Until the PyPI release exists, build the wheel and point `uvx` at it:
 
 ```bash
 uv build
-uvx --from dist/dxrp_mcp-0.2.0-py3-none-any.whl dxrp-mcp
+uvx --from dist/dxrp_mcp-1.0.0-py3-none-any.whl dxrp-mcp
 ```
 
 After the PyPI release, install it explicitly:
 
 ```bash
-uv tool install dxrp-mcp==0.2.0
+uv tool install dxrp-mcp==1.0.0
 ```
 
 Read-only is the default. Add `--allow-writes` only when you intend to use write

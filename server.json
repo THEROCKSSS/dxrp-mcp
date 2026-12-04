@@ -3,12 +3,12 @@
   "name": "io.github.therocksss/dxrp-mcp",
   "title": "DXRP MCP",
   "description": "MCP server for the DXRP network API: 333 operations, read-only by default.",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "dxrp-mcp",
-      "version": "0.2.0",
+      "version": "1.0.0",
       "transport": {
         "type": "stdio"
       },
