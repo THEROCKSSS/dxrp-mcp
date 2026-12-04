@@ -44,7 +44,12 @@ The public docs at <https://dxrp.net/docs/api/api-documentation> cover
 authentication and scopes but state, in their own words, that *"the full
 endpoint schema isn't documented yet"*. The DXRP portal is an Angular app that
 ships an NSwag-generated TypeScript client — one method per API operation — so
-the complete surface is recoverable, and this repo recovers it:
+the complete surface is recoverable, and this repo recovers it. The point-by-point
+comparison — what the official page covers, what it omits, and which of its examples
+are wrong — is [`docs/api/official-docs-coverage.md`](docs/api/official-docs-coverage.md).
+The ready-to-apply upstream proposal is
+[`docs/api/official-docs-update.md`](docs/api/official-docs-update.md); it has not been
+submitted.
 
 | Number | Meaning |
 |---|---|

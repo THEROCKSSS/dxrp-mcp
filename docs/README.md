@@ -3,6 +3,8 @@
 | Page | Audience | What it covers |
 |---|---|---|
 | [`api/README.md`](api/README.md) | human | The DXRP API reference: auth, scopes, errors, endpoints |
+| [`api/official-docs-coverage.md`](api/official-docs-coverage.md) | human | Official page vs this reference: coverage, gaps, scope parity, corrections |
+| [`api/official-docs-update.md`](api/official-docs-update.md) | human | Unsubmitted proposal for the official API page |
 | [`api/endpoints/`](api/endpoints/) | human | Per-domain endpoint pages |
 | [`plan/mcp-server.md`](plan/mcp-server.md) | human | Original MCP server design |
 | [`plan/discord-bot.md`](plan/discord-bot.md) | human | Optional Discord bot design (not part of 1.0) |
