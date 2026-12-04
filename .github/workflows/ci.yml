@@ -35,6 +35,22 @@ jobs:
           uv run python tools/check_docs.py
       - name: Build wheel and smoke it
         run: |
+          rm -rf dist
           uv build
           uvx --from dist/dxrp_mcp-*.whl dxrp-mcp --list-tools > /tmp/tools.json
-          uv run python -c "import json; d=json.load(open('/tmp/tools.json')); assert d['version'] and d['count'] == 115"
+          uv run python - <<'PY'
+          import json
+
+          catalog = json.load(open("spec/tools.json"))
+          expected = sum(
+              1
+              for group in catalog["groups"]
+              for tool in group["tools"]
+              if tool["access"] == "read" and not tool["session_only"]
+          )
+          actual = json.load(open("/tmp/tools.json"))
+          assert actual["version"]
+          assert actual["count"] == expected, (
+              f"wheel exposes {actual['count']} tools, catalog says {expected}"
+          )
+          PY
