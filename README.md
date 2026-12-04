@@ -31,6 +31,11 @@ generated contract.
 The MCP server is the primary product. The planned v2 admin Discord bot is a
 separate project that reuses the same client — no bot code lives here yet.
 
+## Demo
+
+[Watch the 90-second narrated demo](https://github.com/THEROCKSSS/dxrp-mcp/releases/download/v1.0.1/dxrp-mcp-demo.mp4)
+— the plugin, the live subagent call and the v1 → v3 roadmap.
+
 ## Install
 
 ```bash
