@@ -31,7 +31,8 @@ def _catalog_scopes() -> set[str]:
 
 def test_every_catalog_scope_is_published() -> None:
     official = _official()
-    assert _catalog_scopes() <= set(official["scopes"]), "catalog uses an unpublished scope"
+    missing = _catalog_scopes() - set(official["scopes"])
+    assert not missing, f"catalog uses unpublished scopes: {sorted(missing)}"
 
 
 def test_only_the_incognito_scope_is_published_but_unused() -> None:
@@ -50,9 +51,26 @@ def test_official_example_records_the_wrong_base_path() -> None:
 
 def test_live_path_matches_the_documented_example() -> None:
     example = _official()["documented_examples"][0]
-    assert example["path"].replace("/api/v1", "/v1") == example["live_path"], (
+    if example["path"].startswith(example["wrong_base_prefix"] + "/"):
+        expected_live = example["path"][len(example["wrong_base_prefix"]) :]
+    else:
+        expected_live = ""
+    assert expected_live == example["live_path"], (
         "documented path and live_path disagree"
     )
+
+
+def test_unknown_argument_is_rejected() -> None:
+    result = subprocess.run(
+        [sys.executable, "tools/build_official_coverage.py", "--chek"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    assert result.returncode == 2
+    assert "unknown argument" in result.stderr
 
 
 def test_generated_coverage_docs_are_current() -> None:

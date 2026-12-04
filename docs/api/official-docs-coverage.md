@@ -60,42 +60,42 @@ The exception is `players.view_incognito`, which appears on the official page bu
 
 ## Scope parity
 
-Every scope used by this catalog appears in the official scope table — no invented scopes. 31 of 32 published scopes gate at least one operation. Unused scopes are marked **unused**.
+Every scope used by this catalog appears in the official scope table — no invented scopes. 31 of 32 published scopes gate at least one catalog operation; 31 also gate a key-callable operation. Unused scopes are marked **unused**.
 
-| Scope | Official description | Tools | Status |
-|---|---|---:|---|
-| `portal.access` | Portal access | 27 | — |
-| `servers.view` | View servers | 7 | — |
-| `servers.edit` | Edit servers | 6 | — |
-| `ranks.view` | View ranks | 3 | — |
-| `ranks.edit` | Edit ranks | 3 | — |
-| `maps.view` | View maps | 4 | — |
-| `maps.edit` | Edit maps | 4 | — |
-| `rulesets.view` | View rulesets | 2 | — |
-| `rulesets.edit` | Edit rulesets | 3 | — |
-| `factions.view` | View factions | 5 | — |
-| `sanctions.view` | View sanctions | 2 | — |
-| `sanctions.issue` | Issue sanctions | 2 | — |
-| `sanctions.pardon` | Pardon sanctions | 2 | — |
-| `audit.view` | View audit logs | 7 | — |
-| `network.settings.edit` | Edit network settings | 55 | — |
-| `announcements.edit` | Edit announcements | 7 | — |
-| `items.view` | View items | 8 | — |
-| `items.manage` | Manage items | 9 | — |
-| `addons.view` | View addons | 17 | — |
-| `addons.edit` | Edit addons | 38 | — |
-| `gamemodes.view` | View game modes | 3 | — |
-| `gamemodes.edit` | Edit game modes | 4 | — |
-| `snapshots.manage` | Manage snapshots | 2 | — |
-| `players.view` | View players | 5 | — |
-| `players.view_incognito` | View incognito players | 0 | **unused** |
-| `player.view` | View a single player | 1 | — |
-| `player.alts.view` | View player alts | 1 | — |
-| `player.notes.manage` | Manage player notes | 1 | — |
-| `ranks.assign` | Assign ranks | 1 | — |
-| `store.manage` | Manage store | 48 | — |
-| `backups.manage` | Manage backups | 4 | — |
-| `apikeys.manage` | Manage API keys | 8 | — |
+| Scope | Official description | Tools | Key-callable | Status |
+|---|---|---:|---:|---|
+| `portal.access` | Portal access | 27 | 25 | — |
+| `servers.view` | View servers | 7 | 7 | — |
+| `servers.edit` | Edit servers | 6 | 6 | — |
+| `ranks.view` | View ranks | 3 | 3 | — |
+| `ranks.edit` | Edit ranks | 3 | 3 | — |
+| `maps.view` | View maps | 4 | 4 | — |
+| `maps.edit` | Edit maps | 4 | 4 | — |
+| `rulesets.view` | View rulesets | 2 | 2 | — |
+| `rulesets.edit` | Edit rulesets | 3 | 3 | — |
+| `factions.view` | View factions | 5 | 5 | — |
+| `sanctions.view` | View sanctions | 2 | 2 | — |
+| `sanctions.issue` | Issue sanctions | 2 | 2 | — |
+| `sanctions.pardon` | Pardon sanctions | 2 | 2 | — |
+| `audit.view` | View audit logs | 7 | 6 | — |
+| `network.settings.edit` | Edit network settings | 55 | 32 | — |
+| `announcements.edit` | Edit announcements | 7 | 4 | — |
+| `items.view` | View items | 8 | 8 | — |
+| `items.manage` | Manage items | 9 | 9 | — |
+| `addons.view` | View addons | 17 | 10 | — |
+| `addons.edit` | Edit addons | 38 | 38 | — |
+| `gamemodes.view` | View game modes | 3 | 3 | — |
+| `gamemodes.edit` | Edit game modes | 4 | 4 | — |
+| `snapshots.manage` | Manage snapshots | 2 | 2 | — |
+| `players.view` | View players | 5 | 5 | — |
+| `players.view_incognito` | View incognito players | 0 | 0 | **unused** |
+| `player.view` | View a single player | 1 | 1 | — |
+| `player.alts.view` | View player alts | 1 | 1 | — |
+| `player.notes.manage` | Manage player notes | 1 | 1 | — |
+| `ranks.assign` | Assign ranks | 1 | 1 | — |
+| `store.manage` | Manage store | 48 | 45 | — |
+| `backups.manage` | Manage backups | 4 | 4 | — |
+| `apikeys.manage` | Manage API keys | 8 | 8 | — |
 
 289 operations carry one of these named scopes; 29 use the public empty scope; 15 have no scope in the bundle. Total: **333**.
 
@@ -105,7 +105,7 @@ Every scope used by this catalog appears in the official scope table — no inve
 2. **"All requests must be authenticated" may be too broad.** The catalog has 29 operations with an empty scope. Verify whether those accept keyless requests, then split the docs into keyed, keyless and portal-session surfaces.
 3. **Tenant discovery.** The devtools recipe works, but it is brittle. `GET /v1/identity/me` returns `roles` such as `["<tenant>:rank:apikey"]`; the prefix is the tenant. Document that instead, or alongside the devtools method.
 4. **Error envelope.** The table lists status codes only. Real errors are RFC 7807 `application/problem+json` with a `traceId`; add a sample, 204 and 409, and note that an unauthenticated request can 404 before it reaches the route.
-5. **Scope table.** It is a name list, not a permission map. Link each scope to the operations it gates. Clarify `portal.access` (portal session, not API keys) and `players.view_incognito` (0 operations in the bundle).
+5. **Scope table.** It is a name list, not a permission map. Link each scope to the operations it gates. Clarify `portal.access` (27 operations, 2 session-only) and `players.view_incognito` (0 operations in the bundle).
 6. **Split the surfaces.** State that some portal operations are session-only and cannot be called with an API key (39 here), and that public endpoints need no key.
 7. **Mark unverified scopes.** 15 write operations have no scope in the portal bundle. Do not imply every operation has a documented permission until that is true.
 8. **Publish the schema.** The page says the endpoint schema is not documented. Generating an OpenAPI 3.1 file from the portal bundle and publishing it here would close the largest gap.

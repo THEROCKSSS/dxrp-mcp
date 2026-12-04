@@ -91,6 +91,7 @@
       "path": "/api/v1/players",
       "live_path": "/v1/players",
       "path_is_wrong": true,
+      "wrong_base_prefix": "/api",
       "note": "The official page uses this path in all five language examples. The live API serves `/v1/players`; `/api/v1/players` answers 404."
     }
   ],

@@ -18,7 +18,7 @@ gates more than one group it is listed against each.
 
 | Scope | Gates | Notes |
 |---|---|---|
-| `portal.access` | Portal session | Not needed for API-key calls |
+| `portal.access` | Portal/identity config | Identity, config, notifications, feedback, media and dashboard; two notification reads are session-only |
 | `servers.view` | `servers` reads | Server list, status, per-server detail |
 | `servers.edit` | `servers` writes | Restart, broadcast, snapshot, world, token |
 | `ranks.view` | `ranks` reads | Rank list, permission catalogue |

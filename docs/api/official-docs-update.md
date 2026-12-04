@@ -99,7 +99,7 @@ confusing 404s:
 ## Scope table clarifications
 
 - Add an "Operations" column, or link each scope to a generated tag page.
-- Mark `portal.access` as portal-session-only, not an API-key scope.
+- Clarify `portal.access`: the catalog attaches it to 27 operations, of which 2 are session-only; state which identity/config/media/dashboard operations are key-callable.
 - Clarify `players.view_incognito`: it appears in the scope table but no operation in the
   portal bundle uses it. Either attach it to the player-list operation or remove it from
   the public list.
