@@ -36,6 +36,13 @@ separate project that reuses the same client — no bot code lives here yet.
 [Watch the 90-second narrated demo](https://github.com/THEROCKSSS/dxrp-mcp/releases/download/v1.0.1/dxrp-mcp-demo.mp4)
 — the plugin, the live subagent call and the v1 → v3 roadmap.
 
+## Documentation
+
+- [Plugin package and live subagent trace](https://therocksss.github.io/dxrp-mcp/plugin/) — what the portable Hermes plugin is and the call an agent actually made.
+- [v1 → v3 roadmap](https://therocksss.github.io/dxrp-mcp/roadmap/) — v1 shipped, v2 admin Discord bot and v3 network operations planned.
+- [Tool catalog](https://therocksss.github.io/dxrp-mcp/tools/) and [endpoint map](https://therocksss.github.io/dxrp-mcp/map/) — the 333-operation surface as searchable agent tools.
+- [API reference](docs/api/README.md) · [official-docs coverage](docs/api/official-docs-coverage.md) · [install guides](docs/install/README.md).
+
 ## Install
 
 ```bash
