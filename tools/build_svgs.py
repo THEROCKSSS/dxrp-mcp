@@ -187,7 +187,7 @@ def tools_chart(catalog: dict) -> str:
             ".tile { animation: rise .55s ease both; transform-box: fill-box; "
             "transform-origin: center; } }"
         ),
-        "@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }",
+        "@keyframes rise { from { transform: translateY(6px); } to { transform: translateY(0); } }",
         "@media (prefers-reduced-motion: reduce) { .tile { opacity: 1; animation: none; } }",
         "</style></defs>",
         f'<rect width="{width}" height="{height}" rx="20" fill="#0f1420"/>',
@@ -237,7 +237,7 @@ def tools_chart(catalog: dict) -> str:
             f'<text x="{x + w - 13:.1f}" y="{y + 26:.1f}" text-anchor="end" '
             f'font-size="{count_size}" font-weight="800" style="fill:{color}">{count}</text>'
         )
-        if w > 130 and h > 54:
+        if w > 130 and h > 64:
             out.append(
                 f'<text x="{x + w - 13:.1f}" y="{y + 41:.1f}" text-anchor="end" '
                 f'font-size="9" class="mono muted">{escape(slug)}</text>'

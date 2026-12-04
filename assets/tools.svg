@@ -7,7 +7,7 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 .muted { fill: #8b96ad; }
 .tile { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) { .tile { animation: rise .55s ease both; transform-box: fill-box; transform-origin: center; } }
-@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rise { from { transform: translateY(6px); } to { transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .tile { opacity: 1; animation: none; } }
 </style></defs>
 <rect width="960" height="480" rx="20" fill="#0f1420"/>
@@ -75,7 +75,6 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <rect x="33.0" y="404.9" width="255.8" height="60.1" rx="10" fill="#ff6b6b" fill-opacity=".12" stroke="#ff6b6b" stroke-opacity=".70"/>
 <text x="46.0" y="429.9" font-size="12.5" font-weight="700">Moderation</text>
 <text x="275.8" y="430.9" text-anchor="end" font-size="17" font-weight="800" style="fill:#ff6b6b">19</text>
-<text x="275.8" y="445.9" text-anchor="end" font-size="9" class="mono muted">moderation</text>
 <text x="46.0" y="453.0" font-size="9.5" class="mono" style="fill:#ff6b6b" opacity=".85">logs_get_entity_logs2</text>
 </g>
 <g class="tile" style="animation-delay:245ms">
@@ -83,7 +82,6 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <rect x="300.8" y="404.9" width="228.3" height="60.1" rx="10" fill="#7ee787" fill-opacity=".12" stroke="#7ee787" stroke-opacity=".70"/>
 <text x="313.8" y="429.9" font-size="12.5" font-weight="700">Items</text>
 <text x="516.1" y="430.9" text-anchor="end" font-size="17" font-weight="800" style="fill:#7ee787">17</text>
-<text x="516.1" y="445.9" text-anchor="end" font-size="9" class="mono muted">items</text>
 <text x="313.8" y="453.0" font-size="9.5" class="mono" style="fill:#7ee787" opacity=".85">inventories_bulk</text>
 </g>
 <g class="tile" style="animation-delay:280ms">
@@ -91,7 +89,6 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <rect x="541.1" y="404.9" width="200.7" height="60.1" rx="10" fill="#d2a8ff" fill-opacity=".12" stroke="#d2a8ff" stroke-opacity=".70"/>
 <text x="554.1" y="429.9" font-size="12.5" font-weight="700">Factions</text>
 <text x="728.8" y="430.9" text-anchor="end" font-size="17" font-weight="800" style="fill:#d2a8ff">15</text>
-<text x="728.8" y="445.9" text-anchor="end" font-size="9" class="mono muted">factions</text>
 <text x="554.1" y="453.0" font-size="9.5" class="mono" style="fill:#d2a8ff" opacity=".85">factions_get_all</text>
 </g>
 <g class="tile" style="animation-delay:315ms">
@@ -99,7 +96,6 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <rect x="753.8" y="404.9" width="173.2" height="60.1" rx="10" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".70"/>
 <text x="766.8" y="429.9" font-size="12.5" font-weight="700">Players</text>
 <text x="914.0" y="430.9" text-anchor="end" font-size="17" font-weight="800" style="fill:#79c0ff">13</text>
-<text x="914.0" y="445.9" text-anchor="end" font-size="9" class="mono muted">players</text>
 <text x="766.8" y="453.0" font-size="9.5" class="mono" style="fill:#79c0ff" opacity=".85">playersplatform_get_all</text>
 </g>
 </svg>
