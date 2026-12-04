@@ -201,7 +201,7 @@ The agent reported 6 servers; this excerpt shows the first three.</span></pre>
   <section id="install">
     <div class="section-head">
       <h2>Install it</h2>
-      <div class="aside">SSH INSTALL · PROFILE <code>familiar</code></div>
+      <div class="aside">GITHUB INSTALL · PROFILE <code>familiar</code></div>
     </div>
     <div class="install-grid">
       <div class="install-card">
@@ -210,10 +210,7 @@ The agent reported 6 servers; this excerpt shows the first three.</span></pre>
         <pre>uv tool install dxrp-mcp==1.0.1
 # uv tool installs into ~/.local/bin; make sure Hermes sees it
 export PATH="$HOME/.local/bin:$PATH"
-export FORGEJO_HOST=your-forgejo-host
-
-hermes plugins install \
-  "ssh://git@${FORGEJO_HOST}/agentsoul/dxrp-mcp.git/integrations/hermes"
+hermes plugins install THEROCKSSS/dxrp-mcp/integrations/hermes
 hermes plugins enable dxrp-mcp
 hermes plugins show dxrp-mcp</pre>
       </div>

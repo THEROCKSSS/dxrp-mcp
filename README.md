@@ -54,8 +54,7 @@ Hermes users on the lab Forgejo can install the portable package:
 uv tool install dxrp-mcp==1.0.1
 # uv tool installs into ~/.local/bin; make sure the PATH Hermes sees includes it
 export PATH="$HOME/.local/bin:$PATH"
-export FORGEJO_HOST=your-forgejo-host
-hermes plugins install "ssh://git@${FORGEJO_HOST}/agentsoul/dxrp-mcp.git/integrations/hermes"
+hermes plugins install THEROCKSSS/dxrp-mcp/integrations/hermes
 hermes plugins enable dxrp-mcp
 ```
 
