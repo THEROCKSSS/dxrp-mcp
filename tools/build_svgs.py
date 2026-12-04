@@ -98,15 +98,15 @@ def _row_layout(
     """Lay groups into the reference's 3 / 3 / 4 tile rows, width by tool count."""
     if len(groups) != 10:
         raise ValueError(f"treemap layout expects 10 groups, found {len(groups)}")
-    row_specs = [(groups[0:3], 0.465), (groups[3:6], 0.233), (groups[6:], 0.302)]
     gap = 6.0
     available_h = h - gap * 2
+    total_tools = sum(len(group["tools"]) for group in groups)
     rects: dict[str, tuple[float, float, float, float]] = {}
     cursor_y = y
-    for row, ratio in row_specs:
+    for row in (groups[0:3], groups[3:6], groups[6:]):
         if not row:
             continue
-        row_h = available_h * ratio
+        row_h = available_h * sum(len(group["tools"]) for group in row) / total_tools
         available = w - gap * (len(row) - 1)
         total = sum(len(group["tools"]) for group in row)
         cursor_x = x
@@ -160,7 +160,7 @@ def tools_chart(catalog: dict) -> str:
     description = (
         "A tile map of the DXRP network API as agent tools: "
         + ", ".join(
-            f"{labels.get(group['slug'], group['name'])} {len(group['tools'])}" for group in groups
+            f"{labels[group['slug']]} {len(group['tools'])}" for group in groups
         )
         + f". {totals['tools']} operations: {totals['read']} read, {totals['write']} write, "
         f"{totals['verified']} verified live."
@@ -215,10 +215,10 @@ def tools_chart(catalog: dict) -> str:
         rx, ry, rw, rh = rect
         x, y, w, h = rx + 3, ry + 3, rw - 6, rh - 6
         if w < 36 or h < 30:
-            continue
+            raise ValueError(f"tile too small for {group['slug']}: {w:.1f}x{h:.1f}")
         slug = group["slug"]
-        color = colors.get(slug, "#8b96ad")
-        label = labels.get(slug, group["name"])
+        color = colors[slug]
+        label = labels[slug]
         count = len(group["tools"])
         small = w < 160 or h < 80
         label_size = 12.5 if small else 15
@@ -237,20 +237,23 @@ def tools_chart(catalog: dict) -> str:
             f'<text x="{x + w - 13:.1f}" y="{y + 26:.1f}" text-anchor="end" '
             f'font-size="{count_size}" font-weight="800" style="fill:{color}">{count}</text>'
         )
-        if w > 130 and h > 64:
+        if w > 130 and h > 54:
             out.append(
                 f'<text x="{x + w - 13:.1f}" y="{y + 41:.1f}" text-anchor="end" '
                 f'font-size="9" class="mono muted">{escape(slug)}</text>'
             )
-        if h > 70:
+        if h > 78:
             out.append(
                 f'<text x="{x + 13:.1f}" y="{y + 53:.1f}" font-size="9.5" class="mono muted">'
                 f'{group["read"]}r · {group["write"]}w</text>'
             )
         names = [tool["name"].removeprefix("dxrp_") for tool in group["tools"]]
         max_chars = max(8, int((w - 26) / 6.0))
-        shown = names[:2] if h >= 110 and w >= 150 else names[:1]
-        if h >= 66 and w >= 110:
+        fits = [name for name in names if len(name) <= max_chars]
+        shown = fits[:2] if h >= 110 and w >= 150 else fits[:1]
+        if not shown:
+            shown = names[:1]
+        if h >= 56 and w >= 110:
             for line, name in enumerate(shown):
                 text = name if len(name) <= max_chars else name[: max_chars - 1] + "…"
                 out.append(

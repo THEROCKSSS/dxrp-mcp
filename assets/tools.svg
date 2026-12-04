@@ -18,95 +18,88 @@ text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-se
 <text x="30" y="103" font-size="10.5" class="mono muted">154 read · 179 write · 74 verified live</text>
 <g class="tile" style="animation-delay:0ms">
 <title>Platform &amp; audit — 83 tools</title>
-<rect x="33.0" y="115.0" width="366.2" height="154.0" rx="10" fill="#ff8a1f" fill-opacity=".12" stroke="#ff8a1f" stroke-opacity=".70"/>
+<rect x="33.0" y="115.0" width="366.2" height="198.5" rx="10" fill="#ff8a1f" fill-opacity=".12" stroke="#ff8a1f" stroke-opacity=".70"/>
 <text x="46.0" y="140.0" font-size="15" font-weight="700">Platform &amp; audit</text>
 <text x="386.2" y="141.0" text-anchor="end" font-size="22" font-weight="800" style="fill:#ff8a1f">83</text>
 <text x="386.2" y="156.0" text-anchor="end" font-size="9" class="mono muted">platform</text>
 <text x="46.0" y="168.0" font-size="9.5" class="mono muted">39r · 44w</text>
-<text x="46.0" y="257.0" font-size="9.5" class="mono" style="fill:#ff8a1f" opacity=".85">platformaudit_list</text>
-<text x="46.0" y="243.0" font-size="9.5" class="mono" style="fill:#ff8a1f" opacity=".85">cache_clear</text>
+<text x="46.0" y="301.5" font-size="9.5" class="mono" style="fill:#ff8a1f" opacity=".85">platformaudit_list</text>
+<text x="46.0" y="287.5" font-size="9.5" class="mono" style="fill:#ff8a1f" opacity=".85">cache_clear</text>
 </g>
 <g class="tile" style="animation-delay:35ms">
 <title>Addons &amp; media — 67 tools</title>
-<rect x="411.2" y="115.0" width="294.5" height="154.0" rx="10" fill="#b58cff" fill-opacity=".12" stroke="#b58cff" stroke-opacity=".70"/>
+<rect x="411.2" y="115.0" width="294.5" height="198.5" rx="10" fill="#b58cff" fill-opacity=".12" stroke="#b58cff" stroke-opacity=".70"/>
 <text x="424.2" y="140.0" font-size="15" font-weight="700">Addons &amp; media</text>
 <text x="692.7" y="141.0" text-anchor="end" font-size="22" font-weight="800" style="fill:#b58cff">67</text>
 <text x="692.7" y="156.0" text-anchor="end" font-size="9" class="mono muted">addons</text>
 <text x="424.2" y="168.0" font-size="9.5" class="mono muted">21r · 46w</text>
-<text x="424.2" y="257.0" font-size="9.5" class="mono" style="fill:#b58cff" opacity=".85">addons_get_all</text>
-<text x="424.2" y="243.0" font-size="9.5" class="mono" style="fill:#b58cff" opacity=".85">addons_create</text>
+<text x="424.2" y="301.5" font-size="9.5" class="mono" style="fill:#b58cff" opacity=".85">addons_get_all</text>
+<text x="424.2" y="287.5" font-size="9.5" class="mono" style="fill:#b58cff" opacity=".85">addons_create</text>
 </g>
 <g class="tile" style="animation-delay:70ms">
 <title>Economy — 48 tools</title>
-<rect x="717.7" y="115.0" width="209.3" height="154.0" rx="10" fill="#3ddc84" fill-opacity=".12" stroke="#3ddc84" stroke-opacity=".70"/>
+<rect x="717.7" y="115.0" width="209.3" height="198.5" rx="10" fill="#3ddc84" fill-opacity=".12" stroke="#3ddc84" stroke-opacity=".70"/>
 <text x="730.7" y="140.0" font-size="15" font-weight="700">Economy</text>
 <text x="914.0" y="141.0" text-anchor="end" font-size="22" font-weight="800" style="fill:#3ddc84">48</text>
 <text x="914.0" y="156.0" text-anchor="end" font-size="9" class="mono muted">economy</text>
 <text x="730.7" y="168.0" font-size="9.5" class="mono muted">18r · 30w</text>
-<text x="730.7" y="257.0" font-size="9.5" class="mono" style="fill:#3ddc84" opacity=".85">billingadministration_get_led…</text>
-<text x="730.7" y="243.0" font-size="9.5" class="mono" style="fill:#3ddc84" opacity=".85">billingadministration_add_man…</text>
+<text x="730.7" y="301.5" font-size="9.5" class="mono" style="fill:#3ddc84" opacity=".85">billing_purchase_addon</text>
+<text x="730.7" y="287.5" font-size="9.5" class="mono" style="fill:#3ddc84" opacity=".85">billing_create_checkout</text>
 </g>
 <g class="tile" style="animation-delay:105ms">
 <title>Public surface — 29 tools</title>
-<rect x="33.0" y="281.0" width="356.7" height="74.2" rx="10" fill="#ffb02e" fill-opacity=".12" stroke="#ffb02e" stroke-opacity=".70"/>
-<text x="46.0" y="306.0" font-size="12.5" font-weight="700">Public surface</text>
-<text x="376.7" y="307.0" text-anchor="end" font-size="17" font-weight="800" style="fill:#ffb02e">29</text>
-<text x="376.7" y="322.0" text-anchor="end" font-size="9" class="mono muted">public</text>
-<text x="46.0" y="334.0" font-size="9.5" class="mono muted">27r · 2w</text>
-<text x="46.0" y="343.1" font-size="9.5" class="mono" style="fill:#ffb02e" opacity=".85">public_get_announcements</text>
+<rect x="33.0" y="325.5" width="356.7" height="67.3" rx="10" fill="#ffb02e" fill-opacity=".12" stroke="#ffb02e" stroke-opacity=".70"/>
+<text x="46.0" y="350.5" font-size="12.5" font-weight="700">Public surface</text>
+<text x="376.7" y="351.5" text-anchor="end" font-size="17" font-weight="800" style="fill:#ffb02e">29</text>
+<text x="376.7" y="366.5" text-anchor="end" font-size="9" class="mono muted">public</text>
+<text x="46.0" y="380.9" font-size="9.5" class="mono" style="fill:#ffb02e" opacity=".85">public_get_announcements</text>
 </g>
 <g class="tile" style="animation-delay:140ms">
 <title>Servers — 22 tools</title>
-<rect x="401.7" y="281.0" width="269.2" height="74.2" rx="10" fill="#3ec7ff" fill-opacity=".12" stroke="#3ec7ff" stroke-opacity=".70"/>
-<text x="414.7" y="306.0" font-size="12.5" font-weight="700">Servers</text>
-<text x="657.9" y="307.0" text-anchor="end" font-size="17" font-weight="800" style="fill:#3ec7ff">22</text>
-<text x="657.9" y="322.0" text-anchor="end" font-size="9" class="mono muted">servers</text>
-<text x="414.7" y="334.0" font-size="9.5" class="mono muted">9r · 13w</text>
-<text x="414.7" y="343.1" font-size="9.5" class="mono" style="fill:#3ec7ff" opacity=".85">backups_get_backups</text>
+<rect x="401.7" y="325.5" width="269.2" height="67.3" rx="10" fill="#3ec7ff" fill-opacity=".12" stroke="#3ec7ff" stroke-opacity=".70"/>
+<text x="414.7" y="350.5" font-size="12.5" font-weight="700">Servers</text>
+<text x="657.9" y="351.5" text-anchor="end" font-size="17" font-weight="800" style="fill:#3ec7ff">22</text>
+<text x="657.9" y="366.5" text-anchor="end" font-size="9" class="mono muted">servers</text>
+<text x="414.7" y="380.9" font-size="9.5" class="mono" style="fill:#3ec7ff" opacity=".85">backups_get_backups</text>
 </g>
 <g class="tile" style="animation-delay:175ms">
 <title>World content — 20 tools</title>
-<rect x="682.9" y="281.0" width="244.1" height="74.2" rx="10" fill="#ff5c8a" fill-opacity=".12" stroke="#ff5c8a" stroke-opacity=".70"/>
-<text x="695.9" y="306.0" font-size="12.5" font-weight="700">World content</text>
-<text x="914.0" y="307.0" text-anchor="end" font-size="17" font-weight="800" style="fill:#ff5c8a">20</text>
-<text x="914.0" y="322.0" text-anchor="end" font-size="9" class="mono muted">world</text>
-<text x="695.9" y="334.0" font-size="9.5" class="mono muted">9r · 11w</text>
-<text x="695.9" y="343.1" font-size="9.5" class="mono" style="fill:#ff5c8a" opacity=".85">gamemodes_get_all</text>
+<rect x="682.9" y="325.5" width="244.1" height="67.3" rx="10" fill="#ff5c8a" fill-opacity=".12" stroke="#ff5c8a" stroke-opacity=".70"/>
+<text x="695.9" y="350.5" font-size="12.5" font-weight="700">World content</text>
+<text x="914.0" y="351.5" text-anchor="end" font-size="17" font-weight="800" style="fill:#ff5c8a">20</text>
+<text x="914.0" y="366.5" text-anchor="end" font-size="9" class="mono muted">world</text>
+<text x="695.9" y="380.9" font-size="9.5" class="mono" style="fill:#ff5c8a" opacity=".85">gamemodes_get_all</text>
 </g>
 <g class="tile" style="animation-delay:210ms">
 <title>Moderation — 19 tools</title>
-<rect x="33.0" y="367.1" width="255.8" height="97.9" rx="10" fill="#ff6b6b" fill-opacity=".12" stroke="#ff6b6b" stroke-opacity=".70"/>
-<text x="46.0" y="392.1" font-size="15" font-weight="700">Moderation</text>
-<text x="275.8" y="393.1" text-anchor="end" font-size="22" font-weight="800" style="fill:#ff6b6b">19</text>
-<text x="275.8" y="408.1" text-anchor="end" font-size="9" class="mono muted">moderation</text>
-<text x="46.0" y="420.1" font-size="9.5" class="mono muted">11r · 8w</text>
+<rect x="33.0" y="404.9" width="255.8" height="60.1" rx="10" fill="#ff6b6b" fill-opacity=".12" stroke="#ff6b6b" stroke-opacity=".70"/>
+<text x="46.0" y="429.9" font-size="12.5" font-weight="700">Moderation</text>
+<text x="275.8" y="430.9" text-anchor="end" font-size="17" font-weight="800" style="fill:#ff6b6b">19</text>
+<text x="275.8" y="445.9" text-anchor="end" font-size="9" class="mono muted">moderation</text>
 <text x="46.0" y="453.0" font-size="9.5" class="mono" style="fill:#ff6b6b" opacity=".85">logs_get_entity_logs2</text>
 </g>
 <g class="tile" style="animation-delay:245ms">
 <title>Items — 17 tools</title>
-<rect x="300.8" y="367.1" width="228.3" height="97.9" rx="10" fill="#7ee787" fill-opacity=".12" stroke="#7ee787" stroke-opacity=".70"/>
-<text x="313.8" y="392.1" font-size="15" font-weight="700">Items</text>
-<text x="516.1" y="393.1" text-anchor="end" font-size="22" font-weight="800" style="fill:#7ee787">17</text>
-<text x="516.1" y="408.1" text-anchor="end" font-size="9" class="mono muted">items</text>
-<text x="313.8" y="420.1" font-size="9.5" class="mono muted">8r · 9w</text>
+<rect x="300.8" y="404.9" width="228.3" height="60.1" rx="10" fill="#7ee787" fill-opacity=".12" stroke="#7ee787" stroke-opacity=".70"/>
+<text x="313.8" y="429.9" font-size="12.5" font-weight="700">Items</text>
+<text x="516.1" y="430.9" text-anchor="end" font-size="17" font-weight="800" style="fill:#7ee787">17</text>
+<text x="516.1" y="445.9" text-anchor="end" font-size="9" class="mono muted">items</text>
 <text x="313.8" y="453.0" font-size="9.5" class="mono" style="fill:#7ee787" opacity=".85">inventories_bulk</text>
 </g>
 <g class="tile" style="animation-delay:280ms">
 <title>Factions — 15 tools</title>
-<rect x="541.1" y="367.1" width="200.7" height="97.9" rx="10" fill="#d2a8ff" fill-opacity=".12" stroke="#d2a8ff" stroke-opacity=".70"/>
-<text x="554.1" y="392.1" font-size="15" font-weight="700">Factions</text>
-<text x="728.8" y="393.1" text-anchor="end" font-size="22" font-weight="800" style="fill:#d2a8ff">15</text>
-<text x="728.8" y="408.1" text-anchor="end" font-size="9" class="mono muted">factions</text>
-<text x="554.1" y="420.1" font-size="9.5" class="mono muted">5r · 10w</text>
+<rect x="541.1" y="404.9" width="200.7" height="60.1" rx="10" fill="#d2a8ff" fill-opacity=".12" stroke="#d2a8ff" stroke-opacity=".70"/>
+<text x="554.1" y="429.9" font-size="12.5" font-weight="700">Factions</text>
+<text x="728.8" y="430.9" text-anchor="end" font-size="17" font-weight="800" style="fill:#d2a8ff">15</text>
+<text x="728.8" y="445.9" text-anchor="end" font-size="9" class="mono muted">factions</text>
 <text x="554.1" y="453.0" font-size="9.5" class="mono" style="fill:#d2a8ff" opacity=".85">factions_get_all</text>
 </g>
 <g class="tile" style="animation-delay:315ms">
 <title>Players — 13 tools</title>
-<rect x="753.8" y="367.1" width="173.2" height="97.9" rx="10" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".70"/>
-<text x="766.8" y="392.1" font-size="15" font-weight="700">Players</text>
-<text x="914.0" y="393.1" text-anchor="end" font-size="22" font-weight="800" style="fill:#79c0ff">13</text>
-<text x="914.0" y="408.1" text-anchor="end" font-size="9" class="mono muted">players</text>
-<text x="766.8" y="420.1" font-size="9.5" class="mono muted">7r · 6w</text>
+<rect x="753.8" y="404.9" width="173.2" height="60.1" rx="10" fill="#79c0ff" fill-opacity=".12" stroke="#79c0ff" stroke-opacity=".70"/>
+<text x="766.8" y="429.9" font-size="12.5" font-weight="700">Players</text>
+<text x="914.0" y="430.9" text-anchor="end" font-size="17" font-weight="800" style="fill:#79c0ff">13</text>
+<text x="914.0" y="445.9" text-anchor="end" font-size="9" class="mono muted">players</text>
 <text x="766.8" y="453.0" font-size="9.5" class="mono" style="fill:#79c0ff" opacity=".85">playersplatform_get_all</text>
 </g>
 </svg>
