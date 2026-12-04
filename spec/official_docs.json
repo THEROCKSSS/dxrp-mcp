@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "source_url": "https://dxrp.net/docs/api/api-documentation",
+  "source_markdown": "https://raw.githubusercontent.com/dxura/dxrp/main/docs/api/api-documentation.md",
+  "captured": "2026-12-04",
+  "captured_timezone": "UTC",
+  "rate_limit": "10 requests per 10 seconds per key",
+  "sections": [
+    {
+      "name": "Creating an API key",
+      "covers": "Portal path, description/expiry/scopes fields, one-time display, revoke and revoke-all.",
+      "status": "Accurate",
+      "fill": "Repeated in `authentication.md` with the same one-time-display warning."
+    },
+    {
+      "name": "Authentication",
+      "covers": "`X-Api-Key` and `X-Tenant` headers; tenant discovery through the browser Network tab.",
+      "status": "Partly correct",
+      "fill": "`authentication.md` gives the identity endpoint and explains empty-scope operations."
+    },
+    {
+      "name": "Rate limiting",
+      "covers": "10 requests per 10 seconds per key; `429` with `Retry-After`.",
+      "status": "Accurate",
+      "fill": "`errors.md` and the server's shared `RateLimiter` implement the same budget."
+    },
+    {
+      "name": "Permissions",
+      "covers": "Wildcard plus the named scopes below, one-line descriptions, no endpoint mapping.",
+      "status": "Names correct, mapping absent",
+      "fill": "`scopes.md` maps each scope to operations; this report counts tools per scope."
+    },
+    {
+      "name": "Endpoints",
+      "covers": "Says the full endpoint schema is not documented yet and suggests using browser devtools.",
+      "status": "Gap",
+      "fill": "`spec/openapi.yaml`, 59 tag pages under `endpoints/`, and the searchable tool map."
+    },
+    {
+      "name": "Error reference",
+      "covers": "Status codes for common successes and failures.",
+      "covers_from": "error_codes",
+      "status": "Incomplete",
+      "fill": "`errors.md` documents problem+json, `traceId`, 204/409, and Cloudflare 1010."
+    },
+    {
+      "name": "Examples",
+      "covers": "One list-players call in cURL, Node, Python, .NET and PHP.",
+      "status": "Wrong base path",
+      "fill": "Every endpoint page carries a correct `/v1` example; this report records the 404."
+    }
+  ],
+  "wildcard": "*",
+  "scopes": {
+    "portal.access": "Portal access",
+    "servers.view": "View servers",
+    "servers.edit": "Edit servers",
+    "ranks.view": "View ranks",
+    "ranks.edit": "Edit ranks",
+    "maps.view": "View maps",
+    "maps.edit": "Edit maps",
+    "rulesets.view": "View rulesets",
+    "rulesets.edit": "Edit rulesets",
+    "factions.view": "View factions",
+    "sanctions.view": "View sanctions",
+    "sanctions.issue": "Issue sanctions",
+    "sanctions.pardon": "Pardon sanctions",
+    "audit.view": "View audit logs",
+    "network.settings.edit": "Edit network settings",
+    "announcements.edit": "Edit announcements",
+    "items.view": "View items",
+    "items.manage": "Manage items",
+    "addons.view": "View addons",
+    "addons.edit": "Edit addons",
+    "gamemodes.view": "View game modes",
+    "gamemodes.edit": "Edit game modes",
+    "snapshots.manage": "Manage snapshots",
+    "players.view": "View players",
+    "players.view_incognito": "View incognito players",
+    "player.view": "View a single player",
+    "player.alts.view": "View player alts",
+    "player.notes.manage": "Manage player notes",
+    "ranks.assign": "Assign ranks",
+    "store.manage": "Manage store",
+    "backups.manage": "Manage backups",
+    "apikeys.manage": "Manage API keys"
+  },
+  "documented_examples": [
+    {
+      "method": "GET",
+      "path": "/api/v1/players",
+      "live_path": "/v1/players",
+      "path_is_wrong": true,
+      "wrong_base_prefix": "/api",
+      "note": "The official page uses this path in all five language examples. The live API serves `/v1/players`; `/api/v1/players` answers 404."
+    }
+  ],
+  "error_codes": [200, 201, 400, 401, 403, 404, 429, 500],
+  "languages": ["cURL", "Node.js (fetch)", "Python (requests)", ".NET (HttpClient)", "PHP (cURL)"],
+  "explicit_gap": "The full endpoint schema isn't documented yet."
+}

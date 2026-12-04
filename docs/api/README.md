@@ -19,6 +19,8 @@ game servers.
 |---|---|
 | [authentication.md](authentication.md) | Keys, the tenant header, finding your tenant, safety rules |
 | [scopes.md](scopes.md) | Every permission scope and which endpoints it gates |
+| [official-docs-coverage.md](official-docs-coverage.md) | The official page vs this reference: covered, missing, scope parity, corrections |
+| [official-docs-update.md](official-docs-update.md) | Unsubmitted proposal for `dxrp.net/docs/api/api-documentation` |
 | [errors.md](errors.md) | Status codes, problem+json shapes, Cloudflare behaviour |
 | [provenance.md](provenance.md) | How these docs were produced and what "verified" means |
 | [endpoints/README.md](endpoints/README.md) | Every operation, grouped by tag |
