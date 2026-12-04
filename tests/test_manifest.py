@@ -16,13 +16,24 @@ MANIFEST = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
 
 
 def test_name_is_reverse_dns():
-    assert re.fullmatch(r"[a-z0-9][a-z0-9.-]*/[a-z0-9][a-z0-9._-]*", MANIFEST["name"])
-    assert MANIFEST["name"].count("/") == 1
+    # The registry preserves GitHub account casing in the namespace only; the
+    # server-name segment is lowercase. Pin the exact name so a revert to the
+    # rejected lowercase namespace cannot slip through.
+    assert re.fullmatch(r"io\.github\.[A-Za-z0-9-]+/[a-z0-9][a-z0-9._-]*", MANIFEST["name"])
+    assert MANIFEST["name"] == "io.github.THEROCKSSS/dxrp-mcp"
+
+
+def test_readme_marker_matches_manifest():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    marker = re.search(r"<!--\s*mcp-name:\s*(\S+)\s*-->", readme)
+    assert marker and marker.group(1) == MANIFEST["name"]
 
 
 def test_version_tracks_the_package():
     assert MANIFEST["version"] == __version__
-    assert MANIFEST["packages"][0]["version"] == __version__
+    assert all(package["version"] == __version__ for package in MANIFEST["packages"])
+    plugin = json.loads((ROOT / "integrations/hermes/plugin.json").read_text(encoding="utf-8"))
+    assert plugin["version"] == __version__
 
 
 def test_package_is_pypi_stdio_with_required_env():

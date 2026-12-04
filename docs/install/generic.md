@@ -7,7 +7,7 @@ Most MCP clients take a JSON block with a command, arguments and environment.
   "mcpServers": {
     "dxrp": {
       "command": "uvx",
-      "args": ["--from", "dxrp-mcp==1.0.0", "dxrp-mcp"],
+      "args": ["--from", "dxrp-mcp==1.0.1", "dxrp-mcp"],
       "env": {
         "DXRP_API_KEY": "your-key",
         "DXRP_TENANT": "your-tenant-uuid"
@@ -17,14 +17,14 @@ Most MCP clients take a JSON block with a command, arguments and environment.
 }
 ```
 
-Until the PyPI release exists:
+Once `1.0.1` is on PyPI, install from it; until then use the local wheel:
 
 ```json
 {
   "mcpServers": {
     "dxrp": {
       "command": "uvx",
-      "args": ["--from", "dist/dxrp_mcp-1.0.0-py3-none-any.whl", "dxrp-mcp"],
+      "args": ["--from", "dist/dxrp_mcp-1.0.1-py3-none-any.whl", "dxrp-mcp"],
       "cwd": "/absolute/path/to/dxrp-mcp",
       "env": {
         "DXRP_API_KEY": "your-key",
@@ -40,7 +40,7 @@ Verify the launch before adding it to a client:
 ```bash
 export DXRP_API_KEY=...   # prefer a secret manager or env file over typed history
 export DXRP_TENANT=...
-uvx --from dist/dxrp_mcp-1.0.0-py3-none-any.whl dxrp-mcp --list-tools
+uvx --from dist/dxrp_mcp-1.0.1-py3-none-any.whl dxrp-mcp --list-tools
 ```
 
 The output is JSON with `count` (read-only tools for a typical key: 115) and

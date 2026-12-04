@@ -10,7 +10,7 @@ Edit the Claude Desktop config file:
   "mcpServers": {
     "dxrp": {
       "command": "uvx",
-      "args": ["--from", "dxrp-mcp==1.0.0", "dxrp-mcp"],
+      "args": ["--from", "dxrp-mcp==1.0.1", "dxrp-mcp"],
       "env": {
         "DXRP_API_KEY": "your-key",
         "DXRP_TENANT": "your-tenant-uuid"
@@ -20,14 +20,15 @@ Edit the Claude Desktop config file:
 }
 ```
 
-Until PyPI has the release, use the wheel path and an absolute `cwd`:
+Once `1.0.1` is on PyPI, the first config works. Until then, use the wheel path
+and an absolute `cwd`:
 
 ```json
 {
   "mcpServers": {
     "dxrp": {
       "command": "uvx",
-      "args": ["--from", "dist/dxrp_mcp-1.0.0-py3-none-any.whl", "dxrp-mcp"],
+      "args": ["--from", "dist/dxrp_mcp-1.0.1-py3-none-any.whl", "dxrp-mcp"],
       "cwd": "C:/path/to/dxrp-mcp",
       "env": {
         "DXRP_API_KEY": "your-key",

@@ -1,17 +1,17 @@
 # Hermes
 
-Hermes runs MCP servers over stdio. Until the PyPI release exists, build the wheel
-and run it (or install it):
+Hermes runs MCP servers over stdio. Once `1.0.1` is on PyPI, install from it;
+until then build the wheel and run it directly:
 
 ```bash
 uv build
-uvx --from dist/dxrp_mcp-1.0.0-py3-none-any.whl dxrp-mcp
+uvx --from dist/dxrp_mcp-1.0.1-py3-none-any.whl dxrp-mcp
 ```
 
-After the PyPI release, install the CLI explicitly and launch it:
+Once `1.0.1` is on PyPI, install the CLI explicitly and launch it:
 
 ```bash
-uv tool install dxrp-mcp==1.0.0
+uv tool install dxrp-mcp==1.0.1
 dxrp-mcp
 ```
 
@@ -56,8 +56,10 @@ executes a package at launch, so the PyPI name cannot be squatted between instal
 and use. Install the CLI first:
 
 ```bash
-uv tool install dist/dxrp_mcp-1.0.0-py3-none-any.whl
-# after the PyPI release: uv tool install dxrp-mcp==1.0.0
+# from the local wheel
+uv tool install dist/dxrp_mcp-1.0.1-py3-none-any.whl
+# once 1.0.1 is on PyPI, use instead:
+# uv tool install dxrp-mcp==1.0.1
 ```
 
 If `uv tool`'s bin directory is not on the Hermes PATH, override the server entry
@@ -67,7 +69,7 @@ in `config.yaml` with the wheel command:
 mcp_servers:
   dxrp:
     command: uvx
-    args: ["--from", "dist/dxrp_mcp-1.0.0-py3-none-any.whl", "dxrp-mcp"]
+    args: ["--from", "dist/dxrp_mcp-1.0.1-py3-none-any.whl", "dxrp-mcp"]
     cwd: C:/path/to/dxrp-mcp
 ```
 

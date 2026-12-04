@@ -9,7 +9,7 @@ equivalent). Use the same stdio command as any other client:
     "dxrp": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["--from", "dist/dxrp_mcp-1.0.0-py3-none-any.whl", "dxrp-mcp"],
+      "args": ["--from", "dist/dxrp_mcp-1.0.1-py3-none-any.whl", "dxrp-mcp"],
       "cwd": "${workspaceFolder}",
       "env": {
         "DXRP_API_KEY": "${input:dxrp-key}",
@@ -33,8 +33,8 @@ equivalent). Use the same stdio command as any other client:
 }
 ```
 
-After the PyPI release, replace `args` with
-`["--from", "dxrp-mcp==1.0.0", "dxrp-mcp"]` and drop `cwd`.
+Once `1.0.1` is on PyPI, replace `args` with
+`["--from", "dxrp-mcp==1.0.1", "dxrp-mcp"]` and drop `cwd`.
 
 Read-only is the default. Add `"--allow-writes"` to `args` only for a session
 that needs writes; every write still needs `confirm=true`.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dxrp-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "DXRP network API MCP server: 333 operations, read-only by default, confirm-gated writes.",
   "author": {
     "name": "Owen"
