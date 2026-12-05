@@ -13,10 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
-      group: ci-${{ github.ref }}
+      group: ci-${{ github.workflow }}-${{ github.ref }}
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
@@ -28,6 +30,7 @@ jobs:
         run: uv run pytest
       - name: Generated files are current
         run: |
+          set -x
           uv run python tools/gen_client.py --check
           uv run python tools/build_agent_docs.py --check
           uv run python tools/build_svgs.py --check
@@ -41,8 +44,13 @@ jobs:
         run: |
           rm -rf dist
           uv build --wheel
-          test "$(ls dist/*.whl | wc -l)" -eq 1
-          wheel="$(ls dist/*.whl)"
+          shopt -s nullglob
+          wheels=(dist/*.whl)
+          if [ "${#wheels[@]}" -ne 1 ]; then
+            echo "expected exactly one wheel, found ${#wheels[@]}" >&2
+            exit 1
+          fi
+          wheel="${wheels[0]}"
           uv pip install --python .venv/bin/python "$wheel"
           .venv/bin/dxrp-mcp --list-tools > /tmp/tools.json
-          uv run python -c "import json,runpy; c=json.load(open('spec/tools.json')); e={t['name'] for g in c['groups'] for t in g['tools'] if t['access']=='read' and not t['session_only']}; a=json.load(open('/tmp/tools.json')); w={t['name'] for t in a['tools']}; assert w==e, ('missing', sorted(e-w), 'extra', sorted(w-e)); v=runpy.run_path('src/dxrp_mcp/_version.py')['__version__']; assert a['version']==v, ('version', a['version'], v); print('wheel tools', len(w), 'version', v)"
+          .venv/bin/python -c "import json,runpy; c=json.load(open('spec/tools.json')); e={t['name'] for g in c['groups'] for t in g['tools'] if t['access']=='read' and not t.get('session_only')}; a=json.load(open('/tmp/tools.json')); w={t['name'] for t in a['tools']}; assert w==e, ('missing', sorted(e-w), 'extra', sorted(w-e)); v=runpy.run_path('src/dxrp_mcp/_version.py')['__version__']; assert a['version']==v, ('version', a['version'], v); print('wheel tools', len(w), 'version', v)"

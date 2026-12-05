@@ -4,14 +4,14 @@
 
 Do not open a public issue containing a key, a tenant uuid, a player record or a
 trace payload. Contact the maintainer privately first (Owen, via the Forgejo
-account that owns the repository). If the report is about the DXRP API itself,
-report it to the DXRP operators, not here.
+account that owns the repository, or the GitHub account `THEROCKSSS`). If the
+report is about the DXRP API itself, report it to the DXRP operators, not here.
 
 ## Supported versions
 
 | Version | Supported |
 |---|---|
-| 0.2.x | yes |
+| 1.0.x | yes |
 | older | no |
 
 ## Threat model
