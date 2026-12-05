@@ -26,8 +26,12 @@ Two reasons, sharing one underlying decision.
 
 | Skipped | Where | Why |
 | --- | --- | --- |
-| 74 live shape checks | `tests/test_contract.py` | Replays every recorded `200` probe against the live API to prove the contract has not drifted |
+| Live shape checks, one per recorded `200` probe | `tests/test_contract.py` | Replays every recorded `200` probe against the live API to prove the contract has not drifted |
 | 2 live MCP calls | `tests/test_mcp_server.py` | A real roster page and the `dxrp://openapi` resource, end to end |
+
+The exact counts move whenever `spec/probes.json` is regenerated.
+`python tools/check_skips.py --table` prints the current numbers beside their decisions — that
+output is the authority, not this table.
 
 They are not in the default run because they hit production and share the key's
 **10 requests / 10 seconds** budget. A CI job that ran them on every push would either rate-limit
@@ -100,11 +104,15 @@ that read that as "no skips" would pass forever.
 
 Two things the gate does defensively, both because they would otherwise disable it silently:
 
-- It runs pytest with `DXRP_LIVE` **removed** from the environment. Exporting `DXRP_LIVE=1` is what
-  the section above tells you to do; if that leaked in, the 76 skipped tests would execute against
-  production and the gate would see zero skips.
+- It runs pytest with `DXRP_LIVE`, `PYTEST_ADDOPTS` and `PYTEST_PLUGINS` **removed** from the
+  environment. Exporting `DXRP_LIVE=1` is what the section above tells you to do; if that leaked in,
+  the 76 skipped tests would execute against production and the gate would see zero skips. The other
+  two can turn the run into a collection-only pass, which also produces no skips.
+- It cross-checks what it parsed against pytest's own `N skipped` summary. A parser that silently
+  stops matching is a gate that silently stops working.
 - If pytest prints `SKIPPED [` lines but the parser matches none of them, that is a **failure**
-  (exit 2), not a clean run — a changed summary format must not turn the gate off.
+  (exit 2), not a clean run.
+- The inner run has a 30-minute timeout; a hung suite reports `CANNOT DECIDE` instead of hanging CI.
 
 ## Adding a test
 

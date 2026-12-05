@@ -11,7 +11,9 @@ What is enforced:
 * every allowlist entry carries a decision and an ISO `review_after` date;
 * an entry past its `review_after` date fails, so a decision cannot outlive its own
   review date in silence;
-* a suite that could not run at all fails as "cannot decide", never as "nothing to do".
+* what was parsed must agree with pytest's own summary count, so a parser change
+  cannot quietly report zero skips;
+* a suite that could not be measured fails as "cannot decide", never as "nothing to do".
 
 What is **not** enforced: the number of skipped tests. `spec/probes.json` legitimately
 changes size when the contract is re-extracted, and a gate that breaks on that gets
@@ -19,9 +21,14 @@ switched off within a week. The consequence is that the gate is scoped to reason
 to individual tests — a new skip that reuses an approved reason passes. That limit is
 stated in `docs/TESTING.md` rather than papered over.
 
+The inner run is isolated from the caller's shell: `DXRP_LIVE`, `PYTEST_ADDOPTS` and
+`PYTEST_PLUGINS` are removed. Without that, an engineer who exported `DXRP_LIVE=1`
+(exactly as the docs instruct for the live checks) would make this gate execute the
+live suite against production and then find no skips to judge.
+
 Usage:
     python tools/check_skips.py            # gate mode: exit 1 on undecided or overdue
-    python tools/check_skips.py --table    # print what is skipped, never fail on content
+    python tools/check_skips.py --table    # print what is skipped; never fail on content
 
 Exit codes: 0 clean, 1 undecided or overdue, 2 the suite could not be measured.
 """
@@ -39,11 +46,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ALLOWLIST = ROOT / "tests" / "skip_allowlist.json"
 
-SKIP_LINE = re.compile(r"^SKIPPED \[(\d+)\] (?P<where>\S+):\s*(?P<reason>.*)$")
+# `path/to/test.py:167: reason` — the location ends at `:<line>`, so a path may
+# contain spaces or backslashes without the reason swallowing part of it.
+SKIP_LINE = re.compile(r"^SKIPPED \[(\d+)\] (?P<where>.+?:\d+):\s+(?P<reason>.*)$")
+SUMMARY_SKIPPED = re.compile(r"(\d+) skipped")
+SUMMARY_RAN = re.compile(r"(\d+) (?:passed|failed|error)")
 
 EXIT_CLEAN = 0
 EXIT_UNDECIDED = 1
 EXIT_UNMEASURABLE = 2
+
+SUITE_TIMEOUT = 1800
+
+
+class Unmeasurable(Exception):
+    """The suite did not produce a result this tool can judge."""
 
 
 def _display(path: Path) -> str:
@@ -59,42 +76,42 @@ def _display(path: Path) -> str:
         return str(path)
 
 
-class Unmeasurable(Exception):
-    """The suite did not produce a result this tool can judge."""
-
-
 def _clean_env() -> dict[str, str]:
-    """Environment for the inner run, with the live switch forced off.
+    """Environment for the inner run, with every caller switch that changes what runs."""
 
-    `docs/TESTING.md` tells an engineer to export `DXRP_LIVE=1` to run the live
-    checks. If that leaked into the gate, the 76 skipped tests would execute against
-    production and — because nothing would be skipped any more — the gate would
-    report "nothing to decide" and pass. Removing it is not cosmetic.
-    """
     env = dict(os.environ)
-    env.pop("DXRP_LIVE", None)
+    for name in ("DXRP_LIVE", "PYTEST_ADDOPTS", "PYTEST_PLUGINS"):
+        env.pop(name, None)
     return env
 
 
 def collect_skips() -> list[tuple[int, str, str]]:
     """Run the suite and return (count, location, reason) for every skip group."""
-    proc = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "pytest",
-            "-q",
-            "-rs",
-            "--tb=no",
-            "-p",
-            "no:cacheprovider",
-        ],
-        cwd=ROOT,
-        check=False,
-        capture_output=True,
-        text=True,
-        env=_clean_env(),
-    )
+    try:
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                "-q",
+                "-rs",
+                "--tb=no",
+                "-p",
+                "no:cacheprovider",
+            ],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+            env=_clean_env(),
+            timeout=SUITE_TIMEOUT,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise Unmeasurable(
+            f"the suite did not finish within {SUITE_TIMEOUT}s; the step is hung, "
+            "not passing"
+        ) from exc
+
     rows: list[tuple[int, str, str]] = []
     for line in proc.stdout.splitlines():
         match = SKIP_LINE.match(line.strip())
@@ -102,6 +119,11 @@ def collect_skips() -> list[tuple[int, str, str]]:
             rows.append(
                 (int(match.group(1)), match.group("where"), match.group("reason").strip())
             )
+
+    reported = SUMMARY_SKIPPED.search(proc.stdout)
+    reported_n = int(reported.group(1)) if reported else None
+    parsed_n = sum(count for count, _, _ in rows)
+
     if not rows:
         if "SKIPPED [" in proc.stdout:
             raise Unmeasurable(
@@ -109,13 +131,31 @@ def collect_skips() -> list[tuple[int, str, str]]:
                 "format probably changed, and a silent zero-skip pass would switch this "
                 "gate off without anyone noticing."
             )
+        if reported_n:
+            raise Unmeasurable(
+                f"the summary reports {reported_n} skipped but none parsed — the parser and "
+                "pytest disagree, so this gate cannot be trusted until that is fixed."
+            )
+        if not SUMMARY_RAN.search(proc.stdout):
+            raise Unmeasurable(
+                "the output carries no run summary, so the suite did not run — a collected-"
+                "only or deselected run must not read as a clean pass."
+            )
         if proc.returncode != 0:
             tail = (proc.stdout or proc.stderr or "").strip().splitlines()[-15:]
             raise Unmeasurable(
                 f"pytest exited {proc.returncode} and reported no skips, "
                 f"so nothing can be judged:\n" + "\n".join(tail)
             )
-    elif proc.returncode != 0:
+        return rows
+
+    if reported_n is not None and reported_n != parsed_n:
+        raise Unmeasurable(
+            f"parsed {parsed_n} skips but the summary reports {reported_n} — the parser and "
+            "pytest disagree, so this gate cannot be trusted until that is fixed."
+        )
+
+    if proc.returncode != 0:
         print(
             f"warning: the inner pytest run exited {proc.returncode}; the skip data may be "
             "partial. The suite's own step is the authority on failures.",
@@ -168,6 +208,21 @@ def matches(reason: str, entry: dict) -> bool:
     return reason == entry["reason"]
 
 
+def entry_for(reason: str, entries: list[dict]) -> dict | None:
+    """The entry that decides `reason`, preferring an exact match over a prefix.
+
+    Without the preference, file order decides, and a broad prefix listed above a
+    precise entry silently shadows it.
+    """
+    for entry in entries:
+        if reason == entry["reason"]:
+            return entry
+    for entry in entries:
+        if entry.get("prefix") and reason.startswith(entry["reason"]):
+            return entry
+    return None
+
+
 def is_overdue(entry: dict, today: dt.date) -> bool:
     return dt.date.fromisoformat(entry["review_after"]) < today
 
@@ -182,7 +237,14 @@ def main() -> int:
         print(f"CANNOT DECIDE: {exc}", file=sys.stderr)
         return EXIT_UNMEASURABLE
 
-    entries = load_allowlist()
+    try:
+        entries = load_allowlist()
+    except SystemExit as exc:
+        if not table_only:
+            raise
+        # `--table` is a reporting mode: say the allowlist is broken, keep printing.
+        print(f"note: allowlist problem (ignored in --table mode): {exc}", file=sys.stderr)
+        entries = []
 
     if not rows:
         print("no skips reported — nothing to decide")
@@ -199,7 +261,7 @@ def main() -> int:
     print(f"{total} skipped test(s) in {len(grouped)} distinct reason(s)\n")
     for reason, items in sorted(grouped.items(), key=lambda kv: -sum(n for n, _ in kv[1])):
         count = sum(n for n, _ in items)
-        entry = next((e for e in entries if matches(reason, e)), None)
+        entry = entry_for(reason, entries)
         where = ", ".join(sorted({w.split("/")[-1].split("\\")[-1] for _, w in items}))
         if entry is None:
             undecided.append(reason)

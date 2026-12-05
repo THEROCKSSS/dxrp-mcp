@@ -12,6 +12,7 @@ import datetime as dt
 import importlib.util
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import _live
 import pytest
@@ -182,3 +183,78 @@ def test_live_reason_constants_are_in_the_allowlist():
     entries = {entry["reason"] for entry in check_skips.load_allowlist()}
     assert _live.LIVE_REASON in entries
     assert _live.LIVE_CALL_REASON in entries
+
+
+# ---------------------------------------------------------------- collect_skips
+
+
+def _fake_run(monkeypatch, stdout, returncode=0):
+    seen: dict = {}
+
+    def fake(*args, **kwargs):
+        seen.update(kwargs)
+        return SimpleNamespace(stdout=stdout, returncode=returncode)
+
+    monkeypatch.setattr(check_skips.subprocess, "run", fake)
+    return seen
+
+
+def test_collect_skips_forces_the_live_switch_off(monkeypatch):
+    """Pins the call site, not just _clean_env — deleting env= must fail here."""
+    monkeypatch.setenv("DXRP_LIVE", "1")
+    monkeypatch.setenv("PYTEST_ADDOPTS", "--co")
+    monkeypatch.setenv("PYTEST_PLUGINS", "something")
+    seen = _fake_run(monkeypatch, "62 passed, 0 skipped in 9.5s\n")
+
+    check_skips.collect_skips()
+
+    assert "DXRP_LIVE" not in seen["env"]
+    assert "PYTEST_ADDOPTS" not in seen["env"]
+    assert "PYTEST_PLUGINS" not in seen["env"]
+
+
+def test_collect_skips_raises_when_skipped_lines_do_not_parse(monkeypatch):
+    _fake_run(monkeypatch, "SKIPPED [1] a-shape-this-parser-cannot-read\n76 skipped in 9s\n")
+    with pytest.raises(check_skips.Unmeasurable, match="none of them parsed"):
+        check_skips.collect_skips()
+
+
+def test_collect_skips_rejects_a_summary_that_disagrees(monkeypatch):
+    _fake_run(monkeypatch, "SKIPPED [1] tests/test_x.py:1: a reason\n1 passed, 5 skipped in 1s\n")
+    with pytest.raises(check_skips.Unmeasurable, match="summary reports 5"):
+        check_skips.collect_skips()
+
+
+def test_collect_skips_rejects_output_with_no_run_summary(monkeypatch):
+    # What `--co` prints: nothing ran, so nothing may be concluded.
+    _fake_run(monkeypatch, "76 tests collected in 0.20s\n")
+    with pytest.raises(check_skips.Unmeasurable, match="no run summary"):
+        check_skips.collect_skips()
+
+
+def test_collect_skips_returns_rows_and_warns_on_a_red_inner_run(monkeypatch, capsys):
+    _fake_run(
+        monkeypatch,
+        "SKIPPED [1] tests/test_x.py:1: a reason\n1 failed, 1 skipped in 1s\n",
+        returncode=1,
+    )
+    rows = check_skips.collect_skips()
+    assert rows == [(1, "tests/test_x.py:1", "a reason")]
+    assert "warning" in capsys.readouterr().err
+
+
+def test_skip_line_parses_a_path_with_spaces():
+    line = "SKIPPED [2] C:\\Users\\John Doe\\repo\\tests\\test_x.py:12: some reason"
+    match = check_skips.SKIP_LINE.match(line)
+    assert match, line
+    assert match.group("where") == "C:\\Users\\John Doe\\repo\\tests\\test_x.py:12"
+    assert match.group("reason") == "some reason"
+
+
+def test_exact_match_beats_a_prefix_listed_first():
+    entries = [
+        {"reason": "set DXRP", "prefix": True, "decision": "broad", "review_after": "2999-01-01"},
+        {"reason": "set DXRP_LIVE=1", "decision": "precise", "review_after": "2999-01-01"},
+    ]
+    chosen = check_skips.entry_for("set DXRP_LIVE=1", entries)
+    assert chosen is not None and chosen["decision"] == "precise"
