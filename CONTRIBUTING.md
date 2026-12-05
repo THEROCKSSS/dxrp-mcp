@@ -50,25 +50,32 @@ genuinely cannot be tested — a docs-only edit, a version bump, a comment fix �
 | Layer | Command | Needs a key |
 |---|---|---|
 | Offline | `uv run pytest` | no |
-| Live | `uv run pytest -m live` with `DXRP_LIVE=1`, `DXRP_API_KEY`, `DXRP_TENANT` | yes |
+| Protocol | `uv run pytest tests/test_protocols.py` | no |
+| Live | `uv run pytest -m live` | yes — see below |
 | Wheel | `uv build`, install it in a clean venv, run `dxrp-mcp --list-tools` | no |
 
 The offline suite is what CI runs on every pull request, and it must pass with **no** environment
-variables set. Live tests hit production and share the key's 10 requests / 10 seconds budget, so they
-run before a release rather than on every push.
+variables set. It covers the protocol handshakes (`initialize()` and `discover()`), the tool surface,
+the generated client and the CLI.
+
+Live tests call the real API. They skip unless **all three** of `DXRP_LIVE=1`, `DXRP_API_KEY` and
+`DXRP_TENANT` are set — with any one missing they skip with a recorded reason rather than failing.
+They stay out of the default run because they spend the key's shared budget of
+[10 requests per 10 seconds](docs/api/errors.md), so they run before a release rather than on every
+push.
 
 ### Skips are decisions
 
 A skipped test must be recorded in `tests/skip_allowlist.json` with the reason, why it is allowed and
-a review date. `tools/check_skips.py` fails the build when a reason has no entry, and fails again
-when an entry passes its review date. [`docs/TESTING.md`](docs/TESTING.md) explains the two live-API
-reasons and how to run those tests.
+a review date. `tools/check_skips.py` fails the build when a reason has no entry, and fails again when
+an entry passes its review date. The policy behind those entries — including the two live-API
+reasons — is written down in `docs/TESTING.md`.
 
 Never add a skip to silence a failure. Fix it, or record the decision.
 
 ### The merge gate
 
-`main` requires the **`ci / test (pull_request)`** status check, and the rule applies to admins. A
+`main` requires the `ci / test (pull_request)` status check, and the setting applies to admins. A
 red pull request cannot be merged by anyone, including whoever wrote it.
 
 ## Style
