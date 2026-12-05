@@ -7,13 +7,13 @@ and compare real responses against the shapes recorded in spec/probes.json.
 from __future__ import annotations
 
 import json
-import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
+from _live import LIVE_REASON, live_skip
 
 ROOT = Path(__file__).resolve().parent.parent
 INV = json.loads((ROOT / "spec" / "inventory.json").read_text(encoding="utf-8"))
@@ -149,14 +149,6 @@ def test_from_dict_maps_camel_case():
 # ---------------------------------------------------------------- live
 
 
-live = pytest.mark.skipif(
-    os.environ.get("DXRP_LIVE") != "1"
-    or not os.environ.get("DXRP_API_KEY")
-    or not os.environ.get("DXRP_TENANT"),
-    reason="set DXRP_LIVE=1 and DXRP_API_KEY/DXRP_TENANT to run live checks",
-)
-
-
 def _keys(shape):
     if shape.get("type") == "array":
         item = shape.get("items") or {}
@@ -164,8 +156,7 @@ def _keys(shape):
     return set((shape.get("properties") or {}).keys())
 
 
-@pytest.mark.live
-@live
+@live_skip(LIVE_REASON)
 @pytest.mark.parametrize(
     "probe",
     [p for p in PROBES["results"] if p.get("status") == 200 and p.get("shape")],

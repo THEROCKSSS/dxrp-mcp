@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from _live import LIVE_CALL_REASON, live_skip
 from mcp.server.mcpserver.exceptions import ToolError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -192,16 +193,7 @@ def test_list_tools_read_only_flag_honoured():
 
 # ---------------------------------------------------------------- live
 
-live = pytest.mark.skipif(
-    os.environ.get("DXRP_LIVE") != "1"
-    or not os.environ.get("DXRP_API_KEY")
-    or not os.environ.get("DXRP_TENANT"),
-    reason="set DXRP_LIVE=1 and DXRP_API_KEY/DXRP_TENANT to run live calls",
-)
-
-
-@pytest.mark.live
-@live
+@live_skip(LIVE_CALL_REASON)
 def test_live_players_call():
     mcp = build_server(Runtime(read_only=True))
     res = asyncio.run(
@@ -213,8 +205,7 @@ def test_live_players_call():
     assert body["totalCount"] >= 1
 
 
-@pytest.mark.live
-@live
+@live_skip(LIVE_CALL_REASON)
 def test_live_openapi_resource():
     mcp = build_server(Runtime(read_only=True))
     contents = asyncio.run(mcp.read_resource("dxrp://openapi"))

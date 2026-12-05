@@ -65,25 +65,46 @@ credentials go in the Forgejo Actions secret store and nowhere else.
 `.forgejo/workflows/ci.yaml` runs these steps, in this order:
 
 1. checkout
-2. install `uv` (pinned) and `uv sync --locked`
-3. `ruff check .`
-4. `pytest` — the offline suite
-5. `tools/check_skips.py` — no undecided skip, no stale decision
-6. `tools/gen_client.py --check`
-7. `tools/build_svgs.py --check`
-8. `tools/build_diagrams.py --check`
-9. `tools/build_map.py --check`
-10. `tools/check_links.py`
-11. `tools/check_docs.py` and `tools/build_official_coverage.py --check`
-12. `tools/build_agent_docs.py --check` and `tools/sync_package_data.py --check`
-13. `uv build` — wheel and sdist
-14. install the wheel in a clean venv and smoke `--list-tools`
+2. install `uv` (pinned)
+3. `uv sync --locked`
+4. `ruff check .`
+5. `pytest` — the offline suite
+6. `tools/check_skips.py` — no undecided skip, no stale decision
+7. `tools/gen_client.py --check`
+8. `tools/build_svgs.py --check`
+9. `tools/build_diagrams.py --check`
+10. `tools/build_map.py --check`
+11. `tools/check_links.py`
+12. `tools/check_docs.py` and `tools/build_official_coverage.py --check`
+13. `tools/build_agent_docs.py --check`
+14. `tools/sync_package_data.py --check`
+15. `uv build` — wheel and sdist
+16. install the wheel in a clean venv and smoke `--list-tools`
 
-Step 14 asserts the tool count against `spec/tools.json` rather than a literal, so a catalog change
+Step 16 asserts the tool count against `spec/tools.json` rather than a literal, so a catalog change
 does not need a second edit to stay green.
 
 `main` requires the `ci / test (pull_request)` status before a pull request can merge, and that
 requirement applies to admins too.
+
+## The gate's exit codes
+
+| Code | Meaning |
+| --- | --- |
+| 0 | every skip is a recorded, current decision |
+| 1 | a skip reason has no entry, or an entry is past its `review_after` |
+| 2 | the suite could not be measured — the gate refuses to report "nothing to do" |
+
+Code 2 is separate on purpose. A suite that fails to collect produces no `SKIPPED` lines, and a tool
+that read that as "no skips" would pass forever.
+
+Two things the gate does defensively, both because they would otherwise disable it silently:
+
+- It runs pytest with `DXRP_LIVE` **removed** from the environment. Exporting `DXRP_LIVE=1` is what
+  the section above tells you to do; if that leaked in, the 76 skipped tests would execute against
+  production and the gate would see zero skips.
+- If pytest prints `SKIPPED [` lines but the parser matches none of them, that is a **failure**
+  (exit 2), not a clean run — a changed summary format must not turn the gate off.
 
 ## Adding a test
 

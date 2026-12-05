@@ -28,6 +28,8 @@ jobs:
         run: uv run ruff check .
       - name: Tests
         run: uv run pytest
+      - name: Every skip is a decision
+        run: uv run python tools/check_skips.py
       - name: Generated files are current
         run: |
           set -x
@@ -40,7 +42,6 @@ jobs:
           uv run python tools/sync_package_data.py --check
           uv run python tools/check_links.py
           uv run python tools/check_docs.py
-          uv run python tools/check_skips.py
       - name: Build wheel and smoke it
         run: |
           rm -rf dist

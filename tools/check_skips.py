@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import re
 import subprocess
 import sys
@@ -62,6 +63,19 @@ class Unmeasurable(Exception):
     """The suite did not produce a result this tool can judge."""
 
 
+def _clean_env() -> dict[str, str]:
+    """Environment for the inner run, with the live switch forced off.
+
+    `docs/TESTING.md` tells an engineer to export `DXRP_LIVE=1` to run the live
+    checks. If that leaked into the gate, the 76 skipped tests would execute against
+    production and — because nothing would be skipped any more — the gate would
+    report "nothing to decide" and pass. Removing it is not cosmetic.
+    """
+    env = dict(os.environ)
+    env.pop("DXRP_LIVE", None)
+    return env
+
+
 def collect_skips() -> list[tuple[int, str, str]]:
     """Run the suite and return (count, location, reason) for every skip group."""
     proc = subprocess.run(
@@ -79,6 +93,7 @@ def collect_skips() -> list[tuple[int, str, str]]:
         check=False,
         capture_output=True,
         text=True,
+        env=_clean_env(),
     )
     rows: list[tuple[int, str, str]] = []
     for line in proc.stdout.splitlines():
@@ -87,11 +102,24 @@ def collect_skips() -> list[tuple[int, str, str]]:
             rows.append(
                 (int(match.group(1)), match.group("where"), match.group("reason").strip())
             )
-    if not rows and proc.returncode != 0:
-        tail = (proc.stdout or proc.stderr or "").strip().splitlines()[-15:]
-        raise Unmeasurable(
-            f"pytest exited {proc.returncode} and reported no skips, "
-            f"so nothing can be judged:\n" + "\n".join(tail)
+    if not rows:
+        if "SKIPPED [" in proc.stdout:
+            raise Unmeasurable(
+                "pytest printed SKIPPED lines that none of them parsed — the short-summary "
+                "format probably changed, and a silent zero-skip pass would switch this "
+                "gate off without anyone noticing."
+            )
+        if proc.returncode != 0:
+            tail = (proc.stdout or proc.stderr or "").strip().splitlines()[-15:]
+            raise Unmeasurable(
+                f"pytest exited {proc.returncode} and reported no skips, "
+                f"so nothing can be judged:\n" + "\n".join(tail)
+            )
+    elif proc.returncode != 0:
+        print(
+            f"warning: the inner pytest run exited {proc.returncode}; the skip data may be "
+            "partial. The suite's own step is the authority on failures.",
+            file=sys.stderr,
         )
     return rows
 
@@ -115,6 +143,17 @@ def load_allowlist() -> list[dict]:
             raise SystemExit(
                 f"review_after is not an ISO date: {entry['review_after']!r} ({exc})"
             ) from exc
+        # A truthy string would be the permissive branch again, which is the exact
+        # footgun the exact-by-default change removed.
+        if "prefix" in entry and not isinstance(entry["prefix"], bool):
+            raise SystemExit(
+                f'"prefix" must be true or false, not {entry["prefix"]!r}: {entry["reason"]}'
+            )
+    reasons = [entry["reason"] for entry in entries]
+    duplicates = sorted({reason for reason in reasons if reasons.count(reason) > 1})
+    if duplicates:
+        # next(...) would silently shadow every duplicate after the first.
+        raise SystemExit("duplicate allowlist reason(s): " + ", ".join(duplicates))
     return entries
 
 

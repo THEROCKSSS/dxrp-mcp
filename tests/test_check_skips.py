@@ -10,8 +10,10 @@ from __future__ import annotations
 
 import datetime as dt
 import importlib.util
+import json
 from pathlib import Path
 
+import _live
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,3 +89,96 @@ def test_bad_review_date_is_a_clean_error(tmp_path, monkeypatch):
     monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
     with pytest.raises(SystemExit, match="not an ISO date"):
         check_skips.load_allowlist()
+
+
+def test_prefix_must_be_a_boolean(tmp_path, monkeypatch):
+    broken = tmp_path / "skip_allowlist.json"
+    broken.write_text(
+        json.dumps(
+            {"allowed": [{"reason": "r", "decision": "d", "review_after": "2999-01-01", "prefix": "false"}]}
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
+    with pytest.raises(SystemExit, match="must be true or false"):
+        check_skips.load_allowlist()
+
+
+def test_duplicate_reasons_are_rejected(tmp_path, monkeypatch):
+    broken = tmp_path / "skip_allowlist.json"
+    broken.write_text(
+        json.dumps(
+            {
+                "allowed": [
+                    {"reason": "r", "decision": "d", "review_after": "2999-01-01"},
+                    {"reason": "r", "decision": "other", "review_after": "2999-01-01"},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
+    with pytest.raises(SystemExit, match="duplicate allowlist reason"):
+        check_skips.load_allowlist()
+
+
+# ---------------------------------------------------------------- exit codes
+
+
+def _stub(monkeypatch, rows, entries):
+    monkeypatch.setattr(check_skips, "collect_skips", lambda: rows)
+    monkeypatch.setattr(check_skips, "load_allowlist", lambda: entries)
+
+
+def test_main_returns_zero_when_the_decision_is_current(monkeypatch):
+    _stub(
+        monkeypatch,
+        [(1, "tests/test_x.py:1", "a decided reason")],
+        [{"reason": "a decided reason", "decision": "d", "review_after": "2999-01-01"}],
+    )
+    assert check_skips.main() == check_skips.EXIT_CLEAN
+
+
+def test_main_returns_one_for_an_undecided_reason(monkeypatch):
+    _stub(
+        monkeypatch,
+        [(1, "tests/test_x.py:1", "nobody decided this")],
+        [{"reason": "a decided reason", "decision": "d", "review_after": "2999-01-01"}],
+    )
+    assert check_skips.main() == check_skips.EXIT_UNDECIDED
+
+
+def test_main_returns_one_when_a_decision_is_overdue(monkeypatch):
+    _stub(
+        monkeypatch,
+        [(1, "tests/test_x.py:1", "a stale reason")],
+        [{"reason": "a stale reason", "decision": "d", "review_after": "2020-01-01"}],
+    )
+    assert check_skips.main() == check_skips.EXIT_UNDECIDED
+
+
+def test_main_returns_two_when_the_suite_cannot_be_measured(monkeypatch):
+    def boom():
+        raise check_skips.Unmeasurable("pytest would not start")
+
+    monkeypatch.setattr(check_skips, "collect_skips", boom)
+    assert check_skips.main() == check_skips.EXIT_UNMEASURABLE
+
+
+def test_clean_env_scrubs_the_live_switch(monkeypatch):
+    monkeypatch.setenv("DXRP_LIVE", "1")
+    monkeypatch.setenv("DXRP_API_KEY", "placeholder")
+    env = check_skips._clean_env()
+    # The gate must never run the live suite: it would hit production and report no skips.
+    assert "DXRP_LIVE" not in env
+    assert env.get("DXRP_API_KEY") == "placeholder"
+
+
+# ---------------------------------------------------------------- drift guards
+
+
+def test_live_reason_constants_are_in_the_allowlist():
+    """The reason strings live in tests/_live.py; the allowlist must agree byte for byte."""
+    entries = {entry["reason"] for entry in check_skips.load_allowlist()}
+    assert _live.LIVE_REASON in entries
+    assert _live.LIVE_CALL_REASON in entries
