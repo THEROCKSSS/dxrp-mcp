@@ -97,10 +97,16 @@ requirement applies to admins too.
 | --- | --- |
 | 0 | every skip is a recorded, current decision |
 | 1 | a skip reason has no entry, or an entry is past its `review_after` |
-| 2 | the suite could not be measured — the gate refuses to report "nothing to do" |
+| 2 | the run could not be judged — the suite did not run, the parser disagreed with pytest, or the run timed out |
 
 Code 2 is separate on purpose. A suite that fails to collect produces no `SKIPPED` lines, and a tool
-that read that as "no skips" would pass forever.
+that read that as "no skips" would pass forever, so a run that cannot be measured is reported as
+such rather than as a pass.
+
+Note the asymmetry, because it is deliberate: a **red suite that still produced skips** is only a
+warning here — the suite's own CI step is the authority on failures, and duplicating that verdict
+would let the two reports disagree. A **red suite that produced nothing measurable** is exit 2,
+because there is genuinely nothing to judge.
 
 Two things the gate does defensively, both because they would otherwise disable it silently:
 

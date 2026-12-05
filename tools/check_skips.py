@@ -30,7 +30,8 @@ Usage:
     python tools/check_skips.py            # gate mode: exit 1 on undecided or overdue
     python tools/check_skips.py --table    # print what is skipped; never fail on content
 
-Exit codes: 0 clean, 1 undecided or overdue, 2 the suite could not be measured.
+Exit codes: 0 clean, 1 undecided or overdue, 2 the run could not be judged (the suite
+did not run, the parser disagreed with pytest's own count, or it timed out).
 """
 
 from __future__ import annotations
@@ -214,13 +215,16 @@ def entry_for(reason: str, entries: list[dict]) -> dict | None:
     Without the preference, file order decides, and a broad prefix listed above a
     precise entry silently shadows it.
     """
-    for entry in entries:
-        if reason == entry["reason"]:
-            return entry
-    for entry in entries:
-        if entry.get("prefix") and reason.startswith(entry["reason"]):
-            return entry
-    return None
+    exact = next(
+        (entry for entry in entries if not entry.get("prefix") and matches(reason, entry)),
+        None,
+    )
+    if exact is not None:
+        return exact
+    return next(
+        (entry for entry in entries if entry.get("prefix") and matches(reason, entry)),
+        None,
+    )
 
 
 def is_overdue(entry: dict, today: dt.date) -> bool:
