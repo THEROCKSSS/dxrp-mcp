@@ -40,6 +40,7 @@ jobs:
           uv run python tools/sync_package_data.py --check
           uv run python tools/check_links.py
           uv run python tools/check_docs.py
+          uv run python tools/check_skips.py
       - name: Build wheel and smoke it
         run: |
           rm -rf dist

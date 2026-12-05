@@ -25,6 +25,9 @@ jobs:
       - name: Tests (offline)
         run: uv run pytest
 
+      - name: Every skip is a decision
+        run: uv run python tools/check_skips.py
+
       - name: Generated client is current
         run: uv run python tools/gen_client.py --check
 
@@ -39,6 +42,11 @@ jobs:
 
       - name: Docs links resolve
         run: uv run python tools/check_links.py
+
+      - name: Documented routes exist
+        run: |
+          uv run python tools/check_docs.py
+          uv run python tools/build_official_coverage.py --check
 
       - name: Agent docs are current
         run: uv run python tools/build_agent_docs.py --check

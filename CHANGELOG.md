@@ -4,6 +4,23 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0). This project uses semantic
 versioning.
 
+## Unreleased
+
+### Added
+
+- `tools/check_skips.py` + `tests/skip_allowlist.json`: a skipped test is now a recorded
+  decision — reason, why it is allowed, and a review date — and CI fails when a skip
+  appears without one. `docs/TESTING.md` carries the reasoning and how to run the live
+  checks.
+- Forgejo CI now also runs `tools/check_docs.py`,
+  `tools/build_official_coverage.py --check` and the skip gate, matching the GitHub
+  workflow.
+
+### Changed
+
+- The `live` marker is registered in `pyproject.toml`, so `pytest -m live` and
+  `pytest -m "not live"` work without an unknown-marker warning.
+
 ## 1.0.1 - 2026-12-04
 
 ### Fixed
