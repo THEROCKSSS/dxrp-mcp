@@ -43,12 +43,33 @@ Each has a `--check` form; CI runs all of them.
 
 ## Tests
 
+**A change that alters behaviour ships a test for that behaviour in the same pull request.** If it
+genuinely cannot be tested — a docs-only edit, a version bump, a comment fix — say so in the PR.
+"No test" with no reason is a review finding, not a judgement call.
+
 | Layer | Command | Needs a key |
 |---|---|---|
 | Offline | `uv run pytest` | no |
-| Live read-only | `DXRP_LIVE=1 uv run pytest tests/test_mcp_server.py -k live` | yes |
-| Protocol | SDK client `initialize()` and `discover()` | yes |
-| Wheel | `uv build && uvx --from dist/*.whl dxrp-mcp --list-tools` | no |
+| Live | `uv run pytest -m live` with `DXRP_LIVE=1`, `DXRP_API_KEY`, `DXRP_TENANT` | yes |
+| Wheel | `uv build`, install it in a clean venv, run `dxrp-mcp --list-tools` | no |
+
+The offline suite is what CI runs on every pull request, and it must pass with **no** environment
+variables set. Live tests hit production and share the key's 10 requests / 10 seconds budget, so they
+run before a release rather than on every push.
+
+### Skips are decisions
+
+A skipped test must be recorded in `tests/skip_allowlist.json` with the reason, why it is allowed and
+a review date. `tools/check_skips.py` fails the build when a reason has no entry, and fails again
+when an entry passes its review date. [`docs/TESTING.md`](docs/TESTING.md) explains the two live-API
+reasons and how to run those tests.
+
+Never add a skip to silence a failure. Fix it, or record the decision.
+
+### The merge gate
+
+`main` requires the **`ci / test (pull_request)`** status check, and the rule applies to admins. A
+red pull request cannot be merged by anyone, including whoever wrote it.
 
 ## Style
 

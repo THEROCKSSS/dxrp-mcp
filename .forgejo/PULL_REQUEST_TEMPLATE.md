@@ -6,6 +6,8 @@
 
 - [ ] `uv run ruff check .`
 - [ ] `uv run pytest`
+- [ ] Behaviour change ships a test — or the PR says why it cannot
+- [ ] New or changed skip has an entry in `tests/skip_allowlist.json` (`tools/check_skips.py` passes)
 - [ ] Every generated-file `--check` is clean
 - [ ] `uv build` and the wheel smoke pass (if packaging changed)
 - [ ] Live protocol check with the SDK client (if server/protocol changed)
