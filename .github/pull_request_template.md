@@ -6,6 +6,7 @@
 
 - [ ] `uv run pytest`
 - [ ] `uv run ruff check .`
+- [ ] `uv lock` when dependencies changed (`ci.yml` uses `uv sync --locked`)
 - [ ] generated `--check` commands (if generated files changed)
 - [ ] wheel smoke (if packaging changed)
 
