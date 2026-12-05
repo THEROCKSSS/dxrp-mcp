@@ -75,8 +75,12 @@ Never add a skip to silence a failure. Fix it, or record the decision.
 
 ### The merge gate
 
-`main` requires the `ci / test (pull_request)` status check, and the setting applies to admins. A
-red pull request cannot be merged by anyone, including whoever wrote it.
+The `main` gate is the `ci / test (pull_request)` status check, and it applies to admins too, so a red
+pull request cannot be merged by anyone including whoever wrote it.
+
+That lives in the repository's **branch-protection settings, not in a file.** If the workflow job is
+renamed, the required context has to be updated there in the same change, or the gate silently stops
+matching anything.
 
 ## Style
 
