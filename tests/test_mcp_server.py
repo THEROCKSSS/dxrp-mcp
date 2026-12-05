@@ -200,6 +200,7 @@ live = pytest.mark.skipif(
 )
 
 
+@pytest.mark.live
 @live
 def test_live_players_call():
     mcp = build_server(Runtime(read_only=True))
@@ -212,6 +213,7 @@ def test_live_players_call():
     assert body["totalCount"] >= 1
 
 
+@pytest.mark.live
 @live
 def test_live_openapi_resource():
     mcp = build_server(Runtime(read_only=True))

@@ -164,6 +164,7 @@ def _keys(shape):
     return set((shape.get("properties") or {}).keys())
 
 
+@pytest.mark.live
 @live
 @pytest.mark.parametrize(
     "probe",

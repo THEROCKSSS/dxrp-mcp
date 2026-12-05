@@ -1,22 +1,28 @@
 # Testing
 
-The suite is offline by default. `uv run pytest` needs no credentials, no network, and no
-running service, and it is what CI runs on every pull request.
+The suite is offline by default. `uv run pytest` needs no credentials, no network and no running
+service, and it is what CI runs on every pull request.
 
 ## The rule: a skip is a decision
 
-A skipped test is never an accident here. Every skip reason must be recorded in
+A skipped test is never an accident here. Every skip **reason** must be recorded in
 `tests/skip_allowlist.json` with **why it is allowed** and **when it is next reviewed**, and
-`python tools/check_skips.py` fails the build when a skip appears without an entry.
+`python tools/check_skips.py` fails the build when a reason appears without an entry.
 
-That gate exists because a suite whose skips accumulate quietly stops meaning anything. The
-count is reported, never asserted: `spec/probes.json` legitimately changes size when the API
-contract is re-extracted, and a gate that breaks on that would be switched off within a week.
-The decision is what has to hold.
+An entry past its `review_after` date also fails. A decision that can quietly outlive its own
+review date is not a decision, so the gate closes that loop rather than printing a date nobody
+reads.
+
+**What the gate does not cover, stated plainly:** it is scoped to *reasons*, not to individual
+tests. The number of skipped tests is reported but never asserted, because `spec/probes.json`
+legitimately changes size when the contract is re-extracted and a gate that breaks on that gets
+switched off within a week. The consequence is that a **new** skip reusing an **already-approved
+reason** passes the gate. Everything else — a new reason, a missing decision, a stale date, a
+suite that could not run at all — fails.
 
 ## What is skipped, and why
 
-Two reasons, both the same underlying decision.
+Two reasons, sharing one underlying decision.
 
 | Skipped | Where | Why |
 | --- | --- | --- |
@@ -31,46 +37,60 @@ They are also not merely deleted: they are the only thing that would catch the A
 underneath the generated client, which is the highest-consequence failure this project has.
 
 **Decision (2026-12-05):** they run **before a release**, not on every push. Review again
-**2027-03-01**. If a credentialed CI job ever becomes worth the cost — for example a nightly job
-against a staging tenant — that supersedes this and the allowlist entry moves with it.
+**2027-03-01**. If a credentialed CI job ever becomes worth the cost — a nightly job against a
+staging tenant, say — that supersedes this and the allowlist entry moves with it.
 
 ## Running the live checks
 
+From the repository root:
+
 ```bash
-cd "…/projects/dxrp-mcp"
 export DXRP_LIVE=1
 export DXRP_API_KEY=…      # profile .env, never a file under git
 export DXRP_TENANT=…       # the uuid prefix of roles[0] from GET /v1/identity/me
-uv run pytest
+uv run pytest -m live
 ```
 
-The probe run is spaced `1.05 s` apart by design. Do not "speed it up" — the key's bucket is
-shared across every call path, and a burst turns into `429` and a half-filled cache.
+`-m live` selects exactly the tests that need the network. Without `DXRP_LIVE=1` they skip with a
+recorded reason instead of failing.
+
+The probe run is spaced `1.05 s` apart by design. Do not "speed it up" — the key's bucket is shared
+across every call path, and a burst turns into `429` and a half-filled cache.
 
 Never put a key in a workflow file, a PR body, or an issue. If this ever moves into CI, the
 credentials go in the Forgejo Actions secret store and nowhere else.
 
 ## What CI proves
 
-`.forgejo/workflows/ci.yaml` runs, in order:
+`.forgejo/workflows/ci.yaml` runs these steps, in this order:
 
-1. locked dependency sync
-2. `ruff check .`
-3. `pytest` — the offline suite
-4. every generated-file `--check` (client, SVGs, diagrams, tool map, agent docs, package data)
-5. `tools/check_docs.py` — no documented route the API does not have
-6. `tools/check_skips.py` — no undecided skip
-7. wheel and sdist build
-8. install the wheel in a clean venv and smoke `--list-tools`
+1. checkout
+2. install `uv` (pinned) and `uv sync --locked`
+3. `ruff check .`
+4. `pytest` — the offline suite
+5. `tools/check_skips.py` — no undecided skip, no stale decision
+6. `tools/gen_client.py --check`
+7. `tools/build_svgs.py --check`
+8. `tools/build_diagrams.py --check`
+9. `tools/build_map.py --check`
+10. `tools/check_links.py`
+11. `tools/check_docs.py` and `tools/build_official_coverage.py --check`
+12. `tools/build_agent_docs.py --check` and `tools/sync_package_data.py --check`
+13. `uv build` — wheel and sdist
+14. install the wheel in a clean venv and smoke `--list-tools`
 
-Step 8 asserts the tool count against `spec/tools.json` rather than a literal, so a catalog change
+Step 14 asserts the tool count against `spec/tools.json` rather than a literal, so a catalog change
 does not need a second edit to stay green.
 
-`main` requires the `ci / test (pull_request)` status before a pull request can merge. That
+`main` requires the `ci / test (pull_request)` status before a pull request can merge, and that
 requirement applies to admins too.
 
 ## Adding a test
 
 - Offline tests go in `tests/` and must pass with no environment variables set.
-- A test that needs the live API gets `@live` and a reason that matches an allowlist entry.
+- A test that needs the live API gets `@pytest.mark.live` plus `@live`, and a reason that matches an
+  allowlist entry.
 - A test that needs neither credentials nor network is the default and needs no marker.
+- Changing `tools/check_skips.py` or `tests/skip_allowlist.json` means running
+  `tests/test_check_skips.py`, which covers the parsing, the strict-by-default matching and the
+  overdue rule.
