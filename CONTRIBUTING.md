@@ -63,7 +63,15 @@ uv pip install --python /tmp/dxrp-wheel/bin/python dist/*.whl
 /tmp/dxrp-wheel/bin/dxrp-mcp --list-tools
 ```
 
-On Windows, substitute `.venv\Scripts\python.exe` and `.venv\Scripts\dxrp-mcp.exe`.
+On Windows, create the venv at `$env:TEMP\dxrp-wheel` and expand the glob yourself — PowerShell does
+not expand it for a native command:
+
+```powershell
+uv build
+uv venv $env:TEMP\dxrp-wheel
+Get-ChildItem dist\*.whl | ForEach-Object { uv pip install --python $env:TEMP\dxrp-wheel\Scripts\python.exe $_.FullName }
+& $env:TEMP\dxrp-wheel\Scripts\dxrp-mcp.exe --list-tools
+```
 
 The offline suite is what CI runs on every pull request, and it must pass with **no** environment
 variables set. It covers the protocol handshakes (`initialize()` and `discover()`), the tool surface,
@@ -71,10 +79,10 @@ the generated client and the CLI. To run only the protocol handshakes:
 `uv run pytest tests/test_protocols.py`.
 
 Live tests call the real API. They skip unless **all three** of `DXRP_LIVE=1`, `DXRP_API_KEY` and
-`DXRP_TENANT` are set — the condition is `live_enabled()` in `tests/_live.py`; with any one missing
-they skip with a recorded reason rather than failing. They stay out of the default run because they
-spend the key's shared budget of [10 requests per 10 seconds](docs/api/errors.md), so they run before
-a release rather than on every push.
+`DXRP_TENANT` are set (the exact condition lives in `tests/_live.py`); with any one missing they skip
+with a recorded reason rather than failing. They stay out of the default run because they spend the
+key's shared budget of [10 requests per 10 seconds](docs/api/errors.md), so they run before a release
+rather than on every push.
 
 ### Skips are decisions
 
@@ -93,6 +101,7 @@ too (`apply_to_admins`), so a red pull request cannot be merged by anyone includ
 That lives in the repository's **branch-protection settings, not in a file.** The context string is
 host-specific — Forgejo reports `ci / test (pull_request)` for a PR head — and if the workflow job is
 renamed, it has to be updated there in the same change, or the gate silently stops matching anything.
+Read the live value with `GET /repos/<owner>/<repo>/branch_protections/main`.
 
 ## Style
 
