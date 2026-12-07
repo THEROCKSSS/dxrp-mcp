@@ -20,9 +20,9 @@ switched off within a week. The consequence is that a **new** skip reusing an **
 reason** passes the gate. Everything else — a new reason, a missing decision, a stale date, a
 suite that could not run at all — fails.
 
-It also does not see `pytest.mark.xfail`: an expected failure is reported as `XFAIL`, not
-`SKIPPED`, so marking a test xfail bypasses this gate. Treat that as a behaviour change the PR has
-to justify, the same as adding a skip.
+An expected failure (`pytest.mark.xfail`) is reported in the JUnit report as a skipped test with
+`type="pytest.xfail"`, so its reason is gated like any other skip. An unexpected pass (`XPASS`) is
+reported as a pass, not a skip.
 
 ## What is skipped, and why
 
@@ -115,16 +115,17 @@ fails on an undecided, overdue or unused entry.
 
 Note the asymmetry, because it is deliberate: a **red suite that still produced skips** is only a
 warning here — the suite's own CI step is the authority on failures, and duplicating that verdict
-would let the two reports disagree. A **red suite that produced nothing measurable** is exit 2,
+would let the two reports disagree. That warning path is for local runs: in CI the `pytest` step
+fails the job before the gate step runs. A **red suite that produced nothing measurable** is exit 2,
 because there is genuinely nothing to judge.
 
 Four things the gate does defensively, each because it would otherwise disable the gate silently:
 
 - When it runs the suite itself (local use, or no `--junitxml`), it removes `DXRP_LIVE`,
-  `PYTEST_ADDOPTS` and `PYTEST_PLUGINS` from the environment. Exporting `DXRP_LIVE=1` is what the
-  section above tells you to do; if that leaked in, the skipped tests would execute against
-  production and the gate would see zero skips. The other two can turn the run into a collection-only
-  pass, which also produces no skips.
+  `PYTEST_ADDOPTS`, `PYTEST_PLUGINS` and `PYTHONPATH` from the environment. Exporting `DXRP_LIVE=1`
+  is what the section above tells you to do; if that leaked in, the skipped tests would execute
+  against production and the gate would see zero skips. The other two can turn the run into a
+  collection-only pass, and a caller's `PYTHONPATH` can shadow the project's dependencies.
 - It cross-checks what it parsed against the report's own `skipped` count. A parser that silently
   stops matching is a gate that silently stops working.
 - A skipped test in the report with no reason, or a parsed count that disagrees with the report, is a
@@ -136,8 +137,9 @@ In CI the gate reads the report the `pytest` step already wrote, so the suite ru
 ## Adding a test
 
 - Offline tests go in `tests/` and must pass with no environment variables set.
-- A test that needs the live API gets `@pytest.mark.live` plus `@live`, and a reason that matches an
-  allowlist entry.
+- A test that needs the live API uses `@live_skip(LIVE_REASON)` (or `LIVE_CALL_REASON`) from
+  `tests/_live.py`; it stacks `pytest.mark.live` and carries a reason that matches an allowlist
+  entry.
 - A test that needs neither credentials nor network is the default and needs no marker.
 - Changing `tools/check_skips.py` or `tests/skip_allowlist.json` means running
   `tests/test_check_skips.py`, which covers the parsing, the strict-by-default matching and the
