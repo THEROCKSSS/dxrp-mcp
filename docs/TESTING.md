@@ -95,6 +95,9 @@ does not need a second edit to stay green.
 `main` requires the `ci / test (pull_request)` status before a pull request can merge, and that
 requirement applies to admins too.
 
+`.github/workflows/ci.yml` runs the same `tools/check_skips.py` step, so a GitHub pull request is
+gated the same way as a Forgejo one.
+
 ## The gate's exit codes
 
 | Code | Meaning |

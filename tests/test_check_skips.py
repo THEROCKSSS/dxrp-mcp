@@ -86,6 +86,14 @@ def test_missing_allowed_key_is_a_clean_error(tmp_path, monkeypatch):
         check_skips.load_allowlist()
 
 
+def test_invalid_json_is_a_clean_error(tmp_path, monkeypatch):
+    broken = tmp_path / "skip_allowlist.json"
+    broken.write_text("{not json", encoding="utf-8")
+    monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
+    with pytest.raises(SystemExit, match="not valid JSON"):
+        check_skips.load_allowlist()
+
+
 def test_bad_review_date_is_a_clean_error(tmp_path, monkeypatch):
     broken = tmp_path / "skip_allowlist.json"
     broken.write_text(
@@ -267,6 +275,15 @@ def test_summary_line_ignores_a_plugin_writing_after_the_summary():
         "SKIPPED [1] tests/test_x.py:1: a reason\n"
         "1 passed, 1 skipped in 1s\n"
         "TOTAL coverage 87%\n"
+    )
+    assert check_skips._summary_line(stdout) == "1 passed, 1 skipped in 1s"
+
+
+def test_summary_line_ignores_a_post_summary_line_with_a_duration():
+    stdout = (
+        "SKIPPED [1] tests/test_x.py:1: a reason\n"
+        "1 passed, 1 skipped in 1s\n"
+        "plugin in 5.2s\n"
     )
     assert check_skips._summary_line(stdout) == "1 passed, 1 skipped in 1s"
 

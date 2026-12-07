@@ -54,6 +54,7 @@ SKIP_LINE = re.compile(r"^SKIPPED \[(\d+)\] (?P<where>.+?:\d+):\s+(?P<reason>.*)
 SUMMARY_SKIPPED = re.compile(r"(\d+) skipped")
 SUMMARY_RAN = re.compile(r"(\d+) (?:passed|failed|errors?)")
 SUMMARY_SHAPE = re.compile(r"\bin (?:\d+(?:\.\d+)?s|\d+:\d{2}(?::\d{2})?)")
+SUMMARY_COUNT = re.compile(r"\d+ (?:passed|failed|skipped|errors?|xpassed|xfailed|deselected)")
 
 EXIT_CLEAN = 0
 EXIT_UNDECIDED = 1
@@ -72,12 +73,17 @@ def _summary_line(stdout: str) -> str:
     Scoping the count regexes to one line matters: a skip reason or test id can
     contain something like "5 skipped", and a whole-stdout search would read that
     as the summary — failing a good run, or hiding a real parse mismatch. Scanning
-    backwards for the summary shape (rather than taking the last non-empty line)
-    keeps the scope when a plugin writes a coverage table after pytest's summary.
+    backwards for a line that carries both a count and a duration (rather than the
+    last non-empty line) keeps the scope when a plugin writes after pytest's
+    summary, and ignores a plugin line that has a duration but no counts.
     """
     for line in reversed(stdout.splitlines()):
         candidate = line.strip()
-        if candidate and SUMMARY_SHAPE.search(candidate):
+        if (
+            candidate
+            and SUMMARY_SHAPE.search(candidate)
+            and SUMMARY_COUNT.search(candidate)
+        ):
             return candidate
     return ""
 
@@ -190,7 +196,10 @@ def collect_skips() -> list[tuple[int, str, str]]:
 def load_allowlist() -> list[dict]:
     if not ALLOWLIST.exists():
         raise SystemExit(f"missing allowlist: {ALLOWLIST}")
-    document = json.loads(ALLOWLIST.read_text(encoding="utf-8"))
+    try:
+        document = json.loads(ALLOWLIST.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"{_display(ALLOWLIST)} is not valid JSON: {exc}") from exc
     if "allowed" not in document:
         raise SystemExit(f'{_display(ALLOWLIST)} has no top-level "allowed" list')
     entries = document["allowed"]
