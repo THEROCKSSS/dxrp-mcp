@@ -19,15 +19,16 @@ What is **not** enforced: the number of skipped tests. `spec/probes.json` legiti
 changes size when the contract is re-extracted, and a gate that breaks on that gets
 switched off within a week. The consequence is that the gate is scoped to reasons, not
 to individual tests — a new skip that reuses an approved reason passes. That limit is
-stated in `docs/TESTING.md` rather than papered over. `pytest.mark.xfail` is invisible
-to this gate too, because it reports `XFAIL`, not `SKIPPED`.
+stated in `docs/TESTING.md` rather than papered over. An expected failure is reported in
+the JUnit report as `<skipped type="pytest.xfail">`, so its reason is gated like any other
+skip; an unexpected pass (`XPASS`) is a pass, not a skip.
 
 When the tool runs the suite itself, the inner run is isolated from the caller's shell:
-`DXRP_LIVE`, `PYTEST_ADDOPTS` and `PYTEST_PLUGINS` are removed. Without that, an
-engineer who exported `DXRP_LIVE=1` (exactly as the docs instruct for the live checks)
-would make this gate execute the live suite against production and then find no skips
-to judge. In CI the caller passes `--junitxml` with the report the pytest step already
-wrote, so the suite runs once and no second run is needed.
+`DXRP_LIVE`, `PYTEST_ADDOPTS`, `PYTEST_PLUGINS` and `PYTHONPATH` are removed. Without that, an
+engineer who exported `DXRP_LIVE=1` (exactly as the docs instruct for the live checks) would make
+this gate execute the live suite against production and then find no skips to judge, and a caller's
+`PYTHONPATH` could shadow the project's own dependencies. In CI the caller passes `--junitxml` with
+the report the pytest step already wrote, so the suite runs once and no second run is needed.
 
 Usage:
     python tools/check_skips.py                          # run the suite, then gate
@@ -159,7 +160,7 @@ def _clean_env() -> dict[str, str]:
     """Environment for the inner run, with every caller switch that changes what runs."""
 
     env = dict(os.environ)
-    for name in ("DXRP_LIVE", "PYTEST_ADDOPTS", "PYTEST_PLUGINS"):
+    for name in ("DXRP_LIVE", "PYTEST_ADDOPTS", "PYTEST_PLUGINS", "PYTHONPATH"):
         env.pop(name, None)
     return env
 
@@ -218,7 +219,15 @@ def load_allowlist() -> list[dict]:
     if "allowed" not in document:
         raise SystemExit(f'{_display(ALLOWLIST)} has no top-level "allowed" list')
     entries = document["allowed"]
+    if not isinstance(entries, list):
+        raise SystemExit(
+            f'{_display(ALLOWLIST)} "allowed" must be a list, not {type(entries).__name__}'
+        )
     for entry in entries:
+        if not isinstance(entry, dict):
+            raise SystemExit(
+                f"allowlist entry must be an object, not {type(entry).__name__}: {entry!r}"
+            )
         for field in ("reason", "decision", "review_after"):
             if not entry.get(field):
                 raise SystemExit(
@@ -280,7 +289,9 @@ def is_overdue(entry: dict, today: dt.date) -> bool:
 def _print_unused(entries: list[dict], rows: list[tuple[int, str, str]]) -> None:
     """Report decisions that no current skip uses. Never fails; counts drift."""
     unused = [
-        entry for entry in entries if not any(matches(reason, entry) for _, _, reason in rows)
+        entry
+        for entry in entries
+        if not any(entry_for(reason, entries) is entry for _, _, reason in rows)
     ]
     if not unused:
         return

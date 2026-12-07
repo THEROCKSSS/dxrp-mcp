@@ -34,6 +34,7 @@ def _report(
     failures: int = 0,
     errors: int = 0,
     extra_cases: int = 0,
+    skip_type: str = "pytest.skip",
 ) -> Path:
     """Write a pytest-shaped JUnit report and return its path."""
     skipped = skipped or []
@@ -43,7 +44,7 @@ def _report(
     for where, reason in skipped:
         cases.append(
             '<testcase classname="tests.test_x" name="test_case">'
-            f'<skipped type="pytest.skip" message={quoteattr(reason)}>'
+            f'<skipped type={quoteattr(skip_type)} message={quoteattr(reason)}>'
             f"{escape(where)}: {escape(reason)}</skipped></testcase>"
         )
     for index in range(extra_cases):
@@ -100,6 +101,22 @@ def test_missing_allowed_key_is_a_clean_error(tmp_path, monkeypatch):
         check_skips.load_allowlist()
 
 
+def test_allowed_must_be_a_list(tmp_path, monkeypatch):
+    broken = tmp_path / "skip_allowlist.json"
+    broken.write_text('{"allowed": "x"}', encoding="utf-8")
+    monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
+    with pytest.raises(SystemExit, match="must be a list"):
+        check_skips.load_allowlist()
+
+
+def test_allowlist_entries_must_be_objects(tmp_path, monkeypatch):
+    broken = tmp_path / "skip_allowlist.json"
+    broken.write_text('{"allowed": ["x"]}', encoding="utf-8")
+    monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
+    with pytest.raises(SystemExit, match="must be an object"):
+        check_skips.load_allowlist()
+
+
 def test_invalid_json_is_a_clean_error(tmp_path, monkeypatch):
     broken = tmp_path / "skip_allowlist.json"
     broken.write_text("{not json", encoding="utf-8")
@@ -153,10 +170,12 @@ def test_duplicate_reasons_are_rejected(tmp_path, monkeypatch):
 def test_clean_env_scrubs_the_live_switch(monkeypatch):
     monkeypatch.setenv("DXRP_LIVE", "1")
     monkeypatch.setenv("DXRP_API_KEY", "placeholder")
+    monkeypatch.setenv("PYTHONPATH", "/somewhere/else")
     env = check_skips._clean_env()
     # The gate must never run the live suite: it would hit production and report no skips.
     assert "DXRP_LIVE" not in env
     assert env.get("DXRP_API_KEY") == "placeholder"
+    assert "PYTHONPATH" not in env
 
 
 def test_live_reason_constants_are_in_the_allowlist():
@@ -194,6 +213,15 @@ def test_collect_skips_groups_skips_by_location_and_reason(tmp_path):
     ]
 
 
+def test_collect_skips_counts_an_expected_failure_as_a_skip(tmp_path):
+    path = _report(
+        tmp_path / "junit.xml",
+        [("tests/a.py:1", "expected failure")],
+        skip_type="pytest.xfail",
+    )
+    assert check_skips.collect_skips(path) == [(1, "tests/a.py:1", "expected failure")]
+
+
 def test_collect_skips_accepts_an_existing_report_without_running_pytest(tmp_path, monkeypatch):
     path = _report(tmp_path / "junit.xml", [("tests/a.py:1", "a reason")])
 
@@ -209,6 +237,7 @@ def test_collect_skips_runs_pytest_into_a_report_and_scrubs_the_env(monkeypatch,
     monkeypatch.setenv("DXRP_LIVE", "1")
     monkeypatch.setenv("PYTEST_ADDOPTS", "--co")
     monkeypatch.setenv("PYTEST_PLUGINS", "something")
+    monkeypatch.setenv("PYTHONPATH", "/somewhere/else")
     source = _report(tmp_path / "source.xml", [("tests/test_x.py:9", "a reason")])
     xml = source.read_bytes()
     seen: dict = {}
@@ -227,6 +256,7 @@ def test_collect_skips_runs_pytest_into_a_report_and_scrubs_the_env(monkeypatch,
     assert "DXRP_LIVE" not in seen["env"]
     assert "PYTEST_ADDOPTS" not in seen["env"]
     assert "PYTEST_PLUGINS" not in seen["env"]
+    assert "PYTHONPATH" not in seen["env"]
     assert seen["encoding"] == "utf-8"
     assert "--color=no" in seen["args"][0]
     assert any(arg.startswith("--junitxml=") for arg in seen["args"][0])
@@ -371,6 +401,21 @@ def test_table_reports_unused_allowlist_entries(monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "[unused]" in out
     assert "unused reason" in out
+
+
+def test_table_treats_a_shadowed_prefix_as_unused(monkeypatch, capsys):
+    _stub(
+        monkeypatch,
+        [(1, "tests/test_x.py:1", "set DXRP_LIVE=1")],
+        [
+            {"reason": "set DXRP", "prefix": True, "decision": "broad", "review_after": "2999-01-01"},
+            {"reason": "set DXRP_LIVE=1", "decision": "precise", "review_after": "2999-01-01"},
+        ],
+    )
+    assert check_skips.main(["--table"]) == check_skips.EXIT_CLEAN
+    out = capsys.readouterr().out
+    assert "[unused]" in out
+    assert any(line.strip() == "set DXRP" for line in out.splitlines())
 
 
 def test_table_reports_unused_entries_even_when_there_are_no_skips(monkeypatch, capsys):
