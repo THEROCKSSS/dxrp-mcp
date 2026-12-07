@@ -30,8 +30,9 @@ Usage:
     python tools/check_skips.py            # gate mode: exit 1 on undecided or overdue
     python tools/check_skips.py --table    # print what is skipped; never fail on content
 
-Exit codes: 0 clean, 1 undecided or overdue, 2 the run could not be judged (the suite
-did not run, the parser disagreed with pytest's own count, or it timed out).
+Exit codes: 0 clean, 1 undecided, overdue or an invalid allowlist, 2 the run could
+not be judged (the suite did not run, the parser disagreed with pytest's own count,
+or it timed out).
 """
 
 from __future__ import annotations
@@ -51,7 +52,9 @@ ALLOWLIST = ROOT / "tests" / "skip_allowlist.json"
 # contain spaces or backslashes without the reason swallowing part of it.
 SKIP_LINE = re.compile(r"^SKIPPED \[(\d+)\] (?P<where>.+?:\d+):\s+(?P<reason>.*)$")
 SUMMARY_SKIPPED = re.compile(r"(\d+) skipped")
-SUMMARY_RAN = re.compile(r"(\d+) (?:passed|failed|error)")
+SUMMARY_RAN = re.compile(r"(\d+) (?:passed|failed|errors?)")
+SUMMARY_SHAPE = re.compile(r"\bin (?:\d+(?:\.\d+)?s|\d+:\d{2}(?::\d{2})?)")
+SUMMARY_COUNT = re.compile(r"\d+ (?:passed|failed|skipped|errors?|xpassed|xfailed|deselected)")
 
 EXIT_CLEAN = 0
 EXIT_UNDECIDED = 1
@@ -62,6 +65,27 @@ SUITE_TIMEOUT = 1800
 
 class Unmeasurable(Exception):
     """The suite did not produce a result this tool can judge."""
+
+
+def _summary_line(stdout: str) -> str:
+    """The final run-summary line, where pytest prints its counts.
+
+    Scoping the count regexes to one line matters: a skip reason or test id can
+    contain something like "5 skipped", and a whole-stdout search would read that
+    as the summary — failing a good run, or hiding a real parse mismatch. Scanning
+    backwards for a line that carries both a count and a duration (rather than the
+    last non-empty line) keeps the scope when a plugin writes after pytest's
+    summary, and ignores a plugin line that has a duration but no counts.
+    """
+    for line in reversed(stdout.splitlines()):
+        candidate = line.strip()
+        if (
+            candidate
+            and SUMMARY_SHAPE.search(candidate)
+            and SUMMARY_COUNT.search(candidate)
+        ):
+            return candidate
+    return ""
 
 
 def _display(path: Path) -> str:
@@ -99,11 +123,14 @@ def collect_skips() -> list[tuple[int, str, str]]:
                 "--tb=no",
                 "-p",
                 "no:cacheprovider",
+                "--color=no",
             ],
             cwd=ROOT,
             check=False,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             env=_clean_env(),
             timeout=SUITE_TIMEOUT,
         )
@@ -121,7 +148,8 @@ def collect_skips() -> list[tuple[int, str, str]]:
                 (int(match.group(1)), match.group("where"), match.group("reason").strip())
             )
 
-    reported = SUMMARY_SKIPPED.search(proc.stdout)
+    summary = _summary_line(proc.stdout)
+    reported = SUMMARY_SKIPPED.search(summary)
     reported_n = int(reported.group(1)) if reported else None
     parsed_n = sum(count for count, _, _ in rows)
 
@@ -137,7 +165,7 @@ def collect_skips() -> list[tuple[int, str, str]]:
                 f"the summary reports {reported_n} skipped but none parsed — the parser and "
                 "pytest disagree, so this gate cannot be trusted until that is fixed."
             )
-        if not SUMMARY_RAN.search(proc.stdout):
+        if not SUMMARY_RAN.search(summary):
             raise Unmeasurable(
                 "the output carries no run summary, so the suite did not run — a collected-"
                 "only or deselected run must not read as a clean pass."
@@ -168,7 +196,10 @@ def collect_skips() -> list[tuple[int, str, str]]:
 def load_allowlist() -> list[dict]:
     if not ALLOWLIST.exists():
         raise SystemExit(f"missing allowlist: {ALLOWLIST}")
-    document = json.loads(ALLOWLIST.read_text(encoding="utf-8"))
+    try:
+        document = json.loads(ALLOWLIST.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"{_display(ALLOWLIST)} is not valid JSON: {exc}") from exc
     if "allowed" not in document:
         raise SystemExit(f'{_display(ALLOWLIST)} has no top-level "allowed" list')
     entries = document["allowed"]
@@ -233,14 +264,10 @@ def is_overdue(entry: dict, today: dt.date) -> bool:
 
 def main() -> int:
     table_only = "--table" in sys.argv
-    today = dt.date.today()
+    today = dt.datetime.now(dt.timezone.utc).date()
 
-    try:
-        rows = collect_skips()
-    except Unmeasurable as exc:
-        print(f"CANNOT DECIDE: {exc}", file=sys.stderr)
-        return EXIT_UNMEASURABLE
-
+    # Validate the allowlist first: a malformed file should fail in milliseconds,
+    # not after a full suite run.
     try:
         entries = load_allowlist()
     except SystemExit as exc:
@@ -249,6 +276,12 @@ def main() -> int:
         # `--table` is a reporting mode: say the allowlist is broken, keep printing.
         print(f"note: allowlist problem (ignored in --table mode): {exc}", file=sys.stderr)
         entries = []
+
+    try:
+        rows = collect_skips()
+    except Unmeasurable as exc:
+        print(f"CANNOT DECIDE: {exc}", file=sys.stderr)
+        return EXIT_UNMEASURABLE
 
     if not rows:
         print("no skips reported — nothing to decide")

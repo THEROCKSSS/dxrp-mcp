@@ -148,6 +148,16 @@ def test_from_dict_maps_camel_case():
 
 # ---------------------------------------------------------------- live
 
+LIVE_PROBES = [p for p in PROBES["results"] if p.get("status") == 200 and p.get("shape")]
+
+
+def test_live_probes_exist():
+    """An empty set would make pytest skip with a reason the skip gate cannot record."""
+    assert LIVE_PROBES, (
+        "spec/probes.json has no 200 probe with a recorded shape; "
+        "re-extract the contract before trusting the live checks"
+    )
+
 
 def _keys(shape):
     if shape.get("type") == "array":
@@ -159,7 +169,7 @@ def _keys(shape):
 @live_skip(LIVE_REASON)
 @pytest.mark.parametrize(
     "probe",
-    [p for p in PROBES["results"] if p.get("status") == 200 and p.get("shape")],
+    LIVE_PROBES,
     ids=lambda p: p["operation_id"],
 )
 def test_live_shape_matches_probe(probe):

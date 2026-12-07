@@ -65,7 +65,12 @@ def test_overdue_compares_against_the_supplied_today():
 
 
 def test_the_committed_allowlist_is_valid():
-    entries = check_skips.load_allowlist()
+    try:
+        entries = check_skips.load_allowlist()
+    except SystemExit as exc:
+        # load_allowlist raises SystemExit; letting it escape would abort the whole
+        # session instead of reporting this as the single failing test.
+        pytest.fail(f"the committed allowlist is invalid: {exc}")
     assert entries, "the allowlist must decide something"
     for entry in entries:
         assert entry["reason"].strip()
@@ -78,6 +83,14 @@ def test_missing_allowed_key_is_a_clean_error(tmp_path, monkeypatch):
     broken.write_text('{"allowed_typo": []}', encoding="utf-8")
     monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
     with pytest.raises(SystemExit, match="no top-level"):
+        check_skips.load_allowlist()
+
+
+def test_invalid_json_is_a_clean_error(tmp_path, monkeypatch):
+    broken = tmp_path / "skip_allowlist.json"
+    broken.write_text("{not json", encoding="utf-8")
+    monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
+    with pytest.raises(SystemExit, match="not valid JSON"):
         check_skips.load_allowlist()
 
 
@@ -193,7 +206,8 @@ def _fake_run(monkeypatch, stdout, returncode=0):
 
     def fake(*args, **kwargs):
         seen.update(kwargs)
-        return SimpleNamespace(stdout=stdout, returncode=returncode)
+        seen["_args"] = args
+        return SimpleNamespace(stdout=stdout, stderr="", returncode=returncode)
 
     monkeypatch.setattr(check_skips.subprocess, "run", fake)
     return seen
@@ -211,6 +225,8 @@ def test_collect_skips_forces_the_live_switch_off(monkeypatch):
     assert "DXRP_LIVE" not in seen["env"]
     assert "PYTEST_ADDOPTS" not in seen["env"]
     assert "PYTEST_PLUGINS" not in seen["env"]
+    assert seen["encoding"] == "utf-8"
+    assert "--color=no" in seen["_args"][0]
 
 
 def test_collect_skips_raises_when_skipped_lines_do_not_parse(monkeypatch):
@@ -241,6 +257,79 @@ def test_collect_skips_returns_rows_and_warns_on_a_red_inner_run(monkeypatch, ca
     rows = check_skips.collect_skips()
     assert rows == [(1, "tests/test_x.py:1", "a reason")]
     assert "warning" in capsys.readouterr().err
+
+
+def test_summary_counts_ignore_numbers_inside_a_skip_reason(monkeypatch):
+    """A reason containing "5 skipped" must not impersonate pytest's summary line."""
+    _fake_run(
+        monkeypatch,
+        "SKIPPED [1] tests/test_x.py:1: flaky after 5 skipped runs\n"
+        "1 passed, 1 skipped in 1s\n",
+    )
+    rows = check_skips.collect_skips()
+    assert rows == [(1, "tests/test_x.py:1", "flaky after 5 skipped runs")]
+
+
+def test_summary_line_ignores_a_plugin_writing_after_the_summary():
+    stdout = (
+        "SKIPPED [1] tests/test_x.py:1: a reason\n"
+        "1 passed, 1 skipped in 1s\n"
+        "TOTAL coverage 87%\n"
+    )
+    assert check_skips._summary_line(stdout) == "1 passed, 1 skipped in 1s"
+
+
+def test_summary_line_ignores_a_post_summary_line_with_a_duration():
+    stdout = (
+        "SKIPPED [1] tests/test_x.py:1: a reason\n"
+        "1 passed, 1 skipped in 1s\n"
+        "plugin in 5.2s\n"
+    )
+    assert check_skips._summary_line(stdout) == "1 passed, 1 skipped in 1s"
+
+
+def test_collect_skips_still_cross_checks_after_a_plugin_writes(monkeypatch):
+    _fake_run(
+        monkeypatch,
+        "SKIPPED [1] tests/test_x.py:1: a reason\n"
+        "1 passed, 5 skipped in 1s\n"
+        "TOTAL coverage 87%\n",
+    )
+    with pytest.raises(check_skips.Unmeasurable, match="summary reports 5"):
+        check_skips.collect_skips()
+
+
+def test_summary_line_matches_a_long_run():
+    # pytest 9.2 emits "<n>s (<h:mm:ss>)" past a minute; accept a clock-only form too
+    # so a future format change cannot disable the cross-check.
+    for stdout in (
+        "72 passed, 76 skipped in 75.32s (0:01:15)",
+        "72 passed, 76 skipped in 1:15.32",
+    ):
+        assert check_skips._summary_line(stdout) == stdout
+
+
+def test_collect_skips_rejects_a_red_run_with_no_skips(monkeypatch):
+    _fake_run(monkeypatch, "1 failed in 1s\n", returncode=1)
+    with pytest.raises(check_skips.Unmeasurable, match="reported no skips"):
+        check_skips.collect_skips()
+
+
+def test_main_validates_the_allowlist_before_running_the_suite(monkeypatch):
+    order: list[str] = []
+
+    def load():
+        order.append("allowlist")
+        return []
+
+    def collect():
+        order.append("suite")
+        return []
+
+    monkeypatch.setattr(check_skips, "load_allowlist", load)
+    monkeypatch.setattr(check_skips, "collect_skips", collect)
+    assert check_skips.main() == check_skips.EXIT_CLEAN
+    assert order == ["allowlist", "suite"]
 
 
 def test_skip_line_parses_a_path_with_spaces():

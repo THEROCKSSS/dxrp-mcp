@@ -20,6 +20,10 @@ switched off within a week. The consequence is that a **new** skip reusing an **
 reason** passes the gate. Everything else — a new reason, a missing decision, a stale date, a
 suite that could not run at all — fails.
 
+It also does not see `pytest.mark.xfail`: an expected failure is reported as `XFAIL`, not
+`SKIPPED`, so marking a test xfail bypasses this gate. Treat that as a behaviour change the PR has
+to justify, the same as adding a skip.
+
 ## What is skipped, and why
 
 Two reasons, sharing one underlying decision.
@@ -91,12 +95,15 @@ does not need a second edit to stay green.
 `main` requires the `ci / test (pull_request)` status before a pull request can merge, and that
 requirement applies to admins too.
 
+`.github/workflows/ci.yml` runs the same `tools/check_skips.py` step, so a GitHub pull request is
+gated the same way as a Forgejo one.
+
 ## The gate's exit codes
 
 | Code | Meaning |
 | --- | --- |
 | 0 | every skip is a recorded, current decision |
-| 1 | a skip reason has no entry, or an entry is past its `review_after` |
+| 1 | a skip reason has no entry, an entry is past its `review_after`, or the allowlist is missing/malformed |
 | 2 | the run could not be judged — the suite did not run, the parser disagreed with pytest, or the run timed out |
 
 Code 2 is separate on purpose. A suite that fails to collect produces no `SKIPPED` lines, and a tool
@@ -108,11 +115,11 @@ warning here — the suite's own CI step is the authority on failures, and dupli
 would let the two reports disagree. A **red suite that produced nothing measurable** is exit 2,
 because there is genuinely nothing to judge.
 
-Two things the gate does defensively, both because they would otherwise disable it silently:
+Four things the gate does defensively, each because it would otherwise disable the gate silently:
 
 - It runs pytest with `DXRP_LIVE`, `PYTEST_ADDOPTS` and `PYTEST_PLUGINS` **removed** from the
   environment. Exporting `DXRP_LIVE=1` is what the section above tells you to do; if that leaked in,
-  the 76 skipped tests would execute against production and the gate would see zero skips. The other
+  the skipped tests would execute against production and the gate would see zero skips. The other
   two can turn the run into a collection-only pass, which also produces no skips.
 - It cross-checks what it parsed against pytest's own `N skipped` summary. A parser that silently
   stops matching is a gate that silently stops working.
