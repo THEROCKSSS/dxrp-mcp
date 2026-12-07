@@ -198,7 +198,8 @@ def _fake_run(monkeypatch, stdout, returncode=0):
 
     def fake(*args, **kwargs):
         seen.update(kwargs)
-        return SimpleNamespace(stdout=stdout, returncode=returncode)
+        seen["_args"] = args
+        return SimpleNamespace(stdout=stdout, stderr="", returncode=returncode)
 
     monkeypatch.setattr(check_skips.subprocess, "run", fake)
     return seen
@@ -217,6 +218,7 @@ def test_collect_skips_forces_the_live_switch_off(monkeypatch):
     assert "PYTEST_ADDOPTS" not in seen["env"]
     assert "PYTEST_PLUGINS" not in seen["env"]
     assert seen["encoding"] == "utf-8"
+    assert "--color=no" in seen["_args"][0]
 
 
 def test_collect_skips_raises_when_skipped_lines_do_not_parse(monkeypatch):
@@ -278,6 +280,39 @@ def test_collect_skips_still_cross_checks_after_a_plugin_writes(monkeypatch):
     )
     with pytest.raises(check_skips.Unmeasurable, match="summary reports 5"):
         check_skips.collect_skips()
+
+
+def test_summary_line_matches_a_long_run():
+    # pytest 9.2 emits "<n>s (<h:mm:ss>)" past a minute; accept a clock-only form too
+    # so a future format change cannot disable the cross-check.
+    for stdout in (
+        "72 passed, 76 skipped in 75.32s (0:01:15)",
+        "72 passed, 76 skipped in 1:15.32",
+    ):
+        assert check_skips._summary_line(stdout) == stdout
+
+
+def test_collect_skips_rejects_a_red_run_with_no_skips(monkeypatch):
+    _fake_run(monkeypatch, "1 failed in 1s\n", returncode=1)
+    with pytest.raises(check_skips.Unmeasurable, match="reported no skips"):
+        check_skips.collect_skips()
+
+
+def test_main_validates_the_allowlist_before_running_the_suite(monkeypatch):
+    order: list[str] = []
+
+    def load():
+        order.append("allowlist")
+        return []
+
+    def collect():
+        order.append("suite")
+        return []
+
+    monkeypatch.setattr(check_skips, "load_allowlist", load)
+    monkeypatch.setattr(check_skips, "collect_skips", collect)
+    assert check_skips.main() == check_skips.EXIT_CLEAN
+    assert order == ["allowlist", "suite"]
 
 
 def test_skip_line_parses_a_path_with_spaces():

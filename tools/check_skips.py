@@ -53,7 +53,7 @@ ALLOWLIST = ROOT / "tests" / "skip_allowlist.json"
 SKIP_LINE = re.compile(r"^SKIPPED \[(\d+)\] (?P<where>.+?:\d+):\s+(?P<reason>.*)$")
 SUMMARY_SKIPPED = re.compile(r"(\d+) skipped")
 SUMMARY_RAN = re.compile(r"(\d+) (?:passed|failed|error)")
-SUMMARY_SHAPE = re.compile(r"\bin \d+(?:\.\d+)?s\b")
+SUMMARY_SHAPE = re.compile(r"\bin (?:\d+(?:\.\d+)?s|\d+:\d{2}(?::\d{2})?)")
 
 EXIT_CLEAN = 0
 EXIT_UNDECIDED = 1
@@ -117,6 +117,7 @@ def collect_skips() -> list[tuple[int, str, str]]:
                 "--tb=no",
                 "-p",
                 "no:cacheprovider",
+                "--color=no",
             ],
             cwd=ROOT,
             check=False,
@@ -256,12 +257,8 @@ def main() -> int:
     table_only = "--table" in sys.argv
     today = dt.date.today()
 
-    try:
-        rows = collect_skips()
-    except Unmeasurable as exc:
-        print(f"CANNOT DECIDE: {exc}", file=sys.stderr)
-        return EXIT_UNMEASURABLE
-
+    # Validate the allowlist first: a malformed file should fail in milliseconds,
+    # not after a full suite run.
     try:
         entries = load_allowlist()
     except SystemExit as exc:
@@ -270,6 +267,12 @@ def main() -> int:
         # `--table` is a reporting mode: say the allowlist is broken, keep printing.
         print(f"note: allowlist problem (ignored in --table mode): {exc}", file=sys.stderr)
         entries = []
+
+    try:
+        rows = collect_skips()
+    except Unmeasurable as exc:
+        print(f"CANNOT DECIDE: {exc}", file=sys.stderr)
+        return EXIT_UNMEASURABLE
 
     if not rows:
         print("no skips reported — nothing to decide")
