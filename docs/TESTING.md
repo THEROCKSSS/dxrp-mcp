@@ -21,8 +21,9 @@ reason** passes the gate. Everything else — a new reason, a missing decision, 
 suite that could not run at all — fails.
 
 An expected failure (`pytest.mark.xfail`) is reported in the JUnit report as a skipped test with
-`type="pytest.xfail"`, so its reason is gated like any other skip. An unexpected pass (`XPASS`) is
-reported as a pass, not a skip.
+`type="pytest.xfail"`, so its reason is gated like any other skip. An xfail with no reason has an empty
+message, which the gate treats as unmeasurable (exit 2) — give it a reason. An unexpected pass
+(`XPASS`) is reported as a pass, not a skip.
 
 ## What is skipped, and why
 
@@ -134,7 +135,9 @@ Four things the gate does defensively, each because it would otherwise disable t
   **failure** (exit 2), not a clean run.
 - The self-run has a 30-minute timeout; a hung suite reports `CANNOT DECIDE` instead of hanging CI.
 
-In CI the gate reads the report the `pytest` step already wrote, so the suite runs once.
+In CI the gate reads the report the `pytest` step already wrote, so the suite runs once. `--junitxml`
+trusts the report it is given: pass it a report from a run with the live switches off, or a live run
+that executed every test would pass trivially.
 
 ## Adding a test
 
