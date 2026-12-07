@@ -243,6 +243,17 @@ def test_collect_skips_returns_rows_and_warns_on_a_red_inner_run(monkeypatch, ca
     assert "warning" in capsys.readouterr().err
 
 
+def test_summary_counts_ignore_numbers_inside_a_skip_reason(monkeypatch):
+    """A reason containing "5 skipped" must not impersonate pytest's summary line."""
+    _fake_run(
+        monkeypatch,
+        "SKIPPED [1] tests/test_x.py:1: flaky after 5 skipped runs\n"
+        "1 passed, 1 skipped in 1s\n",
+    )
+    rows = check_skips.collect_skips()
+    assert rows == [(1, "tests/test_x.py:1", "flaky after 5 skipped runs")]
+
+
 def test_skip_line_parses_a_path_with_spaces():
     line = "SKIPPED [2] C:\\Users\\John Doe\\repo\\tests\\test_x.py:12: some reason"
     match = check_skips.SKIP_LINE.match(line)

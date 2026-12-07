@@ -30,8 +30,9 @@ Usage:
     python tools/check_skips.py            # gate mode: exit 1 on undecided or overdue
     python tools/check_skips.py --table    # print what is skipped; never fail on content
 
-Exit codes: 0 clean, 1 undecided or overdue, 2 the run could not be judged (the suite
-did not run, the parser disagreed with pytest's own count, or it timed out).
+Exit codes: 0 clean, 1 undecided, overdue or an invalid allowlist, 2 the run could
+not be judged (the suite did not run, the parser disagreed with pytest's own count,
+or it timed out).
 """
 
 from __future__ import annotations
@@ -62,6 +63,19 @@ SUITE_TIMEOUT = 1800
 
 class Unmeasurable(Exception):
     """The suite did not produce a result this tool can judge."""
+
+
+def _summary_line(stdout: str) -> str:
+    """The last non-empty line, where pytest prints its run summary.
+
+    Scoping the count regexes to this line matters: a skip reason or test id can
+    contain something like "5 skipped", and a whole-stdout search would read that
+    as the summary — failing a good run, or hiding a real parse mismatch.
+    """
+    for line in reversed(stdout.splitlines()):
+        if line.strip():
+            return line.strip()
+    return ""
 
 
 def _display(path: Path) -> str:
@@ -121,7 +135,8 @@ def collect_skips() -> list[tuple[int, str, str]]:
                 (int(match.group(1)), match.group("where"), match.group("reason").strip())
             )
 
-    reported = SUMMARY_SKIPPED.search(proc.stdout)
+    summary = _summary_line(proc.stdout)
+    reported = SUMMARY_SKIPPED.search(summary)
     reported_n = int(reported.group(1)) if reported else None
     parsed_n = sum(count for count, _, _ in rows)
 
@@ -137,7 +152,7 @@ def collect_skips() -> list[tuple[int, str, str]]:
                 f"the summary reports {reported_n} skipped but none parsed — the parser and "
                 "pytest disagree, so this gate cannot be trusted until that is fixed."
             )
-        if not SUMMARY_RAN.search(proc.stdout):
+        if not SUMMARY_RAN.search(summary):
             raise Unmeasurable(
                 "the output carries no run summary, so the suite did not run — a collected-"
                 "only or deselected run must not read as a clean pass."
