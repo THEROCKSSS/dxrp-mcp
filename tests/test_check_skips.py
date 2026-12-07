@@ -375,6 +375,16 @@ def test_main_returns_zero_when_the_decision_is_current(monkeypatch):
     assert check_skips.main([]) == check_skips.EXIT_CLEAN
 
 
+def test_gate_warns_when_no_skips_leave_an_entry_unused(monkeypatch, capsys):
+    _stub(
+        monkeypatch,
+        [],
+        [{"reason": "orphaned decision", "decision": "d", "review_after": "2999-01-01"}],
+    )
+    assert check_skips.main([]) == check_skips.EXIT_CLEAN
+    assert "no skip in this run" in capsys.readouterr().err
+
+
 def test_gate_warns_on_count_drift_but_does_not_fail(monkeypatch, capsys):
     _stub(
         monkeypatch,

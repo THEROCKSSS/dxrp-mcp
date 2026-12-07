@@ -30,6 +30,9 @@ def live_skip(reason: str):
     Stacking the marker here means `pytest -m live` selects exactly these tests and
     nobody has to remember to add it beside the skipif.
     """
+    # Evaluated at import (decoration) time, like the previous skipif: no fixture can
+    # change it later. Use `pytest.mark.skipif("...")` if call-time evaluation ever
+    # becomes necessary.
     skipif = pytest.mark.skipif(not live_enabled(), reason=reason)
 
     def apply(func):

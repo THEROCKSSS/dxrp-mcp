@@ -296,6 +296,8 @@ def is_overdue(entry: dict, today: dt.date) -> bool:
 
 def _unused(entries: list[dict], rows: list[tuple[int, str, str]]) -> list[dict]:
     """Entries that are not the deciding entry for any observed reason."""
+    # Identity is deliberate: entry_for() returns an object from `entries`, so this
+    # asks "was this entry the deciding one?", not "does its text appear somewhere?".
     return [
         entry
         for entry in entries
@@ -358,6 +360,17 @@ def main(argv: list[str] | None = None) -> int:
         print("no skips reported — nothing to decide")
         if table_only:
             _print_unused(entries, rows, today)
+        else:
+            unused = _unused(entries, rows)
+            if unused:
+                noun = "entry" if len(unused) == 1 else "entries"
+                verb = "matches" if len(unused) == 1 else "match"
+                print(
+                    f"warning: {len(unused)} allowlist {noun} {verb} no skip in this run; "
+                    "run --table to list them. A green run with no skips must not hide a "
+                    "decision that no longer has a test.",
+                    file=sys.stderr,
+                )
         return EXIT_CLEAN
 
     grouped: dict[str, list[tuple[int, str]]] = {}
