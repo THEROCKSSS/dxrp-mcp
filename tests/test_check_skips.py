@@ -1,7 +1,7 @@
 """Unit tests for tools/check_skips.py.
 
 The tool itself was proved by hand when it was written; these keep that proof. They
-cover the parsing, the strict-by-default matching, the allowlist contract and the
+cover the JUnit parsing, the strict-by-default matching, the allowlist contract and the
 overdue rule — the four places a future edit is most likely to loosen a gate that
 nobody notices got looser.
 """
@@ -13,6 +13,7 @@ import importlib.util
 import json
 from pathlib import Path
 from types import SimpleNamespace
+from xml.sax.saxutils import escape, quoteattr
 
 import _live
 import pytest
@@ -24,24 +25,37 @@ check_skips = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(check_skips)
 
 
-def test_skip_line_parses_the_real_pytest_format():
-    line = "SKIPPED [74] tests/test_contract.py:167: set DXRP_LIVE=1 and DXRP_API_KEY/DXRP_TENANT"
-    match = check_skips.SKIP_LINE.match(line)
-    assert match, line
-    assert match.group(1) == "74"
-    assert match.group("where") == "tests/test_contract.py:167"
-    assert match.group("reason") == "set DXRP_LIVE=1 and DXRP_API_KEY/DXRP_TENANT"
-
-
-def test_skip_line_handles_backslash_paths():
-    line = "SKIPPED [1] tests\\test_mcp_server.py:203: set DXRP_LIVE=1"
-    match = check_skips.SKIP_LINE.match(line)
-    assert match
-    assert match.group("where") == "tests\\test_mcp_server.py:203"
-
-
-def test_skip_line_ignores_unrelated_output():
-    assert check_skips.SKIP_LINE.match("45 passed, 76 skipped in 9.73s") is None
+def _report(
+    path: Path,
+    skipped: list[tuple[str, str]] | None = None,
+    *,
+    tests: int | None = None,
+    skipped_attr: int | None = None,
+    failures: int = 0,
+    errors: int = 0,
+    extra_cases: int = 0,
+) -> Path:
+    """Write a pytest-shaped JUnit report and return its path."""
+    skipped = skipped or []
+    total = len(skipped) + extra_cases if tests is None else tests
+    reported = len(skipped) if skipped_attr is None else skipped_attr
+    cases = []
+    for where, reason in skipped:
+        cases.append(
+            '<testcase classname="tests.test_x" name="test_case">'
+            f'<skipped type="pytest.skip" message={quoteattr(reason)}>'
+            f"{escape(where)}: {escape(reason)}</skipped></testcase>"
+        )
+    for index in range(extra_cases):
+        cases.append(f'<testcase classname="tests.test_x" name="test_pass_{index}" />')
+    xml = (
+        '<?xml version="1.0" encoding="utf-8"?>'
+        '<testsuites><testsuite name="pytest tests" '
+        f'tests="{total}" skipped="{reported}" failures="{failures}" errors="{errors}" '
+        'time="1.0">' + "".join(cases) + "</testsuite></testsuites>"
+    )
+    path.write_text(xml, encoding="utf-8")
+    return path
 
 
 def test_match_is_exact_by_default():
@@ -136,49 +150,6 @@ def test_duplicate_reasons_are_rejected(tmp_path, monkeypatch):
         check_skips.load_allowlist()
 
 
-# ---------------------------------------------------------------- exit codes
-
-
-def _stub(monkeypatch, rows, entries):
-    monkeypatch.setattr(check_skips, "collect_skips", lambda: rows)
-    monkeypatch.setattr(check_skips, "load_allowlist", lambda: entries)
-
-
-def test_main_returns_zero_when_the_decision_is_current(monkeypatch):
-    _stub(
-        monkeypatch,
-        [(1, "tests/test_x.py:1", "a decided reason")],
-        [{"reason": "a decided reason", "decision": "d", "review_after": "2999-01-01"}],
-    )
-    assert check_skips.main() == check_skips.EXIT_CLEAN
-
-
-def test_main_returns_one_for_an_undecided_reason(monkeypatch):
-    _stub(
-        monkeypatch,
-        [(1, "tests/test_x.py:1", "nobody decided this")],
-        [{"reason": "a decided reason", "decision": "d", "review_after": "2999-01-01"}],
-    )
-    assert check_skips.main() == check_skips.EXIT_UNDECIDED
-
-
-def test_main_returns_one_when_a_decision_is_overdue(monkeypatch):
-    _stub(
-        monkeypatch,
-        [(1, "tests/test_x.py:1", "a stale reason")],
-        [{"reason": "a stale reason", "decision": "d", "review_after": "2020-01-01"}],
-    )
-    assert check_skips.main() == check_skips.EXIT_UNDECIDED
-
-
-def test_main_returns_two_when_the_suite_cannot_be_measured(monkeypatch):
-    def boom():
-        raise check_skips.Unmeasurable("pytest would not start")
-
-    monkeypatch.setattr(check_skips, "collect_skips", boom)
-    assert check_skips.main() == check_skips.EXIT_UNMEASURABLE
-
-
 def test_clean_env_scrubs_the_live_switch(monkeypatch):
     monkeypatch.setenv("DXRP_LIVE", "1")
     monkeypatch.setenv("DXRP_API_KEY", "placeholder")
@@ -188,156 +159,11 @@ def test_clean_env_scrubs_the_live_switch(monkeypatch):
     assert env.get("DXRP_API_KEY") == "placeholder"
 
 
-# ---------------------------------------------------------------- drift guards
-
-
 def test_live_reason_constants_are_in_the_allowlist():
     """The reason strings live in tests/_live.py; the allowlist must agree byte for byte."""
     entries = {entry["reason"] for entry in check_skips.load_allowlist()}
     assert _live.LIVE_REASON in entries
     assert _live.LIVE_CALL_REASON in entries
-
-
-# ---------------------------------------------------------------- collect_skips
-
-
-def _fake_run(monkeypatch, stdout, returncode=0):
-    seen: dict = {}
-
-    def fake(*args, **kwargs):
-        seen.update(kwargs)
-        seen["_args"] = args
-        return SimpleNamespace(stdout=stdout, stderr="", returncode=returncode)
-
-    monkeypatch.setattr(check_skips.subprocess, "run", fake)
-    return seen
-
-
-def test_collect_skips_forces_the_live_switch_off(monkeypatch):
-    """Pins the call site, not just _clean_env — deleting env= must fail here."""
-    monkeypatch.setenv("DXRP_LIVE", "1")
-    monkeypatch.setenv("PYTEST_ADDOPTS", "--co")
-    monkeypatch.setenv("PYTEST_PLUGINS", "something")
-    seen = _fake_run(monkeypatch, "62 passed, 0 skipped in 9.5s\n")
-
-    check_skips.collect_skips()
-
-    assert "DXRP_LIVE" not in seen["env"]
-    assert "PYTEST_ADDOPTS" not in seen["env"]
-    assert "PYTEST_PLUGINS" not in seen["env"]
-    assert seen["encoding"] == "utf-8"
-    assert "--color=no" in seen["_args"][0]
-
-
-def test_collect_skips_raises_when_skipped_lines_do_not_parse(monkeypatch):
-    _fake_run(monkeypatch, "SKIPPED [1] a-shape-this-parser-cannot-read\n76 skipped in 9s\n")
-    with pytest.raises(check_skips.Unmeasurable, match="none of them parsed"):
-        check_skips.collect_skips()
-
-
-def test_collect_skips_rejects_a_summary_that_disagrees(monkeypatch):
-    _fake_run(monkeypatch, "SKIPPED [1] tests/test_x.py:1: a reason\n1 passed, 5 skipped in 1s\n")
-    with pytest.raises(check_skips.Unmeasurable, match="summary reports 5"):
-        check_skips.collect_skips()
-
-
-def test_collect_skips_rejects_output_with_no_run_summary(monkeypatch):
-    # What `--co` prints: nothing ran, so nothing may be concluded.
-    _fake_run(monkeypatch, "76 tests collected in 0.20s\n")
-    with pytest.raises(check_skips.Unmeasurable, match="no run summary"):
-        check_skips.collect_skips()
-
-
-def test_collect_skips_returns_rows_and_warns_on_a_red_inner_run(monkeypatch, capsys):
-    _fake_run(
-        monkeypatch,
-        "SKIPPED [1] tests/test_x.py:1: a reason\n1 failed, 1 skipped in 1s\n",
-        returncode=1,
-    )
-    rows = check_skips.collect_skips()
-    assert rows == [(1, "tests/test_x.py:1", "a reason")]
-    assert "warning" in capsys.readouterr().err
-
-
-def test_summary_counts_ignore_numbers_inside_a_skip_reason(monkeypatch):
-    """A reason containing "5 skipped" must not impersonate pytest's summary line."""
-    _fake_run(
-        monkeypatch,
-        "SKIPPED [1] tests/test_x.py:1: flaky after 5 skipped runs\n"
-        "1 passed, 1 skipped in 1s\n",
-    )
-    rows = check_skips.collect_skips()
-    assert rows == [(1, "tests/test_x.py:1", "flaky after 5 skipped runs")]
-
-
-def test_summary_line_ignores_a_plugin_writing_after_the_summary():
-    stdout = (
-        "SKIPPED [1] tests/test_x.py:1: a reason\n"
-        "1 passed, 1 skipped in 1s\n"
-        "TOTAL coverage 87%\n"
-    )
-    assert check_skips._summary_line(stdout) == "1 passed, 1 skipped in 1s"
-
-
-def test_summary_line_ignores_a_post_summary_line_with_a_duration():
-    stdout = (
-        "SKIPPED [1] tests/test_x.py:1: a reason\n"
-        "1 passed, 1 skipped in 1s\n"
-        "plugin in 5.2s\n"
-    )
-    assert check_skips._summary_line(stdout) == "1 passed, 1 skipped in 1s"
-
-
-def test_collect_skips_still_cross_checks_after_a_plugin_writes(monkeypatch):
-    _fake_run(
-        monkeypatch,
-        "SKIPPED [1] tests/test_x.py:1: a reason\n"
-        "1 passed, 5 skipped in 1s\n"
-        "TOTAL coverage 87%\n",
-    )
-    with pytest.raises(check_skips.Unmeasurable, match="summary reports 5"):
-        check_skips.collect_skips()
-
-
-def test_summary_line_matches_a_long_run():
-    # pytest 9.2 emits "<n>s (<h:mm:ss>)" past a minute; accept a clock-only form too
-    # so a future format change cannot disable the cross-check.
-    for stdout in (
-        "72 passed, 76 skipped in 75.32s (0:01:15)",
-        "72 passed, 76 skipped in 1:15.32",
-    ):
-        assert check_skips._summary_line(stdout) == stdout
-
-
-def test_collect_skips_rejects_a_red_run_with_no_skips(monkeypatch):
-    _fake_run(monkeypatch, "1 failed in 1s\n", returncode=1)
-    with pytest.raises(check_skips.Unmeasurable, match="reported no skips"):
-        check_skips.collect_skips()
-
-
-def test_main_validates_the_allowlist_before_running_the_suite(monkeypatch):
-    order: list[str] = []
-
-    def load():
-        order.append("allowlist")
-        return []
-
-    def collect():
-        order.append("suite")
-        return []
-
-    monkeypatch.setattr(check_skips, "load_allowlist", load)
-    monkeypatch.setattr(check_skips, "collect_skips", collect)
-    assert check_skips.main() == check_skips.EXIT_CLEAN
-    assert order == ["allowlist", "suite"]
-
-
-def test_skip_line_parses_a_path_with_spaces():
-    line = "SKIPPED [2] C:\\Users\\John Doe\\repo\\tests\\test_x.py:12: some reason"
-    match = check_skips.SKIP_LINE.match(line)
-    assert match, line
-    assert match.group("where") == "C:\\Users\\John Doe\\repo\\tests\\test_x.py:12"
-    assert match.group("reason") == "some reason"
 
 
 def test_exact_match_beats_a_prefix_listed_first():
@@ -347,3 +173,221 @@ def test_exact_match_beats_a_prefix_listed_first():
     ]
     chosen = check_skips.entry_for("set DXRP_LIVE=1", entries)
     assert chosen is not None and chosen["decision"] == "precise"
+
+
+# ---------------------------------------------------------------- JUnit parsing
+
+
+def test_collect_skips_groups_skips_by_location_and_reason(tmp_path):
+    path = _report(
+        tmp_path / "junit.xml",
+        [
+            ("tests/a.py:1", "same"),
+            ("tests/a.py:1", "same"),
+            ("tests/b.py:2", "other"),
+        ],
+    )
+    rows = check_skips.collect_skips(path)
+    assert sorted(rows) == [
+        (1, "tests/b.py:2", "other"),
+        (2, "tests/a.py:1", "same"),
+    ]
+
+
+def test_collect_skips_accepts_an_existing_report_without_running_pytest(tmp_path, monkeypatch):
+    path = _report(tmp_path / "junit.xml", [("tests/a.py:1", "a reason")])
+
+    def boom(*args, **kwargs):
+        raise AssertionError("pytest must not run when --junitxml is supplied")
+
+    monkeypatch.setattr(check_skips.subprocess, "run", boom)
+    assert check_skips.collect_skips(path) == [(1, "tests/a.py:1", "a reason")]
+
+
+def test_collect_skips_runs_pytest_into_a_report_and_scrubs_the_env(monkeypatch, tmp_path):
+    """Pins the call site, not just _clean_env — deleting env= must fail here."""
+    monkeypatch.setenv("DXRP_LIVE", "1")
+    monkeypatch.setenv("PYTEST_ADDOPTS", "--co")
+    monkeypatch.setenv("PYTEST_PLUGINS", "something")
+    source = _report(tmp_path / "source.xml", [("tests/test_x.py:9", "a reason")])
+    xml = source.read_bytes()
+    seen: dict = {}
+
+    def fake(*args, **kwargs):
+        seen["args"] = args
+        seen.update(kwargs)
+        target = next(arg for arg in args[0] if arg.startswith("--junitxml="))
+        Path(target.split("=", 1)[1]).write_bytes(xml)
+        return SimpleNamespace(stdout="", stderr="", returncode=0)
+
+    monkeypatch.setattr(check_skips.subprocess, "run", fake)
+    rows = check_skips.collect_skips()
+
+    assert rows == [(1, "tests/test_x.py:9", "a reason")]
+    assert "DXRP_LIVE" not in seen["env"]
+    assert "PYTEST_ADDOPTS" not in seen["env"]
+    assert "PYTEST_PLUGINS" not in seen["env"]
+    assert seen["encoding"] == "utf-8"
+    assert "--color=no" in seen["args"][0]
+    assert any(arg.startswith("--junitxml=") for arg in seen["args"][0])
+
+
+def test_collect_skips_rejects_a_run_without_a_report(monkeypatch):
+    monkeypatch.setattr(
+        check_skips.subprocess,
+        "run",
+        lambda *args, **kwargs: SimpleNamespace(stdout="boom", stderr="", returncode=1),
+    )
+    with pytest.raises(check_skips.Unmeasurable, match="without writing a JUnit report"):
+        check_skips.collect_skips()
+
+
+def test_collect_skips_rejects_a_report_with_no_tests(tmp_path):
+    path = _report(tmp_path / "junit.xml", [], tests=0)
+    with pytest.raises(check_skips.Unmeasurable, match="contains no tests"):
+        check_skips.collect_skips(path)
+
+
+def test_collect_skips_rejects_a_report_whose_tests_and_cases_disagree(tmp_path):
+    path = _report(tmp_path / "junit.xml", [("tests/a.py:1", "a reason")], tests=2)
+    with pytest.raises(check_skips.Unmeasurable, match="lists 1 test case"):
+        check_skips.collect_skips(path)
+
+
+def test_collect_skips_rejects_a_skip_without_a_reason(tmp_path):
+    path = _report(tmp_path / "junit.xml", [("tests/a.py:1", "")])
+    with pytest.raises(check_skips.Unmeasurable, match="carries no reason"):
+        check_skips.collect_skips(path)
+
+
+def test_collect_skips_rejects_a_count_mismatch(tmp_path):
+    path = _report(tmp_path / "junit.xml", [("tests/a.py:1", "a reason")], skipped_attr=2)
+    with pytest.raises(check_skips.Unmeasurable, match="parsed 1 skip"):
+        check_skips.collect_skips(path)
+
+
+def test_collect_skips_rejects_a_red_report_with_no_skips(tmp_path):
+    path = _report(tmp_path / "junit.xml", [], tests=1, failures=1, extra_cases=1)
+    with pytest.raises(check_skips.Unmeasurable, match="records 1 failure"):
+        check_skips.collect_skips(path)
+
+
+def test_collect_skips_warns_on_a_red_report_with_skips(tmp_path, capsys):
+    path = _report(tmp_path / "junit.xml", [("tests/a.py:1", "a reason")], failures=1)
+    rows = check_skips.collect_skips(path)
+    assert rows == [(1, "tests/a.py:1", "a reason")]
+    assert "warning" in capsys.readouterr().err
+
+
+def test_collect_skips_rejects_unreadable_xml(tmp_path):
+    path = tmp_path / "junit.xml"
+    path.write_text("<not xml", encoding="utf-8")
+    with pytest.raises(check_skips.Unmeasurable, match="not a readable JUnit report"):
+        check_skips.collect_skips(path)
+
+
+def test_collect_skips_rejects_a_missing_report(tmp_path):
+    with pytest.raises(check_skips.Unmeasurable, match="not a readable JUnit report"):
+        check_skips.collect_skips(tmp_path / "missing.xml")
+
+
+def test_collect_skips_rejects_a_non_junit_root(tmp_path):
+    path = tmp_path / "junit.xml"
+    path.write_text("<root />", encoding="utf-8")
+    with pytest.raises(check_skips.Unmeasurable, match="no <testsuite>"):
+        check_skips.collect_skips(path)
+
+
+# ---------------------------------------------------------------- exit codes
+
+
+def _stub(monkeypatch, rows, entries):
+    monkeypatch.setattr(check_skips, "collect_skips", lambda junit_path=None: rows)
+    monkeypatch.setattr(check_skips, "load_allowlist", lambda: entries)
+
+
+def test_main_returns_zero_when_the_decision_is_current(monkeypatch):
+    _stub(
+        monkeypatch,
+        [(1, "tests/test_x.py:1", "a decided reason")],
+        [{"reason": "a decided reason", "decision": "d", "review_after": "2999-01-01"}],
+    )
+    assert check_skips.main([]) == check_skips.EXIT_CLEAN
+
+
+def test_main_returns_one_for_an_undecided_reason(monkeypatch):
+    _stub(
+        monkeypatch,
+        [(1, "tests/test_x.py:1", "nobody decided this")],
+        [{"reason": "a decided reason", "decision": "d", "review_after": "2999-01-01"}],
+    )
+    assert check_skips.main([]) == check_skips.EXIT_UNDECIDED
+
+
+def test_main_returns_one_when_a_decision_is_overdue(monkeypatch):
+    _stub(
+        monkeypatch,
+        [(1, "tests/test_x.py:1", "a stale reason")],
+        [{"reason": "a stale reason", "decision": "d", "review_after": "2020-01-01"}],
+    )
+    assert check_skips.main([]) == check_skips.EXIT_UNDECIDED
+
+
+def test_main_returns_two_when_the_suite_cannot_be_measured(monkeypatch):
+    def boom(junit_path=None):
+        raise check_skips.Unmeasurable("pytest would not start")
+
+    monkeypatch.setattr(check_skips, "collect_skips", boom)
+    assert check_skips.main([]) == check_skips.EXIT_UNMEASURABLE
+
+
+def test_main_validates_the_allowlist_before_running_the_suite(monkeypatch):
+    order: list[str] = []
+
+    def load():
+        order.append("allowlist")
+        return []
+
+    def collect(junit_path=None):
+        order.append("suite")
+        return []
+
+    monkeypatch.setattr(check_skips, "load_allowlist", load)
+    monkeypatch.setattr(check_skips, "collect_skips", collect)
+    assert check_skips.main([]) == check_skips.EXIT_CLEAN
+    assert order == ["allowlist", "suite"]
+
+
+def test_table_reports_unused_allowlist_entries(monkeypatch, capsys):
+    _stub(
+        monkeypatch,
+        [(1, "tests/test_x.py:1", "used reason")],
+        [
+            {"reason": "used reason", "decision": "d", "review_after": "2999-01-01"},
+            {"reason": "unused reason", "decision": "d", "review_after": "2999-01-01"},
+        ],
+    )
+    assert check_skips.main(["--table"]) == check_skips.EXIT_CLEAN
+    out = capsys.readouterr().out
+    assert "[unused]" in out
+    assert "unused reason" in out
+
+
+def test_table_reports_unused_entries_even_when_there_are_no_skips(monkeypatch, capsys):
+    _stub(
+        monkeypatch,
+        [],
+        [{"reason": "unused reason", "decision": "d", "review_after": "2999-01-01"}],
+    )
+    assert check_skips.main(["--table"]) == check_skips.EXIT_CLEAN
+    assert "[unused]" in capsys.readouterr().out
+
+
+def test_table_never_fails_on_overdue(monkeypatch, capsys):
+    _stub(
+        monkeypatch,
+        [(1, "tests/test_x.py:1", "a stale reason")],
+        [{"reason": "a stale reason", "decision": "d", "review_after": "2020-01-01"}],
+    )
+    assert check_skips.main(["--table"]) == check_skips.EXIT_CLEAN
+    assert "OVERDUE" in capsys.readouterr().out
