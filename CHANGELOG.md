@@ -19,7 +19,8 @@ versioning.
 ### Changed
 
 - `CONTRIBUTING.md` and both pull-request templates now require a test alongside any
-  behaviour change, and a recorded decision for any new skip.
+  behaviour change, and a recorded decision for any new skip. The guide also documents
+  `pytest -m live`, the wheel smoke and the merge gate.
 - The `live` marker is registered in `pyproject.toml`, so `pytest -m live` and
   `pytest -m "not live"` work without an unknown-marker warning.
 - `tools/check_skips.py` reads pytest's JUnit XML: CI writes the report once in the

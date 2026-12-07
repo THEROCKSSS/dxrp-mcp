@@ -54,7 +54,16 @@ genuinely cannot be tested — a docs-only edit, a version bump, a comment fix �
 | Wheel | `uv build`, install it in a clean venv, run `dxrp-mcp --list-tools` | no |
 
 The wheel row installs into a clean venv rather than `uvx --from dist/*.whl` because the glob is
-expanded by the shell and is passed through literally by PowerShell.
+expanded by the shell and is passed through literally by PowerShell. The concrete sequence:
+
+```bash
+uv build
+uv venv /tmp/dxrp-wheel
+uv pip install --python /tmp/dxrp-wheel/bin/python dist/*.whl
+/tmp/dxrp-wheel/bin/dxrp-mcp --list-tools
+```
+
+On Windows, substitute `.venv\Scripts\python.exe` and `.venv\Scripts\dxrp-mcp.exe`.
 
 The offline suite is what CI runs on every pull request, and it must pass with **no** environment
 variables set. It covers the protocol handshakes (`initialize()` and `discover()`), the tool surface,
@@ -62,10 +71,10 @@ the generated client and the CLI. To run only the protocol handshakes:
 `uv run pytest tests/test_protocols.py`.
 
 Live tests call the real API. They skip unless **all three** of `DXRP_LIVE=1`, `DXRP_API_KEY` and
-`DXRP_TENANT` are set — with any one missing they skip with a recorded reason rather than failing.
-They stay out of the default run because they spend the key's shared budget of
-[10 requests per 10 seconds](docs/api/errors.md), so they run before a release rather than on every
-push.
+`DXRP_TENANT` are set — the condition is `live_enabled()` in `tests/_live.py`; with any one missing
+they skip with a recorded reason rather than failing. They stay out of the default run because they
+spend the key's shared budget of [10 requests per 10 seconds](docs/api/errors.md), so they run before
+a release rather than on every push.
 
 ### Skips are decisions
 
@@ -78,12 +87,12 @@ Never add a skip to silence a failure. Fix it, or record the decision.
 
 ### The merge gate
 
-The `main` gate is the `ci / test (pull_request)` status check, and it applies to admins too, so a red
-pull request cannot be merged by anyone including whoever wrote it.
+The `main` gate is the `ci / test (pull_request)` status check, with the rule set to apply to admins
+too (`apply_to_admins`), so a red pull request cannot be merged by anyone including whoever wrote it.
 
-That lives in the repository's **branch-protection settings, not in a file.** If the workflow job is
-renamed, the required context has to be updated there in the same change, or the gate silently stops
-matching anything.
+That lives in the repository's **branch-protection settings, not in a file.** The context string is
+host-specific — Forgejo reports `ci / test (pull_request)` for a PR head — and if the workflow job is
+renamed, it has to be updated there in the same change, or the gate silently stops matching anything.
 
 ## Style
 

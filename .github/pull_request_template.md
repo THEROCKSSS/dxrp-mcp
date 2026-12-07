@@ -7,7 +7,7 @@
 - [ ] `uv run pytest`
 - [ ] `uv run ruff check .`
 - [ ] Behaviour change ships a test — or the PR says why it cannot
-- [ ] New or changed skip has an entry in `tests/skip_allowlist.json` (`tools/check_skips.py` passes)
+- [ ] New or changed skip has an entry in `tests/skip_allowlist.json` (`uv run python tools/check_skips.py` passes)
 - [ ] `uv lock` when dependencies changed (`ci.yml` uses `uv sync --locked`)
 - [ ] generated `--check` commands (if generated files changed)
 - [ ] wheel smoke (if packaging changed)
