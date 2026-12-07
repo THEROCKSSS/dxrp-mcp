@@ -52,7 +52,7 @@ ALLOWLIST = ROOT / "tests" / "skip_allowlist.json"
 # contain spaces or backslashes without the reason swallowing part of it.
 SKIP_LINE = re.compile(r"^SKIPPED \[(\d+)\] (?P<where>.+?:\d+):\s+(?P<reason>.*)$")
 SUMMARY_SKIPPED = re.compile(r"(\d+) skipped")
-SUMMARY_RAN = re.compile(r"(\d+) (?:passed|failed|error)")
+SUMMARY_RAN = re.compile(r"(\d+) (?:passed|failed|errors?)")
 SUMMARY_SHAPE = re.compile(r"\bin (?:\d+(?:\.\d+)?s|\d+:\d{2}(?::\d{2})?)")
 
 EXIT_CLEAN = 0
@@ -255,7 +255,7 @@ def is_overdue(entry: dict, today: dt.date) -> bool:
 
 def main() -> int:
     table_only = "--table" in sys.argv
-    today = dt.date.today()
+    today = dt.datetime.now(dt.timezone.utc).date()
 
     # Validate the allowlist first: a malformed file should fail in milliseconds,
     # not after a full suite run.
