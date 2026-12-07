@@ -91,6 +91,8 @@ def test_the_committed_allowlist_is_valid():
         assert entry["reason"].strip()
         assert entry["decision"].strip()
         dt.date.fromisoformat(entry["review_after"])
+        if "expected" in entry:
+            assert isinstance(entry["expected"], int) and not isinstance(entry["expected"], bool)
 
 
 def test_missing_allowed_key_is_a_clean_error(tmp_path, monkeypatch):
@@ -146,6 +148,28 @@ def test_prefix_must_be_a_boolean(tmp_path, monkeypatch):
     )
     monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
     with pytest.raises(SystemExit, match="must be true or false"):
+        check_skips.load_allowlist()
+
+
+def test_expected_must_be_a_non_negative_integer(tmp_path, monkeypatch):
+    broken = tmp_path / "skip_allowlist.json"
+    broken.write_text(
+        json.dumps(
+            {
+                "allowed": [
+                    {
+                        "reason": "r",
+                        "decision": "d",
+                        "review_after": "2999-01-01",
+                        "expected": "2",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
+    with pytest.raises(SystemExit, match="non-negative integer"):
         check_skips.load_allowlist()
 
 
@@ -211,6 +235,12 @@ def test_collect_skips_groups_skips_by_location_and_reason(tmp_path):
         (1, "tests/b.py:2", "other"),
         (2, "tests/a.py:1", "same"),
     ]
+
+
+def test_location_parsing_stops_at_the_first_line_number(tmp_path):
+    """A reason containing ': 42: ' must not be mistaken for the location."""
+    path = _report(tmp_path / "junit.xml", [("tests/a.py:1", "flaky: 42: retries")])
+    assert check_skips.collect_skips(path) == [(1, "tests/a.py:1", "flaky: 42: retries")]
 
 
 def test_collect_skips_counts_an_expected_failure_as_a_skip(tmp_path):
@@ -345,6 +375,25 @@ def test_main_returns_zero_when_the_decision_is_current(monkeypatch):
     assert check_skips.main([]) == check_skips.EXIT_CLEAN
 
 
+def test_gate_warns_on_count_drift_but_does_not_fail(monkeypatch, capsys):
+    _stub(
+        monkeypatch,
+        [(1, "tests/test_x.py:1", "a reason")],
+        [
+            {
+                "reason": "a reason",
+                "decision": "d",
+                "review_after": "2999-01-01",
+                "expected": 2,
+            }
+        ],
+    )
+    assert check_skips.main([]) == check_skips.EXIT_CLEAN
+    captured = capsys.readouterr()
+    assert "1 observed, 2 recorded" in captured.out
+    assert "differ from the count" in captured.err
+
+
 def test_main_returns_one_for_an_undecided_reason(monkeypatch):
     _stub(
         monkeypatch,
@@ -416,6 +465,18 @@ def test_table_treats_a_shadowed_prefix_as_unused(monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "[unused]" in out
     assert any(line.strip() == "set DXRP" for line in out.splitlines())
+
+
+def test_table_marks_an_unused_entry_past_its_review_date(monkeypatch, capsys):
+    _stub(
+        monkeypatch,
+        [],
+        [{"reason": "unused stale", "decision": "d", "review_after": "2020-01-01"}],
+    )
+    assert check_skips.main(["--table"]) == check_skips.EXIT_CLEAN
+    out = capsys.readouterr().out
+    assert "unused stale" in out
+    assert "PAST DUE" in out
 
 
 def test_table_reports_unused_entries_even_when_there_are_no_skips(monkeypatch, capsys):

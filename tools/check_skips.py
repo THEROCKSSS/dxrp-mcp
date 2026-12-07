@@ -19,9 +19,10 @@ What is **not** enforced: the number of skipped tests. `spec/probes.json` legiti
 changes size when the contract is re-extracted, and a gate that breaks on that gets
 switched off within a week. The consequence is that the gate is scoped to reasons, not
 to individual tests — a new skip that reuses an approved reason passes. That limit is
-stated in `docs/TESTING.md` rather than papered over. An expected failure is reported in
-the JUnit report as `<skipped type="pytest.xfail">`, so its reason is gated like any other
-skip; an unexpected pass (`XPASS`) is a pass, not a skip.
+stated in `docs/TESTING.md` rather than papered over. An entry may record an `expected` count; a
+mismatch prints a warning and never fails, because the number moves with `probes.json`. An expected
+failure is reported in the JUnit report as `<skipped type="pytest.xfail">`, so its reason is gated
+like any other skip; an unexpected pass (`XPASS`) is a pass, not a skip.
 
 When the tool runs the suite itself, the inner run is isolated from the caller's shell:
 `DXRP_LIVE`, `PYTEST_ADDOPTS`, `PYTEST_PLUGINS` and `PYTHONPATH` are removed. Without that, an
@@ -59,7 +60,7 @@ ALLOWLIST = ROOT / "tests" / "skip_allowlist.json"
 
 # `<path>:<line>: <reason>` — the location ends at `:<line>`, so a Windows drive
 # letter or a colon inside the reason cannot swallow the location.
-JUNIT_LOCATION = re.compile(r"^(?P<where>.+):(?P<line>\d+):\s+(?P<reason>.*)$")
+JUNIT_LOCATION = re.compile(r"^(?P<where>.+?):(?P<line>\d+):\s+(?P<reason>.*)$")
 
 EXIT_CLEAN = 0
 EXIT_UNDECIDED = 1
@@ -239,6 +240,13 @@ def load_allowlist() -> list[dict]:
             raise SystemExit(
                 f"review_after is not an ISO date: {entry['review_after']!r} ({exc})"
             ) from exc
+        if "expected" in entry:
+            expected = entry["expected"]
+            if isinstance(expected, bool) or not isinstance(expected, int) or expected < 0:
+                raise SystemExit(
+                    f'"expected" must be a non-negative integer, not {expected!r}: '
+                    f"{entry['reason']}"
+                )
         # A truthy string would be the permissive branch again, which is the exact
         # footgun the exact-by-default change removed.
         if "prefix" in entry and not isinstance(entry["prefix"], bool):
@@ -286,19 +294,28 @@ def is_overdue(entry: dict, today: dt.date) -> bool:
     return dt.date.fromisoformat(entry["review_after"]) < today
 
 
-def _print_unused(entries: list[dict], rows: list[tuple[int, str, str]]) -> None:
-    """Report decisions that no current skip uses. Never fails; counts drift."""
-    unused = [
+def _unused(entries: list[dict], rows: list[tuple[int, str, str]]) -> list[dict]:
+    """Entries that are not the deciding entry for any observed reason."""
+    return [
         entry
         for entry in entries
         if not any(entry_for(reason, entries) is entry for _, _, reason in rows)
     ]
+
+
+def _print_unused(
+    entries: list[dict], rows: list[tuple[int, str, str]], today: dt.date
+) -> None:
+    """Report decisions that no current skip uses. Never fails; counts drift."""
+    unused = _unused(entries, rows)
     if not unused:
         return
     noun = "entry" if len(unused) == 1 else "entries"
-    print(f"\n  [unused]  {len(unused)} allowlist {noun} match no current skip:")
+    verb = "matches" if len(unused) == 1 else "match"
+    print(f"\n  [unused]  {len(unused)} allowlist {noun} {verb} no current skip:")
     for entry in unused:
-        print(f"            {entry['reason']}")
+        late = "  <-- PAST DUE" if is_overdue(entry, today) else ""
+        print(f"            {entry['reason']}{late}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -340,7 +357,7 @@ def main(argv: list[str] | None = None) -> int:
     if not rows:
         print("no skips reported — nothing to decide")
         if table_only:
-            _print_unused(entries, rows)
+            _print_unused(entries, rows, today)
         return EXIT_CLEAN
 
     grouped: dict[str, list[tuple[int, str]]] = {}
@@ -350,6 +367,7 @@ def main(argv: list[str] | None = None) -> int:
     total = sum(count for count, _, _ in rows)
     undecided: list[str] = []
     overdue: list[str] = []
+    drifted: list[tuple[str, int, int]] = []
 
     print(f"{total} skipped test(s) in {len(grouped)} distinct reason(s)\n")
     for reason, items in sorted(grouped.items(), key=lambda kv: -sum(n for n, _ in kv[1])):
@@ -371,9 +389,23 @@ def main(argv: list[str] | None = None) -> int:
             f"              review after: {entry['review_after']}"
             f"{'  <-- PAST DUE' if late else ''}"
         )
+        expected = entry.get("expected")
+        if expected is not None and count != expected:
+            drifted.append((reason, count, expected))
+            print(
+                f"              count: {count} observed, {expected} recorded "
+                "(reported, not asserted)"
+            )
+
+    if drifted:
+        print(
+            f"\nwarning: {len(drifted)} reason(s) differ from the count recorded in the "
+            "allowlist; counts are reported, never asserted.",
+            file=sys.stderr,
+        )
 
     if table_only:
-        _print_unused(entries, rows)
+        _print_unused(entries, rows, today)
         return EXIT_CLEAN
 
     failed = False
