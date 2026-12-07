@@ -116,7 +116,7 @@ Four things the gate does defensively, each because it would otherwise disable t
 
 - It runs pytest with `DXRP_LIVE`, `PYTEST_ADDOPTS` and `PYTEST_PLUGINS` **removed** from the
   environment. Exporting `DXRP_LIVE=1` is what the section above tells you to do; if that leaked in,
-  the 76 skipped tests would execute against production and the gate would see zero skips. The other
+  the skipped tests would execute against production and the gate would see zero skips. The other
   two can turn the run into a collection-only pass, which also produces no skips.
 - It cross-checks what it parsed against pytest's own `N skipped` summary. A parser that silently
   stops matching is a gate that silently stops working.

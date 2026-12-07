@@ -65,7 +65,12 @@ def test_overdue_compares_against_the_supplied_today():
 
 
 def test_the_committed_allowlist_is_valid():
-    entries = check_skips.load_allowlist()
+    try:
+        entries = check_skips.load_allowlist()
+    except SystemExit as exc:
+        # load_allowlist raises SystemExit; letting it escape would abort the whole
+        # session instead of reporting this as the single failing test.
+        pytest.fail(f"the committed allowlist is invalid: {exc}")
     assert entries, "the allowlist must decide something"
     for entry in entries:
         assert entry["reason"].strip()
@@ -211,6 +216,7 @@ def test_collect_skips_forces_the_live_switch_off(monkeypatch):
     assert "DXRP_LIVE" not in seen["env"]
     assert "PYTEST_ADDOPTS" not in seen["env"]
     assert "PYTEST_PLUGINS" not in seen["env"]
+    assert seen["encoding"] == "utf-8"
 
 
 def test_collect_skips_raises_when_skipped_lines_do_not_parse(monkeypatch):
@@ -252,6 +258,26 @@ def test_summary_counts_ignore_numbers_inside_a_skip_reason(monkeypatch):
     )
     rows = check_skips.collect_skips()
     assert rows == [(1, "tests/test_x.py:1", "flaky after 5 skipped runs")]
+
+
+def test_summary_line_ignores_a_plugin_writing_after_the_summary():
+    stdout = (
+        "SKIPPED [1] tests/test_x.py:1: a reason\n"
+        "1 passed, 1 skipped in 1s\n"
+        "TOTAL coverage 87%\n"
+    )
+    assert check_skips._summary_line(stdout) == "1 passed, 1 skipped in 1s"
+
+
+def test_collect_skips_still_cross_checks_after_a_plugin_writes(monkeypatch):
+    _fake_run(
+        monkeypatch,
+        "SKIPPED [1] tests/test_x.py:1: a reason\n"
+        "1 passed, 5 skipped in 1s\n"
+        "TOTAL coverage 87%\n",
+    )
+    with pytest.raises(check_skips.Unmeasurable, match="summary reports 5"):
+        check_skips.collect_skips()
 
 
 def test_skip_line_parses_a_path_with_spaces():

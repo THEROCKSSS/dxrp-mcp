@@ -53,6 +53,7 @@ ALLOWLIST = ROOT / "tests" / "skip_allowlist.json"
 SKIP_LINE = re.compile(r"^SKIPPED \[(\d+)\] (?P<where>.+?:\d+):\s+(?P<reason>.*)$")
 SUMMARY_SKIPPED = re.compile(r"(\d+) skipped")
 SUMMARY_RAN = re.compile(r"(\d+) (?:passed|failed|error)")
+SUMMARY_SHAPE = re.compile(r"\bin \d+(?:\.\d+)?s\b")
 
 EXIT_CLEAN = 0
 EXIT_UNDECIDED = 1
@@ -66,15 +67,18 @@ class Unmeasurable(Exception):
 
 
 def _summary_line(stdout: str) -> str:
-    """The last non-empty line, where pytest prints its run summary.
+    """The final run-summary line, where pytest prints its counts.
 
-    Scoping the count regexes to this line matters: a skip reason or test id can
+    Scoping the count regexes to one line matters: a skip reason or test id can
     contain something like "5 skipped", and a whole-stdout search would read that
-    as the summary — failing a good run, or hiding a real parse mismatch.
+    as the summary — failing a good run, or hiding a real parse mismatch. Scanning
+    backwards for the summary shape (rather than taking the last non-empty line)
+    keeps the scope when a plugin writes a coverage table after pytest's summary.
     """
     for line in reversed(stdout.splitlines()):
-        if line.strip():
-            return line.strip()
+        candidate = line.strip()
+        if candidate and SUMMARY_SHAPE.search(candidate):
+            return candidate
     return ""
 
 
@@ -118,6 +122,8 @@ def collect_skips() -> list[tuple[int, str, str]]:
             check=False,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             env=_clean_env(),
             timeout=SUITE_TIMEOUT,
         )
