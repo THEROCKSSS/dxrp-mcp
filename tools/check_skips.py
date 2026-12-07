@@ -89,11 +89,16 @@ def _parse_junit(path: Path) -> list[tuple[int, str, str]]:
     if not suites:
         raise Unmeasurable(f"{_display(path)} is not a pytest JUnit report: no <testsuite>")
 
-    tests = sum(int(suite.get("tests") or 0) for suite in suites)
-    skipped = sum(int(suite.get("skipped") or 0) for suite in suites)
-    failed = sum(
-        int(suite.get("failures") or 0) + int(suite.get("errors") or 0) for suite in suites
-    )
+    try:
+        tests = sum(int(suite.get("tests") or 0) for suite in suites)
+        skipped = sum(int(suite.get("skipped") or 0) for suite in suites)
+        failed = sum(
+            int(suite.get("failures") or 0) + int(suite.get("errors") or 0) for suite in suites
+        )
+    except (TypeError, ValueError) as exc:
+        raise Unmeasurable(
+            f"{_display(path)} has non-numeric test counts; the report cannot be judged."
+        ) from exc
     cases = list(root.iter("testcase"))
 
     if tests == 0 or not cases:

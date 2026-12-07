@@ -204,7 +204,10 @@ def test_clean_env_scrubs_the_live_switch(monkeypatch):
 
 def test_live_reason_constants_are_in_the_allowlist():
     """The reason strings live in tests/_live.py; the allowlist must agree byte for byte."""
-    entries = {entry["reason"] for entry in check_skips.load_allowlist()}
+    try:
+        entries = {entry["reason"] for entry in check_skips.load_allowlist()}
+    except SystemExit as exc:
+        pytest.fail(f"the committed allowlist is invalid: {exc}")
     assert _live.LIVE_REASON in entries
     assert _live.LIVE_CALL_REASON in entries
 
@@ -300,6 +303,17 @@ def test_collect_skips_rejects_a_run_without_a_report(monkeypatch):
     )
     with pytest.raises(check_skips.Unmeasurable, match="without writing a JUnit report"):
         check_skips.collect_skips()
+
+
+def test_collect_skips_rejects_non_numeric_counts(tmp_path):
+    path = tmp_path / "junit.xml"
+    path.write_text(
+        '<testsuites><testsuite tests="many" skipped="0" failures="0" errors="0" />'
+        "</testsuites>",
+        encoding="utf-8",
+    )
+    with pytest.raises(check_skips.Unmeasurable, match="non-numeric test counts"):
+        check_skips.collect_skips(path)
 
 
 def test_collect_skips_rejects_a_report_with_no_tests(tmp_path):
