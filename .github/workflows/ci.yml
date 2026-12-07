@@ -27,9 +27,9 @@ jobs:
       - name: Lint
         run: uv run ruff check .
       - name: Tests
-        run: uv run pytest
+        run: uv run pytest --junitxml=/tmp/dxrp-pytest.xml
       - name: Every skip is a decision
-        run: uv run python tools/check_skips.py
+        run: uv run python tools/check_skips.py --junitxml /tmp/dxrp-pytest.xml
       - name: Generated files are current
         run: |
           set -x

@@ -34,8 +34,8 @@ Two reasons, sharing one underlying decision.
 | 2 live MCP calls | `tests/test_mcp_server.py` | A real roster page and the `dxrp://openapi` resource, end to end |
 
 The exact counts move whenever `spec/probes.json` is regenerated.
-`python tools/check_skips.py --table` prints the current numbers beside their decisions — that
-output is the authority, not this table.
+`python tools/check_skips.py --table` prints the current numbers beside their decisions — and any
+allowlist entry that matches no current skip — so that output is the authority, not this table.
 
 They are not in the default run because they hit production and share the key's
 **10 requests / 10 seconds** budget. A CI job that ran them on every push would either rate-limit
@@ -76,8 +76,8 @@ credentials go in the Forgejo Actions secret store and nowhere else.
 2. install `uv` (pinned)
 3. `uv sync --locked`
 4. `ruff check .`
-5. `pytest` — the offline suite
-6. `tools/check_skips.py` — no undecided skip, no stale decision
+5. `pytest --junitxml=/tmp/dxrp-pytest.xml` — the offline suite, writing its report
+6. `tools/check_skips.py --junitxml /tmp/dxrp-pytest.xml` — reads that report; no second suite run
 7. `tools/gen_client.py --check`
 8. `tools/build_svgs.py --check`
 9. `tools/build_diagrams.py --check`
@@ -110,6 +110,9 @@ Code 2 is separate on purpose. A suite that fails to collect produces no `SKIPPE
 that read that as "no skips" would pass forever, so a run that cannot be measured is reported as
 such rather than as a pass.
 
+`--table` is a report, not a gate: it exits 0 unless the run cannot be measured (2), and it never
+fails on an undecided, overdue or unused entry.
+
 Note the asymmetry, because it is deliberate: a **red suite that still produced skips** is only a
 warning here — the suite's own CI step is the authority on failures, and duplicating that verdict
 would let the two reports disagree. A **red suite that produced nothing measurable** is exit 2,
@@ -117,15 +120,18 @@ because there is genuinely nothing to judge.
 
 Four things the gate does defensively, each because it would otherwise disable the gate silently:
 
-- It runs pytest with `DXRP_LIVE`, `PYTEST_ADDOPTS` and `PYTEST_PLUGINS` **removed** from the
-  environment. Exporting `DXRP_LIVE=1` is what the section above tells you to do; if that leaked in,
-  the skipped tests would execute against production and the gate would see zero skips. The other
-  two can turn the run into a collection-only pass, which also produces no skips.
-- It cross-checks what it parsed against pytest's own `N skipped` summary. A parser that silently
+- When it runs the suite itself (local use, or no `--junitxml`), it removes `DXRP_LIVE`,
+  `PYTEST_ADDOPTS` and `PYTEST_PLUGINS` from the environment. Exporting `DXRP_LIVE=1` is what the
+  section above tells you to do; if that leaked in, the skipped tests would execute against
+  production and the gate would see zero skips. The other two can turn the run into a collection-only
+  pass, which also produces no skips.
+- It cross-checks what it parsed against the report's own `skipped` count. A parser that silently
   stops matching is a gate that silently stops working.
-- If pytest prints `SKIPPED [` lines but the parser matches none of them, that is a **failure**
-  (exit 2), not a clean run.
-- The inner run has a 30-minute timeout; a hung suite reports `CANNOT DECIDE` instead of hanging CI.
+- A skipped test in the report with no reason, or a parsed count that disagrees with the report, is a
+  **failure** (exit 2), not a clean run.
+- The self-run has a 30-minute timeout; a hung suite reports `CANNOT DECIDE` instead of hanging CI.
+
+In CI the gate reads the report the `pytest` step already wrote, so the suite runs once.
 
 ## Adding a test
 

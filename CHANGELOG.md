@@ -20,6 +20,9 @@ versioning.
 
 - The `live` marker is registered in `pyproject.toml`, so `pytest -m live` and
   `pytest -m "not live"` work without an unknown-marker warning.
+- `tools/check_skips.py` reads pytest's JUnit XML: CI writes the report once in the
+  test step and the gate consumes it, so the suite runs once. `--table` also reports
+  allowlist entries that match no current skip.
 
 ## 1.0.1 - 2026-12-04
 
