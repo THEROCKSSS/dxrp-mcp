@@ -50,13 +50,16 @@ genuinely cannot be tested — a docs-only edit, a version bump, a comment fix �
 | Layer | Command | Needs a key |
 |---|---|---|
 | Offline | `uv run pytest` | no |
-| Protocol | `uv run pytest tests/test_protocols.py` | no |
 | Live | `uv run pytest -m live` | yes — see below |
 | Wheel | `uv build`, install it in a clean venv, run `dxrp-mcp --list-tools` | no |
 
+The wheel row installs into a clean venv rather than `uvx --from dist/*.whl` because the glob is
+expanded by the shell and is passed through literally by PowerShell.
+
 The offline suite is what CI runs on every pull request, and it must pass with **no** environment
 variables set. It covers the protocol handshakes (`initialize()` and `discover()`), the tool surface,
-the generated client and the CLI.
+the generated client and the CLI. To run only the protocol handshakes:
+`uv run pytest tests/test_protocols.py`.
 
 Live tests call the real API. They skip unless **all three** of `DXRP_LIVE=1`, `DXRP_API_KEY` and
 `DXRP_TENANT` are set — with any one missing they skip with a recorded reason rather than failing.
@@ -69,7 +72,7 @@ push.
 A skipped test must be recorded in `tests/skip_allowlist.json` with the reason, why it is allowed and
 a review date. `tools/check_skips.py` fails the build when a reason has no entry, and fails again when
 an entry passes its review date. The policy behind those entries — including the two live-API
-reasons — is written down in `docs/TESTING.md`.
+reasons — is written down in [`docs/TESTING.md`](docs/TESTING.md).
 
 Never add a skip to silence a failure. Fix it, or record the decision.
 
