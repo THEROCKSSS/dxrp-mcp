@@ -34,8 +34,10 @@ Two reasons, sharing one underlying decision.
 | 2 live MCP calls | `tests/test_mcp_server.py` | A real roster page and the `dxrp://openapi` resource, end to end |
 
 The exact counts move whenever `spec/probes.json` is regenerated.
-`python tools/check_skips.py --table` prints the current numbers beside their decisions — and any
-allowlist entry that matches no current skip — so that output is the authority, not this table.
+`python tools/check_skips.py --table` prints the current numbers beside their decisions, any
+allowlist entry that matches no current skip, and whether an unused entry is past its review date —
+so that output is the authority, not this table. An entry may also record an `expected` count; a
+mismatch prints a warning and never fails, because the number moves with `probes.json`.
 
 They are not in the default run because they hit production and share the key's
 **10 requests / 10 seconds** budget. A CI job that ran them on every push would either rate-limit
@@ -76,8 +78,8 @@ credentials go in the Forgejo Actions secret store and nowhere else.
 2. install `uv` (pinned)
 3. `uv sync --locked`
 4. `ruff check .`
-5. `pytest --junitxml=/tmp/dxrp-pytest.xml` — the offline suite, writing its report
-6. `tools/check_skips.py --junitxml /tmp/dxrp-pytest.xml` — reads that report; no second suite run
+5. `pytest --junitxml="${RUNNER_TEMP:-/tmp}/dxrp-pytest.xml"` — the offline suite, writing its report
+6. `tools/check_skips.py --junitxml "${RUNNER_TEMP:-/tmp}/dxrp-pytest.xml"` — reads that report; no second suite run
 7. `tools/gen_client.py --check`
 8. `tools/build_svgs.py --check`
 9. `tools/build_diagrams.py --check`

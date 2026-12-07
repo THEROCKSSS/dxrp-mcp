@@ -23,10 +23,12 @@ jobs:
         run: uv run ruff check .
 
       - name: Tests (offline)
-        run: uv run pytest --junitxml=/tmp/dxrp-pytest.xml
+        run: |
+          rm -f "${RUNNER_TEMP:-/tmp}/dxrp-pytest.xml"
+          uv run pytest --junitxml="${RUNNER_TEMP:-/tmp}/dxrp-pytest.xml"
 
       - name: Every skip is a decision
-        run: uv run python tools/check_skips.py --junitxml /tmp/dxrp-pytest.xml
+        run: uv run python tools/check_skips.py --junitxml "${RUNNER_TEMP:-/tmp}/dxrp-pytest.xml"
 
       - name: Generated client is current
         run: uv run python tools/gen_client.py --check
