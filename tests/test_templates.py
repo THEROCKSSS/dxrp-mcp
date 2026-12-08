@@ -52,7 +52,8 @@ def _checkboxes(path: Path) -> set[str]:
             lines.append(re.sub(r"^[-*]\s+", "- ", stripped))
     # A set would hide a duplicated rule; duplicates are a template bug.
     duplicates = sorted(line for line, count in Counter(lines).items() if count > 1)
-    assert not duplicates, f"duplicate checklist line(s) in {path}: {duplicates}"
+    if duplicates:
+        pytest.fail(f"duplicate checklist line(s) in {path}: {duplicates}")
     return set(lines)
 
 
