@@ -43,6 +43,11 @@ def _checkboxes(path: Path) -> set[str]:
     }
 
 
+def test_exclusion_sets_have_no_stale_entries():
+    assert FORGEJO_ONLY <= _checkboxes(FORGEJO)
+    assert GITHUB_ONLY <= _checkboxes(GITHUB)
+
+
 def test_pr_templates_share_the_same_rules():
     shared_forgejo = _checkboxes(FORGEJO) - FORGEJO_ONLY
     shared_github = _checkboxes(GITHUB) - GITHUB_ONLY

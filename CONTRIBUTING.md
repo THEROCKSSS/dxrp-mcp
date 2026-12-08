@@ -80,9 +80,10 @@ the generated client and the CLI. To run only the protocol handshakes:
 
 Live tests call the real API. They skip unless **all three** of `DXRP_LIVE=1`, `DXRP_API_KEY` and
 `DXRP_TENANT` are set (the exact condition lives in `tests/_live.py`); with any one missing they skip
-with a recorded reason rather than failing. They stay out of the default run because they spend the
-key's shared budget of [10 requests per 10 seconds](docs/api/errors.md), so they run before a release
-rather than on every push.
+with a recorded reason rather than failing. A green `pytest -m live` with fewer than all three set is
+not proof the live checks ran — every live test was skipped. They stay out of the default run because
+they spend the key's shared budget of [10 requests per 10 seconds](docs/api/errors.md), so they run
+before a release rather than on every push.
 
 ### Skips are decisions
 
