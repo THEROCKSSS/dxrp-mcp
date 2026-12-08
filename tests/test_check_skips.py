@@ -189,11 +189,13 @@ def test_duplicate_reasons_are_rejected(tmp_path, monkeypatch):
 def test_clean_env_scrubs_the_live_switch(monkeypatch):
     monkeypatch.setenv("DXRP_LIVE", "1")
     monkeypatch.setenv("DXRP_API_KEY", "placeholder")
+    monkeypatch.setenv("DXRP_TENANT", "placeholder")
     monkeypatch.setenv("PYTHONPATH", "/somewhere/else")
     env = check_skips._clean_env()
     # The gate must never run the live suite: it would hit production and report no skips.
     assert "DXRP_LIVE" not in env
-    assert env.get("DXRP_API_KEY") == "placeholder"
+    assert "DXRP_API_KEY" not in env
+    assert "DXRP_TENANT" not in env
     assert "PYTHONPATH" not in env
 
 
@@ -263,6 +265,8 @@ def test_collect_skips_accepts_an_existing_report_without_running_pytest(tmp_pat
 def test_collect_skips_runs_pytest_into_a_report_and_scrubs_the_env(monkeypatch, tmp_path):
     """Pins the call site, not just _clean_env — deleting env= must fail here."""
     monkeypatch.setenv("DXRP_LIVE", "1")
+    monkeypatch.setenv("DXRP_API_KEY", "placeholder")
+    monkeypatch.setenv("DXRP_TENANT", "placeholder")
     monkeypatch.setenv("PYTEST_ADDOPTS", "--co")
     monkeypatch.setenv("PYTEST_PLUGINS", "something")
     monkeypatch.setenv("PYTHONPATH", "/somewhere/else")
@@ -282,6 +286,8 @@ def test_collect_skips_runs_pytest_into_a_report_and_scrubs_the_env(monkeypatch,
 
     assert rows == [(1, "tests/test_x.py:9", "a reason")]
     assert "DXRP_LIVE" not in seen["env"]
+    assert "DXRP_API_KEY" not in seen["env"]
+    assert "DXRP_TENANT" not in seen["env"]
     assert "PYTEST_ADDOPTS" not in seen["env"]
     assert "PYTEST_PLUGINS" not in seen["env"]
     assert "PYTHONPATH" not in seen["env"]

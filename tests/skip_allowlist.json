@@ -3,13 +3,11 @@
   "allowed": [
     {
       "reason": "set DXRP_LIVE=1 and DXRP_API_KEY/DXRP_TENANT to run live checks",
-
       "decision": "Deliberate. These cases replay each recorded 200-probe against the live API to prove the contract has not drifted. They are skipped by default because they hit production and share a 10 req / 10 s key budget, so a default CI run would either rate-limit or hammer the network. Run them before a release with DXRP_LIVE=1 and real credentials; never in an unauthenticated CI job.",
       "review_after": "2027-03-01"
     },
     {
       "reason": "set DXRP_LIVE=1 and DXRP_API_KEY/DXRP_TENANT to run live calls",
-
       "decision": "Deliberate. The two live MCP calls (a real roster page and the dxrp://openapi resource) need credentials for the same reason as above. They are the end-to-end proof that the server works against the real API, so they run before a release rather than on every push.",
       "review_after": "2027-03-01"
     }

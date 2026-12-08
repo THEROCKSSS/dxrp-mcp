@@ -124,10 +124,11 @@ because there is genuinely nothing to judge.
 Four things the gate does defensively, each because it would otherwise disable the gate silently:
 
 - When it runs the suite itself (local use, or no `--junitxml`), it removes `DXRP_LIVE`,
-  `PYTEST_ADDOPTS`, `PYTEST_PLUGINS` and `PYTHONPATH` from the environment. Exporting `DXRP_LIVE=1`
-  is what the section above tells you to do; if that leaked in, the skipped tests would execute
-  against production and the gate would see zero skips. The other two can turn the run into a
-  collection-only pass, and a caller's `PYTHONPATH` can shadow the project's dependencies.
+  `DXRP_API_KEY`, `DXRP_TENANT`, `PYTEST_ADDOPTS`, `PYTEST_PLUGINS` and `PYTHONPATH` from the
+  environment. Exporting `DXRP_LIVE=1` is what the section above tells you to do; if that leaked in,
+  the skipped tests would execute against production and the gate would see zero skips. The other
+  three can turn the run into a collection-only pass, and a caller's `PYTHONPATH` can shadow the
+  project's dependencies.
 - It cross-checks what it parsed against the report's own `skipped` count. A parser that silently
   stops matching is a gate that silently stops working.
 - A skipped test in the report with no reason, or a parsed count that disagrees with the report, is a
@@ -135,8 +136,8 @@ Four things the gate does defensively, each because it would otherwise disable t
 - The self-run has a 30-minute timeout; a hung suite reports `CANNOT DECIDE` instead of hanging CI.
 
 In CI the gate reads the report the `pytest` step already wrote, so the suite runs once. `--junitxml`
-trusts the report it is given: pass it a report from a run with the live switches off, or a live run
-that executed every test would pass trivially.
+trusts the report it is given, but a live run that executed every test produces zero skips; with
+decisions in the allowlist that is exit 2, so the gate still fails closed.
 
 ## Adding a test
 

@@ -26,11 +26,12 @@ empty message, which the gate treats as unmeasurable (exit 2) — give it a reas
 (`XPASS`) is reported as a pass, not a skip.
 
 When the tool runs the suite itself, the inner run is isolated from the caller's shell:
-`DXRP_LIVE`, `PYTEST_ADDOPTS`, `PYTEST_PLUGINS` and `PYTHONPATH` are removed. Without that, an
-engineer who exported `DXRP_LIVE=1` (exactly as the docs instruct for the live checks) would make
-this gate execute the live suite against production and then find no skips to judge, and a caller's
-`PYTHONPATH` could shadow the project's own dependencies. In CI the caller passes `--junitxml` with
-the report the pytest step already wrote, so the suite runs once and no second run is needed.
+`DXRP_LIVE`, `DXRP_API_KEY`, `DXRP_TENANT`, `PYTEST_ADDOPTS`, `PYTEST_PLUGINS` and `PYTHONPATH` are
+removed. Without that, an engineer who exported `DXRP_LIVE=1` (exactly as the docs instruct for the
+live checks) would make this gate execute the live suite against production and then find no skips to
+judge, and a caller's `PYTHONPATH` could shadow the project's own dependencies. In CI the caller
+passes `--junitxml` with the report the pytest step already wrote, so the suite runs once and no
+second run is needed.
 
 Usage:
     python tools/check_skips.py                          # run the suite, then gate
@@ -108,6 +109,8 @@ def _parse_junit(path: Path) -> list[tuple[int, str, str]]:
             "the report contains no tests; a collected-only, deselected or empty run "
             "must not read as a clean pass."
         )
+    # This invariant assumes unmodified pytest JUnit output: a plugin that adds
+    # testcase elements without bumping the suite's `tests` counter trips it.
     if len(cases) != tests:
         raise Unmeasurable(
             f"the report lists {len(cases)} test case(s) but its testsuite says {tests} — "
@@ -168,7 +171,14 @@ def _clean_env() -> dict[str, str]:
     """Environment for the inner run, with every caller switch that changes what runs."""
 
     env = dict(os.environ)
-    for name in ("DXRP_LIVE", "PYTEST_ADDOPTS", "PYTEST_PLUGINS", "PYTHONPATH"):
+    for name in (
+        "DXRP_LIVE",
+        "DXRP_API_KEY",
+        "DXRP_TENANT",
+        "PYTEST_ADDOPTS",
+        "PYTEST_PLUGINS",
+        "PYTHONPATH",
+    ):
         env.pop(name, None)
     return env
 
@@ -392,7 +402,7 @@ def main(argv: list[str] | None = None) -> int:
     for reason, items in sorted(grouped.items(), key=lambda kv: -sum(n for n, _ in kv[1])):
         count = sum(n for n, _ in items)
         entry = entry_for(reason, entries)
-        where = ", ".join(sorted({w.split("/")[-1].split("\\")[-1] for _, w in items}))
+        where = ", ".join(sorted({w for _, w in items}))
         if entry is None:
             undecided.append(reason)
             print(f"  [UNDECIDED] {count:>3}  {reason}")
