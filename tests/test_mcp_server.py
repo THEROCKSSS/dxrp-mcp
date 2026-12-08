@@ -194,6 +194,12 @@ def test_list_tools_read_only_flag_honoured():
 
 # ---------------------------------------------------------------- live
 
+def test_live_calls_exist():
+    """The live-call allowlist reason must keep its two tests."""
+    assert callable(globals().get("test_live_players_call"))
+    assert callable(globals().get("test_live_openapi_resource"))
+
+
 @live_skip(LIVE_CALL_REASON)
 def test_live_players_call():
     mcp = build_server(Runtime(read_only=True))
