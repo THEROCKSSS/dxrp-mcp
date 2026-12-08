@@ -10,6 +10,8 @@
 - [ ] New or changed skip has an entry in `tests/skip_allowlist.json` (`uv run python tools/check_skips.py` passes)
 - [ ] Every generated-file `--check` is clean
 - [ ] `uv build` and the wheel smoke pass (if packaging changed)
+- [ ] `uv run python tools/verify.py` is green locally
+- [ ] Live smoke on TEST run after review (manual workflow) and its URL recorded
 - [ ] Live protocol check with the SDK client (if server/protocol changed)
 
 ## Safety

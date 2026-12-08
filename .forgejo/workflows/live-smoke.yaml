@@ -1,0 +1,49 @@
+name: live-smoke
+
+# Manual only. Run this on a PR head after review and before merge when the
+# change touches the server, catalog, transport or tools. It uses the TEST
+# tenant's key, never production, and only calls public read-only tools.
+on:
+  workflow_dispatch:
+
+jobs:
+  test-tenant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install uv (pinned)
+        run: |
+          python3 -m pip install --user --break-system-packages "uv==0.12.1"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Sync (locked)
+        run: uv sync --locked
+
+      - name: Guard TEST credentials
+        env:
+          DXRP_TEST_API_KEY: ${{ secrets.DXRP_TEST_API_KEY }}
+          DXRP_TEST_TENANT: ${{ secrets.DXRP_TEST_TENANT }}
+        run: |
+          missing=""
+          [ -n "$DXRP_TEST_API_KEY" ] || missing="$missing DXRP_TEST_API_KEY"
+          [ -n "$DXRP_TEST_TENANT" ] || missing="$missing DXRP_TEST_TENANT"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repo secret(s):$missing. Add the TEST network's key and tenant; this workflow never uses production."
+            exit 1
+          fi
+
+      - name: MCP tool surface on TEST (read-only public tools)
+        env:
+          DXRP_LIVE: "1"
+          DXRP_SMOKE: "1"
+          DXRP_SMOKE_NETWORK: test
+          DXRP_API_KEY: ${{ secrets.DXRP_TEST_API_KEY }}
+          DXRP_TENANT: ${{ secrets.DXRP_TEST_TENANT }}
+        run: uv run python tools/live_smoke.py
+
+      - name: What to fix on failure
+        if: failure()
+        run: |
+          echo "::error::Live smoke failed. Check: (1) DXRP_TEST_API_KEY and DXRP_TEST_TENANT are the pair from the TEST network, not production; (2) the key has the scopes the failing tool needs; (3) the key's 10 requests / 10 s budget; (4) the failing tool is a public GET in tools/live_smoke.py. Never rerun this workflow with production credentials."

@@ -15,6 +15,14 @@ versioning.
 - Forgejo CI now also runs `tools/check_docs.py`,
   `tools/build_official_coverage.py --check` and the skip gate, matching the GitHub
   workflow.
+- `tools/verify.py`: one command runs the same gates as CI (ruff, pytest, the skip
+  gate, every generated `--check`, links, docs routes), stops at the first failure and
+  prints the fix.
+- `tools/live_smoke.py` and the `live-smoke` workflows on Forgejo and GitHub: a manual,
+  TEST-tenant-only smoke of the public MCP tool surface. It is `workflow_dispatch`
+  only, reads only `DXRP_TEST_API_KEY`/`DXRP_TEST_TENANT`, and never calls a write.
+- `docs/ecosystem.md`: a map of the official `dxura/dxrp` docs, SDK and Claude skills,
+  what we adopted, and the known API discrepancies.
 
 ### Changed
 
@@ -26,6 +34,8 @@ versioning.
 - `tools/check_skips.py` reads pytest's JUnit XML: CI writes the report once in the
   test step and the gate consumes it, so the suite runs once. `--table` also reports
   allowlist entries that match no current skip.
+- `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/TESTING.md` and both PR templates
+  now document `tools/verify.py`, the manual TEST smoke, and a failure → fix table.
 
 ## 1.0.1 - 2026-12-04
 

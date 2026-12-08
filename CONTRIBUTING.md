@@ -47,6 +47,16 @@ Each has a `--check` form; CI runs all of them.
 genuinely cannot be tested — a docs-only edit, a version bump, a comment fix — say so in the PR.
 "No test" with no reason is a review finding, not a judgement call.
 
+Before you open or update a pull request, run the same gates locally:
+
+```bash
+uv run python tools/verify.py
+```
+
+It runs ruff, the offline suite, the skip gate, every generated `--check`, links and docs routes,
+stops at the first failure, and prints the command that fixes it. `--list` shows the gates without
+running them.
+
 | Layer | Command | Needs a key |
 |---|---|---|
 | Offline | `uv run pytest` | no |
@@ -90,6 +100,27 @@ not proof the live checks ran — every live test was skipped. They stay out of 
 they spend the key's shared budget of [10 requests per 10 seconds](docs/api/errors.md), so they run
 before a release rather than on every push.
 
+#### Live smoke on TEST (manual)
+
+After the review verdict and before merge, a change that touches the server, catalog, transport,
+tools or dependencies gets one manual run of the **live-smoke** workflow on the PR head. It uses only
+the repo secrets `DXRP_TEST_API_KEY` and `DXRP_TEST_TENANT`, never production, and calls the public
+read-only tools in `tools/live_smoke.py`. Record the run URL in the PR checkbox.
+
+A DXRP key currently reports an empty `tenantPermissions` map, so the TEST smoke covers the 27 public
+tools; scoped-tool coverage needs a key with permissions. Known TEST answers:
+`/v1/public/ruleset` is `404` and `/v1/public/gamemode/default` is `403`.
+
+#### When CI fails
+
+| Failing step | Fix |
+|---|---|
+| Lint | `uv run ruff check --fix .`, then fix the rest by hand |
+| Tests | `uv run pytest <file>::<test> -x -q` |
+| Every skip is a decision | Add the reason to `tests/skip_allowlist.json`, or remove the skip; see [`docs/TESTING.md`](docs/TESTING.md) |
+| Generated files are current | Run the named generator without `--check`, commit its output |
+| Links / docs routes | Fix the path, or add the route to `spec/inventory.json` |
+
 ### Skips are decisions
 
 A skipped test must be recorded in `tests/skip_allowlist.json` with the reason, why it is allowed and
@@ -103,6 +134,7 @@ Never add a skip to silence a failure. Fix it, or record the decision.
 
 The `main` gate is the `ci / test (pull_request)` status check, with the rule set to apply to admins
 too (`apply_to_admins`), so a red pull request cannot be merged by anyone including whoever wrote it.
+Every PR also gets a **Mira verdict on its current head SHA**; there is no merge without one.
 
 That lives in the repository's **branch-protection settings, not in a file.** The context string is
 host-specific — Forgejo reports `ci / test (pull_request)` for a PR head — and if the workflow job is

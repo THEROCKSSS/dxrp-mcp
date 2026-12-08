@@ -10,6 +10,8 @@
 - [ ] New or changed skip has an entry in `tests/skip_allowlist.json` (`uv run python tools/check_skips.py` passes)
 - [ ] `uv lock` when dependencies changed (`ci.yml` uses `uv sync --locked`)
 - [ ] generated `--check` commands (if generated files changed)
+- [ ] `uv run python tools/verify.py` is green locally
+- [ ] Live smoke on TEST run after review (manual workflow) and its URL recorded
 - [ ] wheel smoke (if packaging changed)
 
 ## Safety

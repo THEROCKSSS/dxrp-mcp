@@ -67,8 +67,27 @@ recorded reason instead of failing.
 The probe run is spaced `1.05 s` apart by design. Do not "speed it up" — the key's bucket is shared
 across every call path, and a burst turns into `429` and a half-filled cache.
 
-Never put a key in a workflow file, a PR body, or an issue. If this ever moves into CI, the
-credentials go in the Forgejo Actions secret store and nowhere else.
+Never put a key in a workflow file, a PR body, or an issue. The one credentialed
+workflow is the **manual TEST smoke**:
+
+- `.forgejo/workflows/live-smoke.yaml` and `.github/workflows/live-smoke.yml` are
+  `workflow_dispatch` only. They never run on a push or pull request.
+- The credentials are the repo secrets `DXRP_TEST_API_KEY` and `DXRP_TEST_TENANT`,
+  paired with the TEST network. The workflows never read a production secret.
+- `uv run python tools/live_smoke.py` checks the key/tenant pair and calls five
+  public read-only tools. It refuses unless `DXRP_SMOKE_NETWORK=test`.
+- Run it **after the review verdict and before merge** when the change touches the
+  server, catalog, transport, tools or dependencies, and paste the run URL into the
+  PR checkbox.
+- A DXRP key's `tenantPermissions` map is empty today, so the smoke covers the 27
+  public tools and hides scoped ones. On TEST, `/v1/public/ruleset` answers `404`
+  and `/v1/public/gamemode/default` answers `403`, so neither is in the smoke.
+- GitHub's "Run workflow" button only appears once the file is on the default
+  branch; Forgejo can dispatch from the PR branch.
+
+The full `pytest -m live` suite replays recorded production probe IDs, so it is a
+production check, not a TEST check. Do not point it at the TEST tenant and treat the
+resulting `404`s as code failures.
 
 ## What CI proves
 

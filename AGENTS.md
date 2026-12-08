@@ -19,6 +19,9 @@ start here.
 - Protocol 2026-07-28 (`server/discover`) plus the `initialize` handshake for
   2025-11-25 / 2025-06-18 / 2024-11-05 clients.
 - One version source: `src/dxrp_mcp/_version.py` (currently 0.2.0).
+- A one-command local gate (`tools/verify.py`) mirrors CI, and a manual
+  TEST-tenant smoke (`tools/live_smoke.py`) proves the public tool surface
+  after review. Neither uses production credentials.
 
 ## Quickstart
 
@@ -61,6 +64,10 @@ interchangeable with the key's display name. Never commit either value.
 | `tools/build_agent_docs.py` | Generates `CLAUDE.md` from this file; `--check` |
 | `tools/sync_package_data.py` | Copies the runtime catalog into the package; `--check` |
 | `tools/check_links.py` | Verifies relative links in README and `docs/**` |
+| `tools/verify.py` | One-command local gate: ruff, pytest, skip gate, generated checks, links, docs routes |
+| `tools/live_smoke.py` | Manual TEST-tenant smoke of the public MCP tool surface (`DXRP_SMOKE_NETWORK=test` guard) |
+| `tests/test_live_smoke.py`, `tests/test_verify.py` | Offline guards for the manual smoke and the local gate |
+| `docs/ecosystem.md` | Official `dxura/dxrp` docs/SDK/skill map, what we adopted, and known discrepancies |
 | `tools/release_checksums.py` | Writes/verifies `dist/SHA256SUMS` |
 | `tools/probe_api.py` | Read-only API prober (needs key + tenant, browser UA/Origin) |
 | `tools/extract_from_portal.py` | Portal extractor (session cookie; not for normal work) |
@@ -106,6 +113,9 @@ interchangeable with the key's display name. Never commit either value.
 | Change agent docs | `AGENTS.md`, then `python tools/build_agent_docs.py` |
 | Change the Hermes package | `integrations/hermes/*.json`, then `hermes plugins validate integrations/hermes` |
 | Change CI or the runner | `.forgejo/workflows/ci.yaml`, `docs/operations/ci-runner.md` |
+| Change the local gate | `tools/verify.py`; keep its steps matched to `.forgejo/workflows/ci.yaml` |
+| Change the TEST smoke | `tools/live_smoke.py`, `tests/test_live_smoke.py`, both `live-smoke` workflows |
+| Change the contributor contract | `CONTRIBUTING.md`, both PR templates, `docs/TESTING.md` |
 
 ## Generation pipeline
 
@@ -135,16 +145,50 @@ Order matters when the catalog changes: `build_catalog.py` → `gen_client.py` �
 
 1. **Offline** (default, CI): catalog integrity, scope gating, write guard, dry-run,
    resources, prompts, CLI, protocol matrix, manifest/plugin drift, listing budget,
-   rate limiter, doctor, generated-file checks, links. No key required. 35 tests.
+   rate limiter, doctor, generated-file checks, links. No key required.
 2. **Live read-only** (`DXRP_LIVE=1` + `DXRP_API_KEY` + `DXRP_TENANT`): a real
    `players_get_all` call and the OpenAPI resource. Never writes.
 3. **Transport**: an SDK client over stdio and Streamable HTTP. The 2026-07-28 path is
    exercised with `session.discover()`; the handshake path with `initialize()`.
+4. **Manual TEST smoke** (`workflow_dispatch` only): `tools/live_smoke.py` against
+   the TEST tenant. It checks the key/tenant pair and calls five public read-only
+   tools. It is not part of PR/push CI and must never use production credentials.
 
 ```bash
 uv run pytest
 DXRP_LIVE=1 uv run pytest tests/test_mcp_server.py -k live
 ```
+
+## Verify before you push
+
+Run the same gates CI runs, in order, with a fix hint on the first failure:
+
+```bash
+uv run python tools/verify.py          # ruff, pytest, skip gate, all --check, links, docs
+uv run python tools/verify.py --list   # show the gates without running them
+```
+
+CI runs the same steps in `.forgejo/workflows/ci.yaml` (and the GitHub mirror). If
+`verify.py` is green locally, a red CI run is a runner/environment problem, not a
+code problem.
+
+## Live smoke on TEST (manual, after review)
+
+When a change touches the server, catalog, transport, tools or dependencies, run the
+manual smoke **after the review verdict and before merge**:
+
+1. Actions → **live-smoke** → **Run workflow** on the PR head (Forgejo). GitHub's
+   button appears once this workflow is on the default branch.
+2. It reads only the repo secrets `DXRP_TEST_API_KEY` and `DXRP_TEST_TENANT`. It
+   never reads production secrets and only calls public GET tools.
+3. Paste the run URL into the PR; the template has a checkbox for it.
+4. The final step prints the fix checklist on failure.
+
+A DXRP API key's `tenantPermissions` map currently comes back empty, so the server
+exposes the 27 public tools and hides every scoped one. The smoke asserts that
+public surface and reports the trap; scoped coverage needs a key whose permissions
+map is populated. On the TEST tenant `/v1/public/ruleset` answers `404` and
+`/v1/public/gamemode/default` answers `403`, so neither is in the smoke.
 
 ## Invariants (do not break)
 
@@ -156,6 +200,8 @@ DXRP_LIVE=1 uv run pytest tests/test_mcp_server.py -k live
 - **No secrets in the repo.** No key, tenant uuid, player record, trace payload,
   screenshot or test fixture.
 - **Generated files stay generated.** Every `--check` above must pass.
+- **The TEST smoke never touches production.** `workflow_dispatch` only,
+  `DXRP_TEST_*` secrets only, public GET tools only.
 - **HTTPS only, no redirects.** The API key must never leave `api.dxrp.net`.
 - **Rate limit is 10 requests / 10 s per key.** Retries only for idempotent GETs.
 - **The Hermes package launches an installed console script**, never a live PyPI
@@ -168,6 +214,10 @@ DXRP_LIVE=1 uv run pytest tests/test_mcp_server.py -k live
   `User-Agent` and `Origin: https://dxrp.net`.
 - A wrong tenant still gets `200` on `identity/me` and `403`s tenant-scoped routes.
   `doctor` performs a tenant-scoped read to catch this.
+- The TEST key's `tenantPermissions` is empty, so a read-only server exposes **27
+  public tools** and hides every scoped one. On TEST, `/v1/public/ruleset` answers
+  `404` and `/v1/public/gamemode/default` answers `403`; use `tools/live_smoke.py`,
+  not the full live contract suite, for the manual TEST pass.
 - The full 333-tool listing is ~191 kB; the read-only default is ~49 kB. Use
   `--toolsets` for a narrower surface.
 - `GET /v1/dashboard/player` answers `500` upstream; check upstream before debugging.
@@ -182,11 +232,13 @@ DXRP_LIVE=1 uv run pytest tests/test_mcp_server.py -k live
 
 ## Release checklist
 
-1. `uv sync --locked`, `uv run ruff check .`, `uv run pytest`.
+1. `uv run python tools/verify.py`; every gate is green (it runs `uv sync`-installed
+   ruff, pytest, the skip gate, every generated `--check`, links and docs routes).
 2. Every `--check` above is clean; `tools/check_links.py` is clean.
 3. `uv build`; install the wheel in a clean venv and run `dxrp-mcp --list-tools`;
    `tools/release_checksums.py`.
-4. `uv run python -m dxrp_mcp --doctor` with the real key (no secret output).
+4. Run the manual **live-smoke** workflow on the TEST tenant and record the run URL;
+   then `uv run python -m dxrp_mcp --doctor` with the real key (no secret output).
 5. `mcp-publisher validate server.json`.
 6. Update `CHANGELOG.md`; bump `_version.py`, `server.json` and pinned install docs;
    regenerate package data and `CLAUDE.md`.
