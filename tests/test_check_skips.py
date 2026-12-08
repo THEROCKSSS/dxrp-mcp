@@ -15,8 +15,9 @@ from pathlib import Path
 from types import SimpleNamespace
 from xml.sax.saxutils import escape, quoteattr
 
-import _live
 import pytest
+
+from tests import _live
 
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = importlib.util.spec_from_file_location("check_skips", ROOT / "tools" / "check_skips.py")
@@ -82,8 +83,8 @@ def test_overdue_compares_against_the_supplied_today():
 def test_the_committed_allowlist_is_valid():
     try:
         entries = check_skips.load_allowlist()
-    except SystemExit as exc:
-        # load_allowlist raises SystemExit; letting it escape would abort the whole
+    except check_skips.AllowlistError as exc:
+        # load_allowlist raises check_skips.AllowlistError; letting it escape would abort the whole
         # session instead of reporting this as the single failing test.
         pytest.fail(f"the committed allowlist is invalid: {exc}")
     assert entries, "the allowlist must decide something"
@@ -91,15 +92,13 @@ def test_the_committed_allowlist_is_valid():
         assert entry["reason"].strip()
         assert entry["decision"].strip()
         dt.date.fromisoformat(entry["review_after"])
-        if "expected" in entry:
-            assert isinstance(entry["expected"], int) and not isinstance(entry["expected"], bool)
 
 
 def test_missing_allowed_key_is_a_clean_error(tmp_path, monkeypatch):
     broken = tmp_path / "skip_allowlist.json"
     broken.write_text('{"allowed_typo": []}', encoding="utf-8")
     monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
-    with pytest.raises(SystemExit, match="no top-level"):
+    with pytest.raises(check_skips.AllowlistError, match="no top-level"):
         check_skips.load_allowlist()
 
 
@@ -107,7 +106,7 @@ def test_allowed_must_be_a_list(tmp_path, monkeypatch):
     broken = tmp_path / "skip_allowlist.json"
     broken.write_text('{"allowed": "x"}', encoding="utf-8")
     monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
-    with pytest.raises(SystemExit, match="must be a list"):
+    with pytest.raises(check_skips.AllowlistError, match="must be a list"):
         check_skips.load_allowlist()
 
 
@@ -115,7 +114,7 @@ def test_allowlist_entries_must_be_objects(tmp_path, monkeypatch):
     broken = tmp_path / "skip_allowlist.json"
     broken.write_text('{"allowed": ["x"]}', encoding="utf-8")
     monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
-    with pytest.raises(SystemExit, match="must be an object"):
+    with pytest.raises(check_skips.AllowlistError, match="must be an object"):
         check_skips.load_allowlist()
 
 
@@ -123,7 +122,7 @@ def test_invalid_json_is_a_clean_error(tmp_path, monkeypatch):
     broken = tmp_path / "skip_allowlist.json"
     broken.write_text("{not json", encoding="utf-8")
     monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
-    with pytest.raises(SystemExit, match="not valid JSON"):
+    with pytest.raises(check_skips.AllowlistError, match="not valid JSON"):
         check_skips.load_allowlist()
 
 
@@ -134,7 +133,7 @@ def test_bad_review_date_is_a_clean_error(tmp_path, monkeypatch):
         encoding="utf-8",
     )
     monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
-    with pytest.raises(SystemExit, match="not an ISO date"):
+    with pytest.raises(check_skips.AllowlistError, match="not an ISO date"):
         check_skips.load_allowlist()
 
 
@@ -147,29 +146,7 @@ def test_prefix_must_be_a_boolean(tmp_path, monkeypatch):
         encoding="utf-8",
     )
     monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
-    with pytest.raises(SystemExit, match="must be true or false"):
-        check_skips.load_allowlist()
-
-
-def test_expected_must_be_a_non_negative_integer(tmp_path, monkeypatch):
-    broken = tmp_path / "skip_allowlist.json"
-    broken.write_text(
-        json.dumps(
-            {
-                "allowed": [
-                    {
-                        "reason": "r",
-                        "decision": "d",
-                        "review_after": "2999-01-01",
-                        "expected": "2",
-                    }
-                ]
-            }
-        ),
-        encoding="utf-8",
-    )
-    monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
-    with pytest.raises(SystemExit, match="non-negative integer"):
+    with pytest.raises(check_skips.AllowlistError, match="must be true or false"):
         check_skips.load_allowlist()
 
 
@@ -187,7 +164,7 @@ def test_duplicate_reasons_are_rejected(tmp_path, monkeypatch):
         encoding="utf-8",
     )
     monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
-    with pytest.raises(SystemExit, match="duplicate allowlist reason"):
+    with pytest.raises(check_skips.AllowlistError, match="duplicate allowlist reason"):
         check_skips.load_allowlist()
 
 
@@ -206,7 +183,7 @@ def test_live_reason_constants_are_in_the_allowlist():
     """The reason strings live in tests/_live.py; the allowlist must agree byte for byte."""
     try:
         entries = {entry["reason"] for entry in check_skips.load_allowlist()}
-    except SystemExit as exc:
+    except check_skips.AllowlistError as exc:
         pytest.fail(f"the committed allowlist is invalid: {exc}")
     assert _live.LIVE_REASON in entries
     assert _live.LIVE_CALL_REASON in entries
@@ -316,6 +293,19 @@ def test_collect_skips_rejects_non_numeric_counts(tmp_path):
         check_skips.collect_skips(path)
 
 
+def test_collect_skips_handles_nested_suites(tmp_path):
+    path = tmp_path / "junit.xml"
+    path.write_text(
+        '<testsuites><testsuite tests="0" skipped="0" failures="0" errors="0">'
+        '<testsuite tests="1" skipped="1" failures="0" errors="0">'
+        '<testcase classname="tests.test_x" name="test_case">'
+        '<skipped type="pytest.skip" message="a reason">tests/a.py:1: a reason</skipped>'
+        "</testcase></testsuite></testsuite></testsuites>",
+        encoding="utf-8",
+    )
+    assert check_skips.collect_skips(path) == [(1, "tests/a.py:1", "a reason")]
+
+
 def test_collect_skips_rejects_a_report_with_no_tests(tmp_path):
     path = _report(tmp_path / "junit.xml", [], tests=0)
     with pytest.raises(check_skips.Unmeasurable, match="contains no tests"):
@@ -389,33 +379,20 @@ def test_main_returns_zero_when_the_decision_is_current(monkeypatch):
     assert check_skips.main([]) == check_skips.EXIT_CLEAN
 
 
-def test_gate_warns_when_no_skips_leave_an_entry_unused(monkeypatch, capsys):
+def test_gate_rejects_no_skips_while_decisions_exist(monkeypatch, capsys):
     _stub(
         monkeypatch,
         [],
         [{"reason": "orphaned decision", "decision": "d", "review_after": "2999-01-01"}],
     )
-    assert check_skips.main([]) == check_skips.EXIT_CLEAN
-    assert "no skip in this run" in capsys.readouterr().err
+    assert check_skips.main([]) == check_skips.EXIT_UNMEASURABLE
+    assert "CANNOT DECIDE" in capsys.readouterr().err
 
 
-def test_gate_warns_on_count_drift_but_does_not_fail(monkeypatch, capsys):
-    _stub(
-        monkeypatch,
-        [(1, "tests/test_x.py:1", "a reason")],
-        [
-            {
-                "reason": "a reason",
-                "decision": "d",
-                "review_after": "2999-01-01",
-                "expected": 2,
-            }
-        ],
-    )
+def test_gate_allows_no_skips_when_the_allowlist_is_empty(monkeypatch, capsys):
+    _stub(monkeypatch, [], [])
     assert check_skips.main([]) == check_skips.EXIT_CLEAN
-    captured = capsys.readouterr()
-    assert "1 observed, 2 recorded" in captured.out
-    assert "differ from the count" in captured.err
+    assert "nothing to decide" in capsys.readouterr().out
 
 
 def test_main_returns_one_for_an_undecided_reason(monkeypatch):

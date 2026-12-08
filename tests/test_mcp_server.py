@@ -14,8 +14,9 @@ import sys
 from pathlib import Path
 
 import pytest
-from _live import LIVE_CALL_REASON, live_skip
 from mcp.server.mcpserver.exceptions import ToolError
+
+from tests._live import LIVE_CALL_REASON, live_skip
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
