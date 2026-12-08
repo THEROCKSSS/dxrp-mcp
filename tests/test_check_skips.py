@@ -451,7 +451,7 @@ def test_table_marks_a_broken_allowlist(monkeypatch, capsys, tmp_path):
     monkeypatch.setattr(
         check_skips, "collect_skips", lambda junit_path=None: [(1, "tests/a.py:1", "a reason")]
     )
-    assert check_skips.main(["--table"]) == check_skips.EXIT_CLEAN
+    assert check_skips.main(["--table"]) == check_skips.EXIT_UNMEASURABLE
     captured = capsys.readouterr()
     assert "[allowlist broken]" in captured.out
     assert "note: allowlist problem" in captured.err

@@ -114,7 +114,9 @@ def _parse_junit(path: Path) -> list[tuple[int, str, str]]:
     if len(cases) != tests:
         raise Unmeasurable(
             f"the report lists {len(cases)} test case(s) but its testsuite says {tests} — "
-            "the report and its own counts disagree."
+            "the report and its own counts disagree. A rerun plugin that adds <testcase> "
+            "elements without bumping `tests` is the usual cause; do not add one without "
+            "updating this gate."
         )
 
     grouped: dict[tuple[str, str], int] = {}
@@ -249,7 +251,7 @@ def load_allowlist() -> list[dict]:
             raise AllowlistError(
                 f"allowlist entry must be an object, not {type(entry).__name__}: {entry!r}"
             )
-        unknown = set(entry) - {"reason", "decision", "review_after", "prefix"}
+        unknown = set(entry) - {"reason", "decision", "review_after", "prefix", "note", "issue"}
         if unknown:
             raise AllowlistError(
                 "unknown allowlist field(s) "
@@ -385,7 +387,7 @@ def main(argv: list[str] | None = None) -> int:
         if table_only:
             print("no skips reported — nothing to decide")
             _print_unused(entries, rows, today)
-            return EXIT_CLEAN
+            return EXIT_CLEAN if allowlist_ok else EXIT_UNMEASURABLE
         if entries:
             print(
                 f"CANNOT DECIDE: the report contains no skips but the allowlist records "
@@ -432,7 +434,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if table_only:
         _print_unused(entries, rows, today)
-        return EXIT_CLEAN
+        return EXIT_CLEAN if allowlist_ok else EXIT_UNMEASURABLE
 
     failed = False
     if undecided:
