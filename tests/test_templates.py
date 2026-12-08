@@ -1,8 +1,12 @@
-"""The two hand-synced PR templates must keep the same checklist rules."""
+"""The two hand-synced PR templates must keep the same checklist rules.
+
+Adding a line to an exclusion set is a claim that the line is host-specific; justify it in review.
+"""
 
 from __future__ import annotations
 
 import re
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -32,6 +36,8 @@ GITHUB_ONLY = {
     "- [ ] No write endpoint probed against production without authorization",
     "- [ ] Existing tool names and read-only defaults preserved (or the change is called out)",
 }
+# `- [x]` is intentionally not matched: these templates ship unchecked, and a
+# checked example line would otherwise be invisible to the drift check.
 CHECKBOX = re.compile(r"[-*] \[ \]")
 
 
@@ -44,19 +50,30 @@ def _checkboxes(path: Path) -> set[str]:
         if CHECKBOX.match(line.strip())
     ]
     # A set would hide a duplicated rule; duplicates are a template bug.
-    duplicates = sorted({line for line in lines if lines.count(line) > 1})
+    duplicates = sorted(line for line, count in Counter(lines).items() if count > 1)
     assert not duplicates, f"duplicate checklist line(s) in {path}: {duplicates}"
     return set(lines)
 
 
-def test_exclusion_sets_have_no_stale_entries():
-    assert FORGEJO_ONLY <= _checkboxes(FORGEJO)
-    assert GITHUB_ONLY <= _checkboxes(GITHUB)
+@pytest.fixture(scope="module")
+def checkboxes() -> tuple[set[str], set[str]]:
+    return _checkboxes(FORGEJO), _checkboxes(GITHUB)
 
 
-def test_pr_templates_share_the_same_rules():
-    shared_forgejo = _checkboxes(FORGEJO) - FORGEJO_ONLY
-    shared_github = _checkboxes(GITHUB) - GITHUB_ONLY
+def test_exclusion_sets_have_no_stale_entries(checkboxes):
+    forgejo, github = checkboxes
+    assert FORGEJO_ONLY <= forgejo
+    assert GITHUB_ONLY <= github
+
+
+def test_exclusion_sets_do_not_overlap():
+    assert not (FORGEJO_ONLY & GITHUB_ONLY)
+
+
+def test_pr_templates_share_the_same_rules(checkboxes):
+    forgejo, github = checkboxes
+    shared_forgejo = forgejo - FORGEJO_ONLY
+    shared_github = github - GITHUB_ONLY
     assert shared_forgejo == shared_github, (
         "PR templates drifted. Forgejo-only: "
         f"{sorted(shared_forgejo - shared_github)}; GitHub-only: "

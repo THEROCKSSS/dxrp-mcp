@@ -53,8 +53,9 @@ genuinely cannot be tested — a docs-only edit, a version bump, a comment fix �
 | Live | `uv run pytest -m live` | yes — see below |
 | Wheel | `uv build`, install it in a clean venv, run `dxrp-mcp --list-tools` | no |
 
-The wheel row installs into a clean venv rather than `uvx --from dist/*.whl` because the glob is
-expanded by the shell and is passed through literally by PowerShell. The concrete sequence:
+The wheel row installs into a clean venv rather than `uvx --from dist/*.whl`: PowerShell passes the
+glob through literally, and on bash a raw wheel path does not let `uvx` infer the console-script
+name. The concrete sequence:
 
 ```bash
 rm -rf dist
