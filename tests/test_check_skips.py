@@ -419,6 +419,44 @@ def test_gate_allows_no_skips_when_the_allowlist_is_empty(monkeypatch, capsys):
     assert "nothing to decide" in capsys.readouterr().out
 
 
+def test_gate_rejects_an_unused_entry_past_its_review_date(monkeypatch, capsys):
+    _stub(
+        monkeypatch,
+        [(1, "tests/test_x.py:1", "a used reason")],
+        [
+            {"reason": "a used reason", "decision": "d", "review_after": "2999-01-01"},
+            {"reason": "an orphaned reason", "decision": "d", "review_after": "2000-01-01"},
+        ],
+    )
+    assert check_skips.main([]) == check_skips.EXIT_UNDECIDED
+    assert "an orphaned reason" in capsys.readouterr().err
+
+
+def test_gate_allows_an_unused_entry_that_is_still_current(monkeypatch):
+    _stub(
+        monkeypatch,
+        [(1, "tests/test_x.py:1", "a used reason")],
+        [
+            {"reason": "a used reason", "decision": "d", "review_after": "2999-01-01"},
+            {"reason": "an orphaned reason", "decision": "d", "review_after": "2999-01-01"},
+        ],
+    )
+    assert check_skips.main([]) == check_skips.EXIT_CLEAN
+
+
+def test_table_marks_a_broken_allowlist(monkeypatch, capsys, tmp_path):
+    broken = tmp_path / "skip_allowlist.json"
+    broken.write_text("{not json", encoding="utf-8")
+    monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
+    monkeypatch.setattr(
+        check_skips, "collect_skips", lambda junit_path=None: [(1, "tests/a.py:1", "a reason")]
+    )
+    assert check_skips.main(["--table"]) == check_skips.EXIT_CLEAN
+    captured = capsys.readouterr()
+    assert "[allowlist broken]" in captured.out
+    assert "note: allowlist problem" in captured.err
+
+
 def test_main_returns_one_for_an_undecided_reason(monkeypatch):
     _stub(
         monkeypatch,
