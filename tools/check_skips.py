@@ -351,12 +351,15 @@ def main(argv: list[str] | None = None) -> int:
         metavar="PATH",
         help="read pytest's JUnit XML instead of running the suite",
     )
+    # `--junitxml` reads a file the caller names. CI deletes it first and passes only
+    # the report its own pytest step wrote; a hand-supplied report is not authenticated.
     args = parser.parse_args(argv)
     table_only = args.table
     today = dt.datetime.now(dt.timezone.utc).date()
 
     # Validate the allowlist first: a malformed file should fail in milliseconds,
     # not after a full suite run.
+    allowlist_ok = True
     try:
         entries = load_allowlist()
     except AllowlistError as exc:
@@ -365,6 +368,7 @@ def main(argv: list[str] | None = None) -> int:
             return EXIT_UNDECIDED
         # `--table` is a reporting mode: say the allowlist is broken, keep printing.
         print(f"note: allowlist problem (ignored in --table mode): {exc}", file=sys.stderr)
+        allowlist_ok = False
         entries = []
 
     try:
@@ -390,27 +394,30 @@ def main(argv: list[str] | None = None) -> int:
         print("no skips reported — nothing to decide")
         return EXIT_CLEAN
 
-    grouped: dict[str, list[tuple[int, str]]] = {}
+    by_reason: dict[str, list[tuple[int, str]]] = {}
     for count, where, reason in rows:
-        grouped.setdefault(reason, []).append((count, where))
+        by_reason.setdefault(reason, []).append((count, where))
 
     total = sum(count for count, _, _ in rows)
     undecided: list[str] = []
-    overdue: list[str] = []
+    # An entry can outlive its review date without being used by a current skip.
+    overdue = [entry["reason"] for entry in entries if is_overdue(entry, today)]
 
-    print(f"{total} skipped test(s) in {len(grouped)} distinct reason(s)\n")
-    for reason, items in sorted(grouped.items(), key=lambda kv: -sum(n for n, _ in kv[1])):
+    print(f"{total} skipped test(s) in {len(by_reason)} distinct reason(s)\n")
+    for reason, items in sorted(by_reason.items(), key=lambda kv: -sum(n for n, _ in kv[1])):
         count = sum(n for n, _ in items)
-        entry = entry_for(reason, entries)
         where = ", ".join(sorted({w for _, w in items}))
+        if not allowlist_ok:
+            print(f"  [allowlist broken] {count:>3}  {reason}")
+            print(f"              in {where}")
+            continue
+        entry = entry_for(reason, entries)
         if entry is None:
             undecided.append(reason)
             print(f"  [UNDECIDED] {count:>3}  {reason}")
             print(f"              in {where}")
             continue
         late = is_overdue(entry, today)
-        if late:
-            overdue.append(reason)
         print(f"  [{'OVERDUE' if late else 'ok'}]      {count:>3}  {reason}")
         print(f"              in {where}")
         print(f"              decision: {entry['decision']}")

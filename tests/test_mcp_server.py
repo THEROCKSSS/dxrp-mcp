@@ -195,9 +195,14 @@ def test_list_tools_read_only_flag_honoured():
 # ---------------------------------------------------------------- live
 
 def test_live_calls_exist():
-    """The live-call allowlist reason must keep its two tests."""
-    assert callable(globals().get("test_live_players_call"))
-    assert callable(globals().get("test_live_openapi_resource"))
+    """The live-call allowlist reason must keep at least two live-marked tests."""
+    marked = [
+        name
+        for name, obj in globals().items()
+        if name.startswith("test_")
+        and any(getattr(mark, "name", "") == "live" for mark in getattr(obj, "pytestmark", []))
+    ]
+    assert len(marked) >= 2, f"expected at least 2 live calls, found {marked}"
 
 
 @live_skip(LIVE_CALL_REASON)
