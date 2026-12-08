@@ -195,7 +195,7 @@ def test_list_tools_read_only_flag_honoured():
 # ---------------------------------------------------------------- live
 
 def test_live_calls_exist():
-    """The live-call allowlist reason must keep at least two live-marked tests."""
+    """The live-call allowlist reason must be carried by real live-marked tests."""
     marked = [
         name
         for name, obj in globals().items()
@@ -203,6 +203,13 @@ def test_live_calls_exist():
         and any(getattr(mark, "name", "") == "live" for mark in getattr(obj, "pytestmark", []))
     ]
     assert len(marked) >= 2, f"expected at least 2 live calls, found {marked}"
+    reasons = {
+        mark.kwargs.get("reason")
+        for name in marked
+        for mark in getattr(globals()[name], "pytestmark", [])
+        if mark.name == "skipif"
+    }
+    assert LIVE_CALL_REASON in reasons, f"live calls do not carry the allowlisted reason: {marked}"
 
 
 @live_skip(LIVE_CALL_REASON)
