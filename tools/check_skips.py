@@ -222,7 +222,10 @@ def collect_skips(junit_path: Path | None = None) -> list[tuple[int, str, str]]:
             tail = (proc.stdout or proc.stderr or "").strip().splitlines()[-15:]
             raise Unmeasurable(
                 f"pytest exited {proc.returncode} without writing a JUnit report, so the "
-                "run cannot be judged:\n" + "\n".join(tail)
+                "run cannot be judged:\n"
+                + "\n".join(tail)
+                + "\n\nPass --junitxml with a report from a run that wrote one, or sync "
+                "the dev dependencies so `sys.executable -m pytest` works."
             )
         return _parse_junit(report)
 
@@ -307,6 +310,7 @@ def entry_for(reason: str, entries: list[dict]) -> dict | None:
 
 
 def is_overdue(entry: dict, today: dt.date) -> bool:
+    """A review date is inclusive: the entry is overdue the day after it."""
     return dt.date.fromisoformat(entry["review_after"]) < today
 
 
