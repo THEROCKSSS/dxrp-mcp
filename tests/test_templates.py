@@ -44,11 +44,12 @@ CHECKBOX = re.compile(r"[-*] \[ \]")
 def _checkboxes(path: Path) -> set[str]:
     if not path.exists():
         pytest.fail(f"missing PR template: {path}")
-    lines = [
-        line.strip()
-        for line in path.read_text(encoding="utf-8").splitlines()
-        if CHECKBOX.match(line.strip())
-    ]
+    lines = []
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        stripped = raw.strip()
+        if CHECKBOX.match(stripped):
+            # Normalize the marker so `* [ ]` and `- [ ]` count as the same rule.
+            lines.append(re.sub(r"^[-*]\s+", "- ", stripped))
     # A set would hide a duplicated rule; duplicates are a template bug.
     duplicates = sorted(line for line, count in Counter(lines).items() if count > 1)
     assert not duplicates, f"duplicate checklist line(s) in {path}: {duplicates}"

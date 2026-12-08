@@ -50,7 +50,7 @@ genuinely cannot be tested — a docs-only edit, a version bump, a comment fix �
 | Layer | Command | Needs a key |
 |---|---|---|
 | Offline | `uv run pytest` | no |
-| Live | `uv run pytest -m live` | yes — see below |
+| Live | `uv run pytest -m live` | yes — [see below](#live-tests) |
 | Wheel | `uv build`, install it in a clean venv, run `dxrp-mcp --list-tools` | no |
 
 The wheel row installs into a clean venv rather than `uvx --from dist/*.whl`: PowerShell passes the
@@ -80,6 +80,8 @@ The offline suite is what CI runs on every pull request, and it must pass with *
 variables set. It covers the protocol handshakes (`initialize()` and `discover()`), the tool surface,
 the generated client and the CLI. To run only the protocol handshakes:
 `uv run pytest tests/test_protocols.py`.
+
+#### Live tests
 
 Live tests call the real API. They skip unless **all three** of `DXRP_LIVE=1`, `DXRP_API_KEY` and
 `DXRP_TENANT` are set (the exact condition lives in `tests/_live.py`); with any one missing they skip
