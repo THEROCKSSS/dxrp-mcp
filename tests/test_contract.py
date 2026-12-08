@@ -13,7 +13,8 @@ import sys
 from pathlib import Path
 
 import pytest
-from _live import LIVE_REASON, live_skip
+
+from tests._live import LIVE_REASON, live_skip
 
 ROOT = Path(__file__).resolve().parent.parent
 INV = json.loads((ROOT / "spec" / "inventory.json").read_text(encoding="utf-8"))

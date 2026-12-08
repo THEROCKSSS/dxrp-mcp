@@ -37,8 +37,7 @@ Two reasons, sharing one underlying decision.
 The exact counts move whenever `spec/probes.json` is regenerated.
 `python tools/check_skips.py --table` prints the current numbers beside their decisions, any
 allowlist entry that matches no current skip, and whether an unused entry is past its review date —
-so that output is the authority, not this table. An entry may also record an `expected` count; a
-mismatch prints a warning and never fails, because the number moves with `probes.json`.
+so that output is the authority, not this table.
 
 They are not in the default run because they hit production and share the key's
 **10 requests / 10 seconds** budget. A CI job that ran them on every push would either rate-limit

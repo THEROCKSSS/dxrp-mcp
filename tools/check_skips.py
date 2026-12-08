@@ -19,10 +19,11 @@ What is **not** enforced: the number of skipped tests. `spec/probes.json` legiti
 changes size when the contract is re-extracted, and a gate that breaks on that gets
 switched off within a week. The consequence is that the gate is scoped to reasons, not
 to individual tests — a new skip that reuses an approved reason passes. That limit is
-stated in `docs/TESTING.md` rather than papered over. An entry may record an `expected` count; a
-mismatch prints a warning and never fails, because the number moves with `probes.json`. An expected
-failure is reported in the JUnit report as `<skipped type="pytest.xfail">`, so its reason is gated
-like any other skip; an unexpected pass (`XPASS`) is a pass, not a skip.
+stated in `docs/TESTING.md` rather than papered over. An expected failure
+(`pytest.mark.xfail`) is reported as a skipped test (`type="pytest.xfail"`); the gate treats every
+skipped element the same, so its reason is gated like any other skip. An xfail with no reason has an
+empty message, which the gate treats as unmeasurable (exit 2) — give it a reason. An unexpected pass
+(`XPASS`) is reported as a pass, not a skip.
 
 When the tool runs the suite itself, the inner run is isolated from the caller's shell:
 `DXRP_LIVE`, `PYTEST_ADDOPTS`, `PYTEST_PLUGINS` and `PYTHONPATH` are removed. Without that, an
@@ -73,6 +74,10 @@ class Unmeasurable(Exception):
     """The suite did not produce a result this tool can judge."""
 
 
+class AllowlistError(Exception):
+    """The allowlist is missing, malformed, or internally inconsistent."""
+
+
 def _parse_junit(path: Path) -> list[tuple[int, str, str]]:
     """Read pytest's JUnit XML into (count, location, reason) skip groups."""
     try:
@@ -80,12 +85,9 @@ def _parse_junit(path: Path) -> list[tuple[int, str, str]]:
     except (ET.ParseError, OSError) as exc:
         raise Unmeasurable(f"{_display(path)} is not a readable JUnit report: {exc}") from exc
 
-    if root.tag == "testsuite":
-        suites = [root]
-    elif root.tag == "testsuites":
-        suites = root.findall("testsuite")
-    else:
-        suites = []
+    suites = [
+        suite for suite in root.iter("testsuite") if suite.find("testsuite") is None
+    ]
     if not suites:
         raise Unmeasurable(f"{_display(path)} is not a pytest JUnit report: no <testsuite>")
 
@@ -217,52 +219,45 @@ def collect_skips(junit_path: Path | None = None) -> list[tuple[int, str, str]]:
 
 def load_allowlist() -> list[dict]:
     if not ALLOWLIST.exists():
-        raise SystemExit(f"missing allowlist: {ALLOWLIST}")
+        raise AllowlistError(f"missing allowlist: {ALLOWLIST}")
     try:
         document = json.loads(ALLOWLIST.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
-        raise SystemExit(f"{_display(ALLOWLIST)} is not valid JSON: {exc}") from exc
+        raise AllowlistError(f"{_display(ALLOWLIST)} is not valid JSON: {exc}") from exc
     if "allowed" not in document:
-        raise SystemExit(f'{_display(ALLOWLIST)} has no top-level "allowed" list')
+        raise AllowlistError(f'{_display(ALLOWLIST)} has no top-level "allowed" list')
     entries = document["allowed"]
     if not isinstance(entries, list):
-        raise SystemExit(
+        raise AllowlistError(
             f'{_display(ALLOWLIST)} "allowed" must be a list, not {type(entries).__name__}'
         )
     for entry in entries:
         if not isinstance(entry, dict):
-            raise SystemExit(
+            raise AllowlistError(
                 f"allowlist entry must be an object, not {type(entry).__name__}: {entry!r}"
             )
         for field in ("reason", "decision", "review_after"):
             if not entry.get(field):
-                raise SystemExit(
+                raise AllowlistError(
                     f"allowlist entry missing {field!r}: {entry.get('reason', '<no reason>')}"
                 )
         try:
             dt.date.fromisoformat(entry["review_after"])
         except ValueError as exc:
-            raise SystemExit(
+            raise AllowlistError(
                 f"review_after is not an ISO date: {entry['review_after']!r} ({exc})"
             ) from exc
-        if "expected" in entry:
-            expected = entry["expected"]
-            if isinstance(expected, bool) or not isinstance(expected, int) or expected < 0:
-                raise SystemExit(
-                    f'"expected" must be a non-negative integer, not {expected!r}: '
-                    f"{entry['reason']}"
-                )
         # A truthy string would be the permissive branch again, which is the exact
         # footgun the exact-by-default change removed.
         if "prefix" in entry and not isinstance(entry["prefix"], bool):
-            raise SystemExit(
+            raise AllowlistError(
                 f'"prefix" must be true or false, not {entry["prefix"]!r}: {entry["reason"]}'
             )
     reasons = [entry["reason"] for entry in entries]
     duplicates = sorted({reason for reason in reasons if reasons.count(reason) > 1})
     if duplicates:
         # next(...) would silently shadow every duplicate after the first.
-        raise SystemExit("duplicate allowlist reason(s): " + ", ".join(duplicates))
+        raise AllowlistError("duplicate allowlist reason(s): " + ", ".join(duplicates))
     return entries
 
 
@@ -348,9 +343,10 @@ def main(argv: list[str] | None = None) -> int:
     # not after a full suite run.
     try:
         entries = load_allowlist()
-    except SystemExit as exc:
+    except AllowlistError as exc:
         if not table_only:
-            raise
+            print(f"FAIL: {exc}", file=sys.stderr)
+            return EXIT_UNDECIDED
         # `--table` is a reporting mode: say the allowlist is broken, keep printing.
         print(f"note: allowlist problem (ignored in --table mode): {exc}", file=sys.stderr)
         entries = []
@@ -362,20 +358,20 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_UNMEASURABLE
 
     if not rows:
-        print("no skips reported — nothing to decide")
         if table_only:
+            print("no skips reported — nothing to decide")
             _print_unused(entries, rows, today)
-        else:
-            unused = _unused(entries, rows)
-            if unused:
-                noun = "entry" if len(unused) == 1 else "entries"
-                verb = "matches" if len(unused) == 1 else "match"
-                print(
-                    f"warning: {len(unused)} allowlist {noun} {verb} no skip in this run; "
-                    "run --table to list them. A green run with no skips must not hide a "
-                    "decision that no longer has a test.",
-                    file=sys.stderr,
-                )
+            return EXIT_CLEAN
+        if entries:
+            print(
+                f"CANNOT DECIDE: the report contains no skips but the allowlist records "
+                f"{len(entries)} decision(s). A live run that executed every test, a "
+                "deselected run, or a deleted skip all look like this; the gate will not "
+                "call it clean.",
+                file=sys.stderr,
+            )
+            return EXIT_UNMEASURABLE
+        print("no skips reported — nothing to decide")
         return EXIT_CLEAN
 
     grouped: dict[str, list[tuple[int, str]]] = {}
@@ -385,7 +381,6 @@ def main(argv: list[str] | None = None) -> int:
     total = sum(count for count, _, _ in rows)
     undecided: list[str] = []
     overdue: list[str] = []
-    drifted: list[tuple[str, int, int]] = []
 
     print(f"{total} skipped test(s) in {len(grouped)} distinct reason(s)\n")
     for reason, items in sorted(grouped.items(), key=lambda kv: -sum(n for n, _ in kv[1])):
@@ -406,20 +401,6 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"              review after: {entry['review_after']}"
             f"{'  <-- PAST DUE' if late else ''}"
-        )
-        expected = entry.get("expected")
-        if expected is not None and count != expected:
-            drifted.append((reason, count, expected))
-            print(
-                f"              count: {count} observed, {expected} recorded "
-                "(reported, not asserted)"
-            )
-
-    if drifted:
-        print(
-            f"\nwarning: {len(drifted)} reason(s) differ from the count recorded in the "
-            "allowlist; counts are reported, never asserted.",
-            file=sys.stderr,
         )
 
     if table_only:
