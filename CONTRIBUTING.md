@@ -57,6 +57,7 @@ The wheel row installs into a clean venv rather than `uvx --from dist/*.whl` bec
 expanded by the shell and is passed through literally by PowerShell. The concrete sequence:
 
 ```bash
+rm -rf dist
 uv build
 uv venv /tmp/dxrp-wheel
 uv pip install --python /tmp/dxrp-wheel/bin/python dist/*.whl
@@ -67,6 +68,7 @@ On Windows, create the venv at `$env:TEMP\dxrp-wheel` and expand the glob yourse
 not expand it for a native command:
 
 ```powershell
+Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue
 uv build
 uv venv $env:TEMP\dxrp-wheel
 Get-ChildItem dist\*.whl | ForEach-Object { uv pip install --python $env:TEMP\dxrp-wheel\Scripts\python.exe $_.FullName }
@@ -102,7 +104,7 @@ too (`apply_to_admins`), so a red pull request cannot be merged by anyone includ
 That lives in the repository's **branch-protection settings, not in a file.** The context string is
 host-specific — Forgejo reports `ci / test (pull_request)` for a PR head — and if the workflow job is
 renamed, it has to be updated there in the same change, or the gate silently stops matching anything.
-Read the live value with `GET /repos/<owner>/<repo>/branch_protections/main`.
+Read the live value with `GET /api/v1/repos/<owner>/<repo>/branch_protections/main`.
 
 ## Style
 

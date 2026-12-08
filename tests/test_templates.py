@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -31,16 +32,21 @@ GITHUB_ONLY = {
     "- [ ] No write endpoint probed against production without authorization",
     "- [ ] Existing tool names and read-only defaults preserved (or the change is called out)",
 }
+CHECKBOX = re.compile(r"[-*] \[ \]")
 
 
 def _checkboxes(path: Path) -> set[str]:
     if not path.exists():
         pytest.fail(f"missing PR template: {path}")
-    return {
+    lines = [
         line.strip()
         for line in path.read_text(encoding="utf-8").splitlines()
-        if line.strip().startswith("- [ ]")
-    }
+        if CHECKBOX.match(line.strip())
+    ]
+    # A set would hide a duplicated rule; duplicates are a template bug.
+    duplicates = sorted({line for line in lines if lines.count(line) > 1})
+    assert not duplicates, f"duplicate checklist line(s) in {path}: {duplicates}"
+    return set(lines)
 
 
 def test_exclusion_sets_have_no_stale_entries():
