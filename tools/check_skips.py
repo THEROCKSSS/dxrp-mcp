@@ -236,6 +236,12 @@ def load_allowlist() -> list[dict]:
             raise AllowlistError(
                 f"allowlist entry must be an object, not {type(entry).__name__}: {entry!r}"
             )
+        unknown = set(entry) - {"reason", "decision", "review_after", "prefix"}
+        if unknown:
+            raise AllowlistError(
+                "unknown allowlist field(s) "
+                f"{', '.join(sorted(unknown))}: {entry.get('reason', '<no reason>')}"
+            )
         for field in ("reason", "decision", "review_after"):
             if not entry.get(field):
                 raise AllowlistError(

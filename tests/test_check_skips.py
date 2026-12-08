@@ -88,10 +88,6 @@ def test_the_committed_allowlist_is_valid():
         # session instead of reporting this as the single failing test.
         pytest.fail(f"the committed allowlist is invalid: {exc}")
     assert entries, "the allowlist must decide something"
-    for entry in entries:
-        assert entry["reason"].strip()
-        assert entry["decision"].strip()
-        dt.date.fromisoformat(entry["review_after"])
 
 
 def test_missing_allowed_key_is_a_clean_error(tmp_path, monkeypatch):
@@ -147,6 +143,28 @@ def test_prefix_must_be_a_boolean(tmp_path, monkeypatch):
     )
     monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
     with pytest.raises(check_skips.AllowlistError, match="must be true or false"):
+        check_skips.load_allowlist()
+
+
+def test_unknown_allowlist_fields_are_rejected(tmp_path, monkeypatch):
+    broken = tmp_path / "skip_allowlist.json"
+    broken.write_text(
+        json.dumps(
+            {
+                "allowed": [
+                    {
+                        "reason": "r",
+                        "decision": "d",
+                        "review_after": "2999-01-01",
+                        "expected": 74,
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(check_skips, "ALLOWLIST", broken)
+    with pytest.raises(check_skips.AllowlistError, match="unknown allowlist field"):
         check_skips.load_allowlist()
 
 
