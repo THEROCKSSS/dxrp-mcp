@@ -112,8 +112,8 @@ Code 2 is separate on purpose. A suite that fails to collect produces no `SKIPPE
 that read that as "no skips" would pass forever, so a run that cannot be measured is reported as
 such rather than as a pass.
 
-`--table` is a report, not a gate: it exits 0 unless the run cannot be measured (2), and it never
-fails on an undecided, overdue or unused entry.
+`--table` is a report, not a gate: it exits 0 unless the run cannot be measured (2) — including a
+malformed allowlist — and it never fails on an undecided, overdue or unused entry.
 
 Note the asymmetry, because it is deliberate: a **red suite that still produced skips** is only a
 warning here — the suite's own CI step is the authority on failures, and duplicating that verdict
@@ -137,7 +137,9 @@ Four things the gate does defensively, each because it would otherwise disable t
 
 In CI the gate reads the report the `pytest` step already wrote, so the suite runs once. `--junitxml`
 trusts the report it is given, but a live run that executed every test produces zero skips; with
-decisions in the allowlist that is exit 2, so the gate still fails closed.
+decisions in the allowlist that is exit 2, so the gate still fails closed. A rerun plugin that adds
+`<testcase>` elements without bumping the suite's `tests` count also trips the cross-check; do not add
+one without updating `_parse_junit`.
 
 ## Adding a test
 
